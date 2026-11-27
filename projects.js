@@ -34,7 +34,6 @@ let jumpTimer = null;
 
 function measure() {
   if (isStacked()) {
-    document.documentElement.style.removeProperty("--hdr-gone");
     runway.style.height = "";
     track.style.transform = "";
     travel = 0;
@@ -43,7 +42,7 @@ function measure() {
 
   travel = Math.max(0, track.scrollWidth - stage.clientWidth);
   // The stage is exactly one screen tall once pinned.
-  runway.style.height = `${travel + window.innerHeight}px`;
+  runway.style.height = `${travel + stage.clientHeight}px`;
 
   // Pinning starts when the stage reaches the top of the screen,
   // i.e. once the (non-sticky) header has scrolled away.
@@ -138,8 +137,6 @@ function update() {
     if (!jump) setActiveYear(yearAtScroll());
     return;
   }
-
-  document.documentElement.style.setProperty("--hdr-gone", `${Math.min(Math.max(window.scrollY, 0), headerH)}px`);
 
   target = travel > 0 ? Math.min(1, Math.max(0, (window.scrollY - runwayTop) / travel)) : 0;
   if (!running) {

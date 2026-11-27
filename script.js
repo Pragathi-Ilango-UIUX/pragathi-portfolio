@@ -480,8 +480,8 @@ const BOARD_ITEMS = [
   { type: "note",    text: "call mom back!!!", color: "#ffc99a", x: 52.5, y: 52, w: 10, r: 3, m: [52, 296, 30, 3] },
 
   // --- dream catcher sits above everything else
-  { type: "sticker", src: "assets/images/cookie-cropped.png", alt: "Cookie", ar: 1.087, x: 43.5, y: 38.5, w: 12, r: -6 },
-  { type: "sticker", src: "assets/images/wesleyan-sticker-cropped.png", alt: "Wesleyan University", ar: 1.615, x: 61, y: 51.5, w: 12, r: -9, m: [36, 255, 22, -4] },
+  { type: "sticker", src: "assets/images/bagel-sandwich.png", alt: "Bagel sandwich", ar: 1.129, x: 44.5, y: 41, w: 9.5, r: -6 },
+  { type: "sticker", src: "assets/images/wesleyan-sticker-cropped.png", alt: "Wesleyan University", ar: 1.615, x: 61, y: 53, w: 12, r: -9, m: [36, 255, 22, -4] },
   { type: "dream",   src: "assets/images/dream.png", alt: "Dream catcher", x: 47, y: 0.5, w: 28, r: 0, m: [2, 2, 24, 0] }
 ];
 

@@ -18,7 +18,13 @@ body.projects-page{
 }
 
 /* Work page only: thin line under the shared header. */
-.projects-page .site-header{border-bottom:1px solid rgba(255,244,220,.18)!important}
+.projects-page .site-header{
+  position:fixed;
+  inset:0 0 auto 0;
+  background:#050505;
+  border-bottom:1px solid rgba(255,244,220,.18)!important;
+}
+.projects-page main{padding-top:var(--header-h)}
 
 /* =========================================================
    HORIZONTAL TIMELINE, DRIVEN BY VERTICAL SCROLL
@@ -30,10 +36,9 @@ body.projects-page{
 
 .work-stage{
   position:sticky;
-  top:0;
-  /* fills the screen under the header; grows as the header scrolls away
-     so the pinned stage is always exactly full-screen */
-  height:calc(100svh - var(--header-h) + var(--hdr-gone, 0px));
+  /* sits under the fixed header and fills the rest of the screen */
+  top:var(--header-h);
+  height:calc(100svh - var(--header-h));
   min-height:480px;
   display:flex;
   flex-direction:column;
@@ -189,7 +194,8 @@ body.projects-page{
 .project-preview img,
 .project-preview-placeholder{
   width:100%;height:100%;
-  object-fit:cover;
+  object-fit:cover;           /* every image fills the same frame */
+  object-position:center top;
   display:grid;place-items:center;
 }
 .project-preview-placeholder{
@@ -217,7 +223,6 @@ body.projects-page{
   line-height:1.04;
   letter-spacing:-.035em;
   color:var(--work-cream);
-  white-space:nowrap;
 }
 .project-copy p{
   margin:0;
