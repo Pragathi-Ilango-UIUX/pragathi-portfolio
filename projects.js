@@ -189,8 +189,11 @@ track.addEventListener("focusin", (event) => {
 const footer = document.querySelector(".site-footer");
 if (footer && "IntersectionObserver" in window) {
   new IntersectionObserver(
-    ([entry]) => yearBar.classList.toggle("is-hidden", entry.isIntersecting),
-    { threshold: 0.05 }
+    ([entry]) => {
+      yearBar.classList.toggle("is-hidden", entry.isIntersecting && entry.intersectionRatio >= 0.05);
+      document.body.classList.toggle("footer-in-view", entry.isIntersecting);
+    },
+    { threshold: [0, 0.05] }
   ).observe(footer);
 }
 

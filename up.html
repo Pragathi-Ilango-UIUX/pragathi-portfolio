@@ -8,62 +8,37 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="up.css">
   <link rel="stylesheet" href="shared.css">
 </head>
 
-<body class="up-page" data-header-theme="teal-cream" data-page="work">
+<body class="up-page" data-header-theme="dark-cream" data-page="work">
   <div data-shared-header></div>
 
-  <!-- ============ HERO ============ -->
+  <!-- ============ HERO: image wall + big UP logo ============ -->
   <section class="up-hero" id="top">
-    <div class="up-hero-inner">
-      <a class="up-back" href="projects.html">&larr; Back to work</a>
-      <p class="up-eyebrow">Case study &middot; Wesleyan University</p>
-      <h1>Understanding<br><em>Prejudice</em></h1>
-      <p class="up-hero-line">Redesigning a decades-old, content-dense, multilingual website so that anyone, from students to researchers, can actually find and read what is on it.</p>
-
-      <ul class="up-meta">
-        <li><span>Role</span>UI/UX Designer &amp; WordPress Developer</li>
-        <li><span>Client</span>Wesleyan University</li>
-        <li><span>Timeline</span>2025 &ndash; 2026</li>
-        <li><span>Stack</span>Figma &middot; WordPress &middot; PHP &middot; ACF</li>
-      </ul>
+    <div class="up-wall" aria-hidden="true">
+      <div class="wall-tile"><img src="assets/images/up/hero-1.png" alt="" onerror="this.remove()"></div>
+      <div class="wall-tile"><img src="assets/images/up/hero-2.png" alt="" onerror="this.remove()"></div>
+      <div class="wall-tile"><img src="assets/images/up/hero-3.png" alt="" onerror="this.remove()"></div>
+      <div class="wall-tile"><img src="assets/images/up/hero-4.png" alt="" onerror="this.remove()"></div>
+      <div class="wall-tile"><img src="assets/images/up/hero-5.png" alt="" onerror="this.remove()"></div>
+      <div class="wall-tile"><img src="assets/images/up/hero-6.png" alt="" onerror="this.remove()"></div>
+      <div class="wall-tile"><img src="assets/images/up/hero-7.png" alt="" onerror="this.remove()"></div>
+      <div class="wall-tile"><img src="assets/images/up/hero-8.png" alt="" onerror="this.remove()"></div>
     </div>
 
-    <figure class="up-hero-media" id="heroMedia">
-      <div class="up-media-fallback" aria-hidden="true"><span>Hero video</span></div>
-      <!-- Drop a screen recording at assets/video/up-hero.mp4 (and an optional poster at assets/images/up/hero-poster.jpg) -->
-      <video autoplay loop muted playsinline preload="metadata" poster="assets/images/up/hero-poster.jpg" aria-label="Walkthrough of the redesigned Understanding Prejudice website">
-        <source src="assets/video/up-hero.mp4" type="video/mp4">
-      </video>
-    </figure>
+    <h1 class="up-logo">
+      <!-- Add the logo at assets/images/up/up-logo.svg. Until then the title shows as text. -->
+      <img src="assets/images/up/up-logo.svg" alt="Understanding Prejudice" onerror="this.replaceWith(document.createTextNode('Understanding Prejudice'))">
+    </h1>
+
+    <a class="up-back" href="projects.html">&larr; Back to work</a>
+    <p class="up-hero-desc">A redesign of UnderstandingPrejudice.org for Wesleyan University: a decades-old, content-dense, multilingual site rebuilt so anyone can find and read what is on it.</p>
   </section>
 
-  <!-- ============ BEFORE / AFTER SLIDER ============ -->
-  <section class="up-slider-section" aria-labelledby="sliderTitle">
-    <div class="up-wrap">
-      <h2 id="sliderTitle" class="up-kicker-title">Drag to compare the homepage</h2>
-      <div class="ba" id="heroSlider" style="--pos:50%">
-        <div class="ba-layer ba-before">
-          <span class="ba-ph">Old homepage</span>
-          <img src="assets/images/up/home-before.png" alt="The original homepage, with a long link-heavy sidebar" onerror="this.remove()">
-        </div>
-        <div class="ba-layer ba-after">
-          <span class="ba-ph">New homepage</span>
-          <img src="assets/images/up/home-after.png" alt="The redesigned homepage, with clear top navigation" onerror="this.remove()">
-        </div>
-        <span class="ba-tag ba-tag-l">Before</span>
-        <span class="ba-tag ba-tag-r">After</span>
-        <div class="ba-handle" aria-hidden="true"><i></i></div>
-        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Before and after comparison slider">
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ BODY: LEFT BUBBLE MENU + CONTENT ============ -->
   <div class="up-body">
     <nav class="up-menu" id="upMenu" aria-label="Case study sections">
       <a href="#summary" class="active">Summary</a>
@@ -73,10 +48,6 @@
       <a href="#library">Resource library</a>
       <a href="#multilingual">Multilingual</a>
       <a href="#wordpress">WordPress</a>
-      <a href="#colors">Colors</a>
-      <a href="#results">Results</a>
-      <a href="#live">Live site</a>
-      <a href="#disclaimer">Disclaimer</a>
     </nav>
 
     <main class="up-content">
@@ -84,13 +55,33 @@
       <!-- SUMMARY -->
       <section class="up-section" id="summary">
         <h2>Summary</h2>
-        <div class="up-summary">
-          <p class="up-lead">UnderstandingPrejudice.org is a free education site from Wesleyan University with hundreds of pages of research, activities and readings. It had grown for years without a system. I redesigned it end to end and built it as a WordPress theme the team can keep editing.</p>
-          <div class="up-cards3">
-            <article><span>01</span><h3>The challenge</h3><p>A 20-link sidebar, inconsistent pages and dense content that was hard to scan, especially on phones.</p></article>
-            <article><span>02</span><h3>The approach</h3><p>A clear information architecture, a small set of reusable components, and an accessible visual system.</p></article>
-            <article><span>03</span><h3>The result</h3><p>A consistent site that editors can update without breaking layout, and readers can navigate in seconds.</p></article>
+        <p class="up-lead">UnderstandingPrejudice.org is a free education site from Wesleyan University with hundreds of pages of research, activities and readings. It had grown for years without a system. I redesigned it end to end and built it as a WordPress theme the team can keep editing.</p>
+
+        <ul class="up-meta">
+          <li><span>Role</span>UI/UX Designer &amp; WordPress Developer</li>
+          <li><span>Client</span>Wesleyan University</li>
+          <li><span>Timeline</span>2025 &ndash; 2026</li>
+          <li><span>Stack</span>Figma &middot; WordPress &middot; PHP &middot; ACF</li>
+        </ul>
+
+        <div class="up-cards3">
+          <article><span>01</span><h3>The challenge</h3><p>A 20-link sidebar, inconsistent pages and dense content that was hard to scan, especially on phones.</p></article>
+          <article><span>02</span><h3>The approach</h3><p>A clear information architecture, a small set of reusable components, and an accessible visual system.</p></article>
+          <article><span>03</span><h3>The result</h3><p>A consistent site that editors can update without breaking layout, and readers can navigate in seconds.</p></article>
+        </div>
+
+        <div class="up-live">
+          <div class="up-browser">
+            <div class="up-browser-bar"><i></i><i></i><i></i><span>understandingprejudice.org</span></div>
+            <div class="up-browser-body" id="liveBody">
+              <p>See it for yourself. Load a preview here, or open the live site.</p>
+              <div class="up-actions">
+                <button type="button" class="up-btn" id="loadLive">Load live preview</button>
+                <a class="up-btn up-btn-ghost" href="https://understandingprejudice.org" target="_blank" rel="noopener noreferrer">Open live site &nearr;</a>
+              </div>
+            </div>
           </div>
+          <p class="up-note">Some sites block embedding. If the preview stays blank, open the live site instead.</p>
         </div>
       </section>
 
@@ -109,85 +100,60 @@
 
       <!-- WORDPRESS -->
       <section class="up-section" id="wordpress">
-        <h2>Under the hood: WordPress</h2>
-        <p class="up-lead">The design is only half of it. Here is what I built, and what I can walk you through.</p>
+        <h2>Under the hood</h2>
+        <p class="up-eyebrow">WordPress</p>
 
-        <div class="up-wp-grid">
-          <article>
+        <ol class="up-rows">
+          <li>
             <h3>Custom theme structure</h3>
-            <p>A purpose-built theme: template hierarchy, a shared header and footer, and section blocks that pages are assembled from.</p>
-          </article>
-          <article>
+            <p>A purpose-built theme with its own template hierarchy, a shared header and footer, and section blocks that every page is assembled from.</p>
+          </li>
+          <li>
             <h3>Custom fields</h3>
             <p>Structured fields for content such as partners, resources and languages, so editors fill in a form instead of editing markup.</p>
-          </article>
-          <article>
+          </li>
+          <li>
             <h3>Editor experience</h3>
-            <p>A non-technical editor can add a funding partner or update a page without touching layout.</p>
-          </article>
-          <article>
+            <p>A non-technical editor can add a funding partner or update a page without touching the layout, and without breaking it.</p>
+          </li>
+          <li>
+            <h3>Reusable components</h3>
+            <p><b class="gold">7</b> templates built from <b class="gold">5</b> reusable components: header, section block, partner card, call-to-action box and footer.</p>
+          </li>
+          <li>
             <h3>Accessibility &amp; performance</h3>
             <p>Semantic markup, keyboard navigation, contrast checks, and optimized images and scripts.</p>
-          </article>
-        </div>
+          </li>
+        </ol>
 
-        <div class="up-two">
-          <figure class="up-shot" data-label="WordPress admin screenshot">
-            <img src="assets/images/up/wp-admin.png" alt="WordPress admin showing custom fields for a funding partner" onerror="this.remove()">
-            <figcaption>The editor side: custom fields in the WordPress admin.</figcaption>
-          </figure>
-          <figure class="up-system">
-            <div class="up-system-head"><b>7</b> templates built from <b>5</b> reusable components</div>
-            <ul class="up-chips">
-              <li>Header</li><li>Section block</li><li>Partner card</li><li>Call-to-action box</li><li>Footer</li>
-            </ul>
-            <ul class="up-templates">
-              <li>Home</li><li>General page</li><li>Topic page</li><li>Resource</li><li>Language page</li><li>Partners</li><li>Contact</li>
-            </ul>
-            <figcaption>The site as a system. Update these numbers to match the final build.</figcaption>
-          </figure>
-        </div>
-      </section>
+        <figure class="up-shot" data-label="WordPress admin screenshot">
+          <img src="assets/images/up/wp-admin.png" alt="WordPress admin showing custom fields for a funding partner" onerror="this.remove()">
+          <figcaption>The editor side: custom fields in the WordPress admin.</figcaption>
+        </figure>
 
-      <!-- COLORS -->
-      <section class="up-section" id="colors">
-        <h2>Colors used</h2>
-        <p class="up-lead">A calm, high-contrast palette that stays readable across long articles. Click a swatch to copy its hex.</p>
-        <div class="up-swatches">
-          <button type="button" class="sw" style="--c:#1B4D4F;--t:#FCF8F1" data-hex="#1B4D4F"><b>Deep teal</b><span>#1B4D4F</span><em>Primary, headings, navigation</em></button>
-          <button type="button" class="sw" style="--c:#D4A24E;--t:#1B4D4F" data-hex="#D4A24E"><b>Warm gold</b><span>#D4A24E</span><em>Accents and highlights</em></button>
-          <button type="button" class="sw sw-light" style="--c:#FCF8F1;--t:#1B4D4F" data-hex="#FCF8F1"><b>Soft cream</b><span>#FCF8F1</span><em>Backgrounds and reading surfaces</em></button>
+        <div class="up-scenes">
+          <div>
+            <h3>How it was built</h3>
+            <p class="up-eyebrow">Behind the scenes</p>
+            <p>Every page was designed in Figma first, then built into the theme. The full page-by-page breakdown is there for anyone who wants all of it.</p>
+          </div>
+          <a class="up-btn" href="https://www.figma.com/proto/azc7tive1typ37gecDa03C/Pragathi-1?page-id=131%3A61585&node-id=2377-123279&viewport=-22153%2C34209%2C0.27&t=hYFVKWcj5x1ObVjV-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=2377%3A123279&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">View the Figma breakdown &nearr;</a>
         </div>
       </section>
 
       <!-- RESULTS -->
       <section class="up-section" id="results">
         <h2>Results</h2>
-        <div class="up-two up-results">
-          <article>
+        <div class="up-two">
+          <article class="box">
             <h3>For readers</h3>
             <ul><li>Clear top navigation instead of a long sidebar.</li><li>Consistent, scannable pages on every screen size.</li><li>Better accessibility for dense and multilingual content.</li></ul>
           </article>
-          <article>
+          <article class="box">
             <h3>For editors</h3>
             <ul><li>Structured fields replace fragile hand-edited layouts.</li><li>New partners and pages follow the system automatically.</li><li>A theme the team can keep growing.</li></ul>
           </article>
         </div>
-        <a class="up-btn up-btn-ghost" href="https://www.figma.com/proto/azc7tive1typ37gecDa03C/Pragathi-1?page-id=131%3A61585&node-id=2377-123279&viewport=-22153%2C34209%2C0.27&t=hYFVKWcj5x1ObVjV-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=2377%3A123279&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">Full page-by-page breakdown (Figma) &nearr;</a>
-      </section>
-
-      <!-- LIVE -->
-      <section class="up-section" id="live">
-        <h2>See the live site</h2>
-        <div class="up-browser">
-          <div class="up-browser-bar"><i></i><i></i><i></i><span>understandingprejudice.org</span></div>
-          <div class="up-browser-body" id="liveBody">
-            <p>Load an interactive preview here, or open the site in a new tab.</p>
-            <button type="button" class="up-btn" id="loadLive">Load live preview</button>
-          </div>
-        </div>
-        <p class="up-note">Some sites block embedding. If the preview stays blank, use the button below.</p>
-        <a class="up-btn" href="https://understandingprejudice.org" target="_blank" rel="noopener noreferrer">Open understandingprejudice.org &nearr;</a>
       </section>
 
       <!-- DISCLAIMER -->

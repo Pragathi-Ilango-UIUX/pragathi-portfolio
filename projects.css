@@ -25,6 +25,9 @@ body.projects-page{
   border-bottom:1px solid rgba(255,244,220,.18)!important;
 }
 .projects-page main{padding-top:var(--header-h)}
+/* slides away once the footer comes into view */
+.projects-page .site-header{transition:transform .35s ease}
+.projects-page.footer-in-view .site-header{transform:translateY(-100%)}
 
 /* =========================================================
    HORIZONTAL TIMELINE, DRIVEN BY VERTICAL SCROLL
