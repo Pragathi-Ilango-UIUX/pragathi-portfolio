@@ -88,6 +88,13 @@ body[data-header-theme="gold-ink"] .site-header{
   --header-menu-bg:#ffae14;
 }
 
+/* Teal background + cream nav (UP.org case study) */
+body[data-header-theme="teal-cream"] .site-header{
+  --header-nav-color:#FCF8F1;
+  --header-logo-color:#FCF8F1;
+  --header-menu-bg:#1B4D4F;
+}
+
 /* Orange background + cream nav */
 body[data-header-theme="orange-cream"] .site-header{
   --header-nav-color:var(--portfolio-cream);

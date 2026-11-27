@@ -170,6 +170,24 @@ body.projects-page{
 }
 .project-link{cursor:pointer}
 
+/* bubbles (Behance, awards, etc.) */
+.project-tags{
+  position:absolute;z-index:3;
+  top:clamp(24px,3.6vw,58px);right:clamp(24px,3.6vw,58px);
+  margin:0;padding:0;list-style:none;
+  display:flex;flex-direction:column;align-items:flex-end;gap:7px;
+}
+.project-tags li{
+  border:1px solid currentColor;border-radius:999px;
+  padding:5px 12px;
+  font-size:clamp(11px,.85vw,13px);line-height:1.2;white-space:nowrap;
+  color:var(--work-cream);
+  transition:color .32s ease;
+}
+.project-panel:hover .project-tags li,
+.project-panel:focus-within .project-tags li,
+.project-panel.is-selected .project-tags li{color:var(--work-black)}
+
 .project-number{
   position:relative;z-index:3;
   flex:0 0 auto;
