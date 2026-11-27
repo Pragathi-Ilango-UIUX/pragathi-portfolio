@@ -1,66 +1,14 @@
 /* =========================================================
    UP.org case study
-   Redesign sections live in GROUPS below.
-   Images: assets/images/up/<key>-before.png and <key>-after.png
-   (full-page screenshots). Missing images show a placeholder.
+   Images (missing ones show a placeholder):
+     assets/images/up/hero-1..8.png       hero wall
+     assets/images/up/<key>-before.png    redesign sliders
+     assets/images/up/<key>-after.png       keys: foundation, topics,
+                                            learning, languages, connections
+     assets/images/up/mobile-1..4.png     mobile section
    ========================================================= */
 
-const GROUPS = [
-  {
-    key: "general", title: "General pages",
-    text: [
-      "Every page used a different layout. Long text had no hierarchy, and the navigation competed with the content for attention.",
-      "I rebuilt them on one page template made from reusable section blocks, with a type scale and spacing system for comfortable reading and simple top navigation."
-    ]
-  },
-  {
-    key: "topics", title: "Topic pages",
-    text: [
-      "The core articles were long and dense, impossible to skim, and related content was hard to find.",
-      "I added in-page navigation for long reads, clear headings and callouts to break up the text, and related-topic cards at the end of every page."
-    ]
-  },
-  {
-    key: "library", title: "Resource library",
-    text: [
-      "Readings and teaching materials lived in unstructured lists, formatted by hand, with no way to filter them.",
-      "I moved every resource into a custom post type with its own fields, built filtering and search on top, and used one card component everywhere."
-    ]
-  },
-  {
-    key: "multilingual", title: "Multilingual pages",
-    text: [
-      "Language pages were an afterthought, with no shared structure between translations and typography that did not suit different scripts.",
-      "I created a dedicated language template and a header language switcher, and tuned type and spacing so every language feels equal."
-    ]
-  }
-];
-
-/* ---------- build the groups ---------- */
-document.getElementById("groups").innerHTML = GROUPS.map((g) => `
-  <section class="up-row" id="${g.key}">
-    <h2 class="up-label">${g.title}</h2>
-    <div class="up-text">
-      ${g.text.map((t) => `<p>${t}</p>`).join("")}
-
-      <div class="ba-frame dash">
-        <div class="ba" style="--pos:50%">
-          <div class="ba-layer ba-before">
-            <span class="ba-ph">Old · ${g.title}</span>
-            <img src="assets/images/up/${g.key}-before.png" alt="${g.title}, original design" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="ba-layer ba-after">
-            <span class="ba-ph">New · ${g.title}</span>
-            <img src="assets/images/up/${g.key}-after.png" alt="${g.title}, redesigned" loading="lazy" onerror="this.remove()">
-          </div>
-          <span class="ba-tag ba-tag-l">Before</span>
-          <span class="ba-tag ba-tag-r">After</span>
-          <div class="ba-handle" aria-hidden="true"><i></i></div>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="${g.title}: drag to compare before and after">
-        </div>
-      </div>
-    </div>
-  </section>`).join("");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- before / after sliders ---------- */
 document.querySelectorAll(".ba").forEach((slider) => {
@@ -84,10 +32,65 @@ document.querySelectorAll(".ba").forEach((slider) => {
   ["pointerup", "pointercancel"].forEach((n) => slider.addEventListener(n, () => { dragging = false; }));
 });
 
+/* ---------- reveal each section slowly as it comes into view ---------- */
+(() => {
+  // the label, then each block of the right column, one after another
+  document.querySelectorAll(".up-row").forEach((row) => {
+    const parts = [row.querySelector(".up-label"), ...row.querySelector(".up-text").children];
+    parts.forEach((el, i) => {
+      el.classList.add("reveal");
+      el.style.setProperty("--d", `${Math.min(i, 6) * 110}ms`);
+    });
+  });
+
+  const items = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("in"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  items.forEach((el) => io.observe(el));
+})();
+
+/* ---------- metrics count up ---------- */
+(() => {
+  const nums = document.querySelectorAll("[data-count]");
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+  const run = (el) => {
+    const end = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || "";
+    const start = performance.now();
+    const dur = 1600;
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(end * eased).toLocaleString("en-US") + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      run(e.target);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.6 });
+  nums.forEach((el) => io.observe(el));
+})();
+
 /* ---------- hero: tiles shift places like puzzle pieces ---------- */
 (() => {
   const wall = document.getElementById("upWall");
-  if (!wall || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!wall || reduceMotion) return;
 
   let visible = true;
   if ("IntersectionObserver" in window) {
@@ -95,8 +98,7 @@ document.querySelectorAll(".ba").forEach((slider) => {
   }
 
   function swap(a, b) {
-    const tiles = [...wall.children];
-    const first = new Map(tiles.map((t) => [t, t.getBoundingClientRect()]));
+    const first = new Map([a, b].map((t) => [t, t.getBoundingClientRect()]));
 
     const mark = document.createComment("");
     a.replaceWith(mark);
