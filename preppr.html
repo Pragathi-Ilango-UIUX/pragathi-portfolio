@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preppr | Pragathi Ilango</title>
+  <meta name="description" content="Preppr: a recipe app designed to help students cook simple, affordable, and personalized meals without the stress.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="preppr.css">
+  <link rel="stylesheet" href="shared.css">
+</head>
+
+<!--
+  Images go in assets/images/preppr/ (missing ones show a placeholder):
+    overview.png · persona-1.png, persona-2.png, persona-3.png
+    competitor-1.png … competitor-3.png · userflow.png
+    wireframe-1.png … wireframe-4.png · screen-1.png … screen-6.png
+-->
+<body class="preppr-page" data-header-theme="orange-cream" data-page="work">
+  <div data-shared-header></div>
+  <div class="pp-progress" aria-hidden="true"><i id="ppProgress"></i></div>
+
+  <!-- ============ HERO ============ -->
+  <section class="pp-hero">
+    <p class="pp-hero-desc">A recipe app designed to help students cook <b>simple</b>, <b>affordable</b>, and <b>personalized</b> meals without the stress.</p>
+    <h1 class="pp-title" aria-label="Preppr">
+      <span>P</span><span>r</span><span>e</span><span>p</span><span>p</span><span>r</span>
+    </h1>
+    <ul class="pp-hero-tags">
+      <li>UI/UX</li><li>Mobile app</li><li>UTD Designathon</li>
+    </ul>
+    <a class="pp-scroll" href="#overview" aria-label="Scroll to overview"><span></span></a>
+  </section>
+
+  <!-- ============ 01 OVERVIEW ============ -->
+  <section class="pp-sec pp-light" id="overview">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/01</span><h2>Overview</h2></div>
+      <p class="pp-copy reveal">Preppr is a mobile app designed to help students manage their meals. By combining budget filters, time-based preparation, and dietary preferences, it reduces the stress of cooking and empowers students to make healthier choices. It also introduces features like ingredient-based search and allergen-friendly options, ensuring inclusivity for diverse student needs.</p>
+    </div>
+    <figure class="pp-media pp-overview-img reveal">
+      <span class="pp-ph">Overview image</span>
+      <img src="assets/images/preppr/overview.png" alt="Preppr app overview" loading="lazy" onerror="this.remove()">
+    </figure>
+    <p class="pp-copy pp-copy-narrow reveal">In this project, I focused on creating a minimal user flow that balances clarity with functionality, so students can quickly find recipes that match their lifestyle. This is a revamped version of my UTD 2022 Designathon submission, where I revisited the original concept and refined the design to highlight a streamlined, student-first experience.</p>
+  </section>
+
+  <!-- ============ 02 PROMPT ============ -->
+  <section class="pp-sec pp-orange pp-band" id="prompt">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/02</span><h2>Prompt Statement</h2></div>
+      <p class="pp-copy pp-big reveal">&ldquo;Design a website or mobile application that provides easy, cheap, and delicious recipes for UTD students.&rdquo;</p>
+    </div>
+  </section>
+
+  <!-- ============ 03 TIMELINE ============ -->
+  <section class="pp-sec pp-light" id="timeline">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/03</span><h2>Timeline</h2></div>
+      <p class="pp-copy reveal">The project was structured as a four-week design sprint. During this time, we moved from research and brainstorming into wireframing, then developed prototypes that showcased the core features. This case study focuses on one refined user flow completed within that timeline.</p>
+    </div>
+
+    <div class="pp-timeline reveal" id="ppTimeline">
+      <div class="pp-track"><i id="ppTrackFill"></i></div>
+      <div class="pp-weeks" role="tablist" aria-label="Design sprint weeks">
+        <button type="button" role="tab" aria-selected="true" class="on" data-week="0"><b>Week 1</b><span>Research</span></button>
+        <button type="button" role="tab" aria-selected="false" data-week="1"><b>Week 2</b><span>Ideation</span></button>
+        <button type="button" role="tab" aria-selected="false" data-week="2"><b>Week 3</b><span>Wireframes</span></button>
+        <button type="button" role="tab" aria-selected="false" data-week="3"><b>Week 4</b><span>Prototype</span></button>
+      </div>
+      <div class="pp-week-panel" id="ppWeekPanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ 04 TARGET AUDIENCE + PERSONAS ============ -->
+  <section class="pp-sec pp-dark" id="audience">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/04</span><h2>Target Audience</h2></div>
+      <p class="pp-copy reveal">Our users are predominantly individuals who want to improve their cooking skills in limited time while enjoying delicious meals without breaking the bank. Specifically, these are young students and teaching assistants with busy lifestyles, who are looking for an easy, tech-savvy solution to make cooking more manageable and improve their daily routines.</p>
+    </div>
+
+    <div class="pp-head pp-head-solo reveal"><span class="pp-num">/05</span><h2 class="pp-white">User Personas</h2></div>
+
+    <div class="pp-persona-tabs reveal" role="tablist" aria-label="User personas">
+      <button type="button" role="tab" class="on" aria-selected="true" data-p="0">Ali Khan</button>
+      <button type="button" role="tab" aria-selected="false" data-p="1">Jay Yang</button>
+      <button type="button" role="tab" aria-selected="false" data-p="2">Gia Chen</button>
+    </div>
+
+    <div class="pp-personas" id="ppPersonas">
+      <!-- 1 -->
+      <article class="pp-persona is-active" data-p="0">
+        <figure class="pp-avatar">
+          <span class="pp-ph">Ali</span>
+          <img src="assets/images/preppr/persona-1.png" alt="Ali Khan" loading="lazy" onerror="this.remove()">
+          <figcaption>Ali Khan (Student)</figcaption>
+        </figure>
+        <div class="pp-persona-body">
+          <p class="pp-quote">&ldquo;I don&rsquo;t know many recipes, and cooking feels overwhelming.&rdquo;</p>
+          <div class="pp-cards3">
+            <div class="pp-card"><h4>Role</h4><p>Undergraduate student (tight budget, limited cooking experience)</p></div>
+            <div class="pp-card"><h4>Tech Savviness</h4><p>Comfortable with basic apps, but prefers simple and intuitive interfaces</p></div>
+            <div class="pp-card"><h4>Meal Awareness</h4><p>Low: repeats meals, often buys snacks or takeout, struggles to balance nutrition</p></div>
+          </div>
+          <div class="pp-cards2">
+            <div class="pp-card"><h4>Pain</h4><ul><li>Limited recipe knowledge</li><li>Feels overwhelmed by cooking</li><li>Settles for unhealthy food (e.g. takeout and fast food)</li></ul></div>
+            <div class="pp-card"><h4>Needs</h4><ul><li>Quick, budget-friendly recipes</li><li>Ingredient-based search</li><li>Simple guidance for cooking basics</li></ul></div>
+          </div>
+        </div>
+      </article>
+      <!-- 2 -->
+      <article class="pp-persona" data-p="1">
+        <figure class="pp-avatar">
+          <span class="pp-ph">Jay</span>
+          <img src="assets/images/preppr/persona-2.png" alt="Jay Yang" loading="lazy" onerror="this.remove()">
+          <figcaption>Jay Yang (Student Athlete)</figcaption>
+        </figure>
+        <div class="pp-persona-body">
+          <p class="pp-quote">&ldquo;I need quick, protein-heavy meals that actually fit my diet.&rdquo;</p>
+          <div class="pp-cards3">
+            <div class="pp-card"><h4>Role</h4><p>Student athlete (busy schedule, fitness-focused)</p></div>
+            <div class="pp-card"><h4>Tech Savviness</h4><p>Open to using apps for food and fitness, but needs efficiency</p></div>
+            <div class="pp-card"><h4>Meal Awareness</h4><p>Medium: knows dietary requirements but lacks variety and time to prepare meals</p></div>
+          </div>
+          <div class="pp-cards2">
+            <div class="pp-card"><h4>Pain</h4><ul><li>Eats the same meals repeatedly</li><li>Struggles to balance protein intake with time constraints</li><li>Few allergy-friendly options available</li></ul></div>
+            <div class="pp-card"><h4>Needs</h4><ul><li>High-protein, customizable meal options</li><li>Quick-prep recipes that fit a training schedule</li><li>Filtering by dietary restrictions</li></ul></div>
+          </div>
+        </div>
+      </article>
+      <!-- 3 -->
+      <article class="pp-persona" data-p="2">
+        <figure class="pp-avatar">
+          <span class="pp-ph">Gia</span>
+          <img src="assets/images/preppr/persona-3.png" alt="Gia Chen" loading="lazy" onerror="this.remove()">
+          <figcaption>Gia Chen (Teaching Assistant)</figcaption>
+        </figure>
+        <div class="pp-persona-body">
+          <p class="pp-quote">&ldquo;My schedule is packed. I just need meals that are fast and convenient.&rdquo;</p>
+          <div class="pp-cards3">
+            <div class="pp-card"><h4>Role</h4><p>Teaching assistant (juggles academics, teaching, and personal commitments)</p></div>
+            <div class="pp-card"><h4>Tech Savviness</h4><p>Comfortable with digital tools but values convenience</p></div>
+            <div class="pp-card"><h4>Meal Awareness</h4><p>Aware of healthy eating, but constrained by time and energy, so rarely cooks balanced meals</p></div>
+          </div>
+          <div class="pp-cards2">
+            <div class="pp-card"><h4>Pain</h4><ul><li>Relies heavily on takeout and meal services</li><li>Feels constrained by lack of time and energy</li><li>Stress from repetitive, limited food options</li></ul></div>
+            <div class="pp-card"><h4>Needs</h4><ul><li>Affordable, quick-prep meals</li><li>Simple shopping lists with accessible ingredients</li><li>Recipes that fit a busy, structured schedule</li></ul></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 06 DESIGN PROCESS ============ -->
+  <section class="pp-sec pp-light" id="process">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/06</span><h2>Design Process</h2></div>
+      <p class="pp-copy reveal">In this project, I followed a weekly design process, from initial research and brainstorming to wireframes, prototypes, and final refinements. My goal was not only to create a functional recipe app but also to deliver a clean, intuitive, and student-friendly experience.</p>
+    </div>
+    <ol class="pp-process">
+      <li class="reveal"><span>01</span><h4>Research</h4><p>Surveys, competitor review and student interviews.</p></li>
+      <li class="reveal"><span>02</span><h4>Define</h4><p>Personas, pain points and the core problem.</p></li>
+      <li class="reveal"><span>03</span><h4>Ideate</h4><p>Brainstorming features and mapping the user flow.</p></li>
+      <li class="reveal"><span>04</span><h4>Design</h4><p>Lo-fi wireframes into a high-fidelity system.</p></li>
+      <li class="reveal"><span>05</span><h4>Test</h4><p>Prototype feedback and final refinements.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ 07 COMPETITIVE ANALYSIS ============ -->
+  <section class="pp-sec pp-light pp-tight-top" id="competitive">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/07</span><h2>Competitive Analysis</h2></div>
+      <p class="pp-copy reveal">I looked at popular recipe and meal-planning apps to understand what students already use, where those apps fall short for a student budget and schedule, and which patterns Preppr could build on.</p>
+    </div>
+    <div class="pp-compete reveal">
+      <span class="pp-sticker pp-sticker-tl">Insights Gained From Competitor Analysis</span>
+      <article class="pp-flip" tabindex="0">
+        <div class="pp-flip-inner">
+          <div class="pp-flip-front"><span class="pp-ph">Competitor 1</span><img src="assets/images/preppr/competitor-1.png" alt="Competitor 1" loading="lazy" onerror="this.remove()"></div>
+          <div class="pp-flip-back"><h4>Competitor 1</h4><ul><li>Strength: placeholder</li><li>Gap: placeholder</li><li>Takeaway: placeholder</li></ul></div>
+        </div>
+      </article>
+      <article class="pp-flip" tabindex="0">
+        <div class="pp-flip-inner">
+          <div class="pp-flip-front"><span class="pp-ph">Competitor 2</span><img src="assets/images/preppr/competitor-2.png" alt="Competitor 2" loading="lazy" onerror="this.remove()"></div>
+          <div class="pp-flip-back"><h4>Competitor 2</h4><ul><li>Strength: placeholder</li><li>Gap: placeholder</li><li>Takeaway: placeholder</li></ul></div>
+        </div>
+      </article>
+      <article class="pp-flip" tabindex="0">
+        <div class="pp-flip-inner">
+          <div class="pp-flip-front"><span class="pp-ph">Competitor 3</span><img src="assets/images/preppr/competitor-3.png" alt="Competitor 3" loading="lazy" onerror="this.remove()"></div>
+          <div class="pp-flip-back"><h4>Competitor 3</h4><ul><li>Strength: placeholder</li><li>Gap: placeholder</li><li>Takeaway: placeholder</li></ul></div>
+        </div>
+      </article>
+      <span class="pp-sticker pp-sticker-br">Key Findings</span>
+    </div>
+    <p class="pp-hint reveal"><span class="h-hover">Hover</span><span class="h-tap">Tap</span> a card to see the findings.</p>
+  </section>
+
+  <!-- ============ 08 USER FLOW ============ -->
+  <section class="pp-sec pp-light pp-tight-top" id="userflow">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/08</span><h2>User Flow</h2></div>
+      <p class="pp-copy reveal">The core flow takes a student from opening the app to cooking a meal in as few steps as possible: set preferences once, search by ingredients, budget or time, then follow a step-by-step recipe.</p>
+    </div>
+    <div class="pp-flow reveal">
+      <span>Open app</span><span>Set preferences</span><span>Search &amp; filter</span><span>Pick a recipe</span><span>Cook step by step</span><span>Save favourite</span>
+    </div>
+    <figure class="pp-media pp-wide reveal">
+      <span class="pp-ph">User flow diagram</span>
+      <img src="assets/images/preppr/userflow.png" alt="Preppr user flow diagram" loading="lazy" onerror="this.remove()">
+    </figure>
+  </section>
+
+  <!-- ============ 09 LO-FI WIREFRAMES ============ -->
+  <section class="pp-sec pp-dark" id="wireframes">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/09</span><h2>Lo-fi Wireframes</h2></div>
+      <p class="pp-copy reveal">Quick low-fidelity wireframes helped test layout and hierarchy before any visual design. They focused on search, filters and the recipe page, the screens students would use most.</p>
+    </div>
+    <div class="pp-phones">
+      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 1</span><img src="assets/images/preppr/wireframe-1.png" alt="Lo-fi wireframe 1" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 2</span><img src="assets/images/preppr/wireframe-2.png" alt="Lo-fi wireframe 2" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 3</span><img src="assets/images/preppr/wireframe-3.png" alt="Lo-fi wireframe 3" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 4</span><img src="assets/images/preppr/wireframe-4.png" alt="Lo-fi wireframe 4" loading="lazy" onerror="this.remove()"></figure>
+    </div>
+  </section>
+
+  <!-- ============ 10 TYPOGRAPHY ============ -->
+  <section class="pp-sec pp-light" id="typography">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/10</span><h2>Typography</h2></div>
+      <p class="pp-copy reveal">A friendly, rounded display face keeps the app approachable, paired with a clean sans-serif for comfortable reading of recipes and steps.</p>
+    </div>
+    <div class="pp-type">
+      <div class="pp-type-card reveal">
+        <span class="pp-type-tag">Display</span>
+        <p class="pp-type-aa q">Aa</p>
+        <p class="pp-type-name">Quicksand</p>
+        <p class="pp-type-set q">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+      </div>
+      <div class="pp-type-card reveal">
+        <span class="pp-type-tag">Body</span>
+        <p class="pp-type-aa i">Aa</p>
+        <p class="pp-type-name">Inter</p>
+        <p class="pp-type-set i">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 COLOR PALETTE ============ -->
+  <section class="pp-sec pp-light pp-tight-top" id="colors">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/11</span><h2>Color Palette</h2></div>
+      <p class="pp-copy reveal">A warm orange for energy and appetite, a soft cream for calm surfaces, and a deep navy for contrast and readability. Click a swatch to copy it.</p>
+    </div>
+    <div class="pp-swatches">
+      <button type="button" class="pp-sw reveal" style="--c:#D97B2E;--t:#FFF4DC" data-hex="#D97B2E"><b>Orange</b><span>#D97B2E</span></button>
+      <button type="button" class="pp-sw reveal" style="--c:#FFF4DC;--t:#22212F" data-hex="#FFF4DC"><b>Cream</b><span>#FFF4DC</span></button>
+      <button type="button" class="pp-sw reveal" style="--c:#22212F;--t:#FFF4DC" data-hex="#22212F"><b>Navy</b><span>#22212F</span></button>
+      <button type="button" class="pp-sw reveal" style="--c:#FFFFFF;--t:#22212F" data-hex="#FFFFFF"><b>White</b><span>#FFFFFF</span></button>
+    </div>
+  </section>
+
+  <!-- ============ 12 FINAL SCREENS ============ -->
+  <section class="pp-sec pp-dark" id="screens">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/12</span><h2>Final Screens</h2></div>
+      <p class="pp-copy reveal">The final high-fidelity screens bring the flow together: personalised onboarding, ingredient and budget search, and clear step-by-step recipes.</p>
+    </div>
+    <div class="pp-carousel reveal">
+      <div class="pp-reel" id="ppReel" tabindex="0" aria-label="Final screens, scroll sideways">
+        <figure class="pp-phone"><span class="pp-ph">Screen 1</span><img src="assets/images/preppr/screen-1.png" alt="Final screen 1" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 2</span><img src="assets/images/preppr/screen-2.png" alt="Final screen 2" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 3</span><img src="assets/images/preppr/screen-3.png" alt="Final screen 3" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 4</span><img src="assets/images/preppr/screen-4.png" alt="Final screen 4" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 5</span><img src="assets/images/preppr/screen-5.png" alt="Final screen 5" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 6</span><img src="assets/images/preppr/screen-6.png" alt="Final screen 6" loading="lazy" onerror="this.remove()"></figure>
+      </div>
+      <div class="pp-reel-nav">
+        <button type="button" data-dir="-1" aria-label="Previous screens">&larr;</button>
+        <button type="button" data-dir="1" aria-label="Next screens">&rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 13 CONCLUSION ============ -->
+  <section class="pp-sec pp-light" id="conclusion">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/13</span><h2>Conclusion</h2></div>
+      <p class="pp-copy reveal">Revisiting my designathon submission let me focus on what mattered most: a simple, student-first flow. Preppr shows how budget, time and dietary needs can shape a recipe app that feels approachable rather than overwhelming.</p>
+    </div>
+  </section>
+
+  <!-- ============ THANK YOU ============ -->
+  <section class="pp-sec pp-dark pp-thanks">
+    <div class="pp-row">
+      <div class="pp-head reveal">
+        <span class="pp-sticker pp-sticker-sign">Designed by: Pragathi Ilango</span>
+        <h2>Thank you for reading!</h2>
+      </div>
+      <div class="reveal">
+        <p class="pp-copy">Design a website or mobile application that provides easy, cheap, and delicious recipes for UTD students.</p>
+        <a class="pp-btn" href="projects.html">Back to all work</a>
+      </div>
+    </div>
+  </section>
+
+  <div data-shared-footer></div>
+
+  <script src="shared.js"></script>
+  <script src="preppr.js"></script>
+</body>
+</html>
