@@ -147,18 +147,7 @@ if (signature) {
 /* ---------------- 5–9 POLAROID CAROUSEL ----------------
    Fill this list to populate the carousel. Leave `src` empty to show
    an empty polaroid; add as many items as you like. */
-const POLAROIDS = [
-  { src: "", caption: "hiking" },
-  { src: "", caption: "travel" },
-  { src: "", caption: "cooking" },
-  { src: "", caption: "photography" },
-  { src: "", caption: "prince walks" },
-  { src: "", caption: "biking" },
-  { src: "", caption: "music" },
-  { src: "", caption: "friends" },
-  { src: "", caption: "weekend" },
-  { src: "", caption: "somewhere new" }
-];
+const POLAROIDS = Array.from({ length: 10 }, (_, i) => ({ src: `assets/images/A${i + 1}.jpeg` }));
 
 (function () {
   const track = document.getElementById("polaroidTrack");
@@ -173,16 +162,14 @@ const POLAROIDS = [
     if (item.src) {
       const img = document.createElement("img");
       img.src = item.src;
-      img.alt = item.alt || item.caption || "";
+      img.alt = item.alt || "";
       img.loading = "lazy";
       img.draggable = false;
       photo.appendChild(img);
     } else {
       photo.textContent = String(i + 1).padStart(2, "0");
     }
-    const cap = document.createElement("figcaption");
-    cap.textContent = item.caption || "";
-    fig.append(photo, cap);
+    fig.append(photo);
     track.appendChild(fig);
   });
 
