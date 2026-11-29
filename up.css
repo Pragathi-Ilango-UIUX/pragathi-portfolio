@@ -111,9 +111,9 @@ h1,h2,h3,h4{font-weight:400;margin:0}
 /* redesign groups */
 .up-tags{font-size:12px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)!important}
 .up-focus-title{color:var(--cream)!important;margin-top:1.8em!important}
-.up-focus{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px;margin-top:.8em!important}
-.up-focus li{position:relative;padding-left:20px;color:var(--soft)}
-.up-focus li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 2px var(--gold)}
+.up-focus{list-style:disc;padding:0 0 0 1.2em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px;margin-top:.8em!important}
+.up-focus li{color:var(--soft)}
+.up-focus li::marker{color:var(--cream)}
 
 /* small dashed frame, like the rest of the portfolio */
 .dash{position:relative}

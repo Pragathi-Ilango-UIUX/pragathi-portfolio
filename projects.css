@@ -173,12 +173,10 @@ body.projects-page{
 }
 .project-link{cursor:pointer}
 
-/* bubbles (Behance, awards, etc.) */
+/* bubbles (Behance, awards, etc.): a row under the description */
 .project-tags{
-  position:absolute;z-index:3;
-  top:clamp(24px,3.6vw,58px);right:clamp(24px,3.6vw,58px);
-  margin:0;padding:0;list-style:none;
-  display:flex;flex-direction:column;align-items:flex-end;gap:7px;
+  margin:14px 0 0;padding:0;list-style:none;
+  display:flex;flex-wrap:wrap;gap:7px;min-height:28px;
 }
 .project-tags li{
   border:1px solid currentColor;border-radius:999px;
@@ -215,8 +213,8 @@ body.projects-page{
 .project-preview img,
 .project-preview-placeholder{
   width:100%;height:100%;
-  object-fit:cover;           /* every image fills the same frame */
-  object-position:center top;
+  object-fit:contain;         /* keep each image's own ratio, fitted inside the frame */
+  object-position:center;
   display:grid;place-items:center;
 }
 .project-preview-placeholder{
