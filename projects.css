@@ -187,7 +187,7 @@ body.projects-page{
 }
 .project-panel:hover .project-tags li,
 .project-panel:focus-within .project-tags li,
-.project-panel.is-selected .project-tags li{color:var(--work-black)}
+.project-panel.is-selected .project-tags li{color:var(--hover-ink,var(--work-black))}
 
 .project-number{
   position:relative;z-index:3;
@@ -217,6 +217,15 @@ body.projects-page{
   object-position:center;
   display:grid;place-items:center;
 }
+/* a real image laid over the label: if the file is missing it removes itself */
+.project-preview-placeholder{position:relative}
+.project-preview-placeholder:has(img){background:none;border:0;color:transparent}
+.project-preview-placeholder img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:contain;
+  background:var(--hover-bg,#252321);
+}
 .project-preview-placeholder{
   background:#252321;
   border:1px solid rgba(255,244,220,.18);
@@ -236,11 +245,11 @@ body.projects-page{
 .project-copy{position:relative;z-index:3;flex:0 0 auto}
 .project-copy h2{
   margin:0 0 12px;
-  font-family:Arial,Helvetica,sans-serif;
-  font-size:clamp(22px,2.2vw,42px);
-  font-weight:700;
-  line-height:1.05;
-  letter-spacing:-.01em;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(24px,2.55vw,48px);
+  font-weight:400;
+  line-height:1.04;
+  letter-spacing:-.035em;
   color:var(--work-cream);
 }
 .project-copy p{
@@ -255,7 +264,7 @@ body.projects-page{
 /* cream wipe on hover */
 .project-panel::before{
   content:"";position:absolute;inset:0;z-index:0;
-  background:var(--work-cream);
+  background:var(--hover-bg,var(--work-cream));
   transform:scaleY(0);transform-origin:bottom;
   transition:transform .52s cubic-bezier(.22,.75,.18,1);
 }
@@ -274,7 +283,7 @@ body.projects-page{
 .project-panel:focus-within .project-copy p,
 .project-panel.is-selected .project-number,
 .project-panel.is-selected .project-copy h2,
-.project-panel.is-selected .project-copy p{color:var(--work-black)}
+.project-panel.is-selected .project-copy p{color:var(--hover-ink,var(--work-black))}
 
 /* touch screens have no hover: always show the previews */
 @media (hover:none){
