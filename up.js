@@ -1,7 +1,7 @@
 /* =========================================================
    UP.org case study
    Images (missing ones show a placeholder):
-     assets/images/up1..up9.png          hero wall
+     assets/images/up1..up8 (jpg/webp)   hero wall
      assets/images/up/<key>-before.png    redesign sliders
      assets/images/up/<key>-after.png       keys: foundation, topics,
                                             learning, languages, connections
@@ -122,7 +122,7 @@ document.querySelectorAll(".ba").forEach((slider) => {
 
   setInterval(() => {
     if (!visible || document.hidden) return;
-    const tiles = [...wall.children];
+    const tiles = [...wall.querySelectorAll(".wall-tile")];   // the centre logo never moves
     const i = Math.floor(Math.random() * tiles.length);
     let j = Math.floor(Math.random() * (tiles.length - 1));
     if (j >= i) j++;
