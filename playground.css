@@ -83,7 +83,7 @@ button {
   --fs: min(12.6cqw, 172px);   /* two lines, never wraps differently */
   --rows: 2;
   margin: 0;
-  padding-bottom: calc(var(--fs) * 0.78);
+  padding-bottom: calc(var(--fs) * 1.02);
   color: var(--cream);
   font-size: var(--fs);
   line-height: 0.9;
@@ -99,13 +99,13 @@ button {
   --fs: min(12.6cqw, 172px);
   --rows: 2;
   position: absolute;
-  right: 0.5cqw;
+  right: 5cqw;
   /* sits just under the last line, tucked up into the end of "Be" */
   top: calc(var(--fs) * (0.9 * (var(--rows) - 1) + 0.68));
   margin: 0;
   color: #111;
   font-family: "Caveat", cursive;
-  font-size: calc(var(--fs) * 1.1);
+  font-size: calc(var(--fs) * 1.45);
   font-weight: 600;
   line-height: 0.72;
   letter-spacing: -0.035em;
@@ -564,9 +564,9 @@ button {
 .personal-section .work-heading h2{white-space:nowrap;font-size:clamp(30px,4.9vw,82px)}
 
 /* posters: 4 across, shown whole (never cropped) */
-.playground-page .poster-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
-.playground-page .poster-tile{aspect-ratio:.7/1;padding:clamp(6px,.6vw,10px)}
-.poster-tile img{display:block;width:100%;height:100%;object-fit:contain}
+.playground-page .poster-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);align-items:start}
+.playground-page .poster-tile{aspect-ratio:auto;padding:0;background:none;box-shadow:none}
+.poster-tile img{display:block;width:100%;height:auto}
 .ui-device{overflow:hidden}
 .ui-device img{width:100%;height:100%;object-fit:cover}
 @media (max-width:760px){.playground-page .poster-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -1140,18 +1140,26 @@ a {
   font-size: clamp(29px, 2.5vw, 45px);
   text-align: right;
 
-  /* arrow sits to the left of the words */
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 10px;
 }
 
-.wake-up-note .note-arrow-img {
-  flex: 0 0 auto;
-  width: clamp(90px, 8vw, 140px);
+/* arrows hang off the words: sized in em so they track the text */
+.note-words {
+  position: relative;
+  display: inline-block;
+  text-align: left;
+}
+
+.note-arrow-img {
+  position: absolute;
   height: auto;
-  margin-top: .3em;
+  max-width: none;
+}
+
+/* tail sits just above "time", head curls down to the left */
+.wake-up-note .note-arrow-img {
+  width: 3em;
+  left: -2.4em;
+  bottom: calc(100% - .12em);
 }
 
 .wake-up-note svg {
@@ -1170,11 +1178,11 @@ a {
   font-size: clamp(27px, 2.25vw, 40px);
 }
 
+/* tail starts under the "k" of work, head points up to the right */
 .back-to-work-note .note-arrow-img {
-  display: block;
-  width: clamp(110px, 9vw, 160px);
-  height: auto;
-  margin-top: 6px;
+  width: 3.4em;
+  left: calc(100% - .45em);
+  top: calc(100% - 1.45em);
 }
 
 .wake-up-note path,
