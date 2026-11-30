@@ -71,6 +71,15 @@
     </footer>
   `;
 
+  /* the footer uses Playfair Display on every page, so load it
+     anywhere a page hasn't already */
+  if (![...document.querySelectorAll('link[href*="fonts.googleapis.com/css"]')].some((l) => l.href.includes("Playfair"))) {
+    const font = document.createElement("link");
+    font.rel = "stylesheet";
+    font.href = "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,500&display=swap";
+    document.head.appendChild(font);
+  }
+
   const headerMounts = document.querySelectorAll("[data-shared-header]");
   const footerMounts = document.querySelectorAll("[data-shared-footer]");
 
