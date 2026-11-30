@@ -414,7 +414,7 @@ body[data-header-theme="orange-cream"] .site-header{
   width:min(100%,1500px);
   margin:0 auto;
   /* room below the cue for the "say hi" line */
-  padding-bottom:15cqw;
+  padding-bottom:19cqw;
 }
 
 .site-footer.site-footer .footer-cue-svg{
@@ -428,7 +428,7 @@ body[data-header-theme="orange-cream"] .site-header{
 .site-footer.site-footer .footer-display p{
   position:absolute;
   right:-1cqw;
-  top:15.5cqw;
+  top:19.5cqw;
   margin:0;
 
   color:#000;

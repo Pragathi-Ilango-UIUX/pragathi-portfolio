@@ -1139,6 +1139,19 @@ a {
 
   font-size: clamp(29px, 2.5vw, 45px);
   text-align: right;
+
+  /* arrow sits to the left of the words */
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.wake-up-note .note-arrow-img {
+  flex: 0 0 auto;
+  width: clamp(90px, 8vw, 140px);
+  height: auto;
+  margin-top: .3em;
 }
 
 .wake-up-note svg {
@@ -1157,10 +1170,11 @@ a {
   font-size: clamp(27px, 2.25vw, 40px);
 }
 
-.back-to-work-note svg {
-  width: 190px;
-  height: auto;
+.back-to-work-note .note-arrow-img {
   display: block;
+  width: clamp(110px, 9vw, 160px);
+  height: auto;
+  margin-top: 6px;
 }
 
 .wake-up-note path,
