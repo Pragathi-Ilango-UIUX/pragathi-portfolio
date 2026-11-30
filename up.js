@@ -1,7 +1,7 @@
 /* =========================================================
    UP.org case study
    Images (missing ones show a placeholder):
-     assets/images/up/hero-1..8.png       hero wall
+     assets/images/up1..up9.png          hero wall
      assets/images/up/<key>-before.png    redesign sliders
      assets/images/up/<key>-after.png       keys: foundation, topics,
                                             learning, languages, connections
