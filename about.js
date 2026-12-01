@@ -147,7 +147,19 @@ if (signature) {
 /* ---------------- 5–9 POLAROID CAROUSEL ----------------
    Fill this list to populate the carousel. Leave `src` empty to show
    an empty polaroid; add as many items as you like. */
-const POLAROIDS = Array.from({ length: 10 }, (_, i) => ({ src: `assets/images/A${i + 1}.jpeg` }));
+/* pos = object-position, to nudge the crop (a higher % shows more of the bottom) */
+const POLAROIDS = [
+  { src: "assets/images/A1.jpeg",  caption: "california sunsets",  pos: "center 72%" },
+  { src: "assets/images/A2.jpeg",  caption: "rajasthani thaali",   pos: "center 68%" },
+  { src: "assets/images/A3.jpeg",  caption: "prince" },
+  { src: "assets/images/A4.jpeg",  caption: "ventura, CA" },
+  { src: "assets/images/A5.jpeg",  caption: "udaipur 2026" },
+  { src: "assets/images/a6.jpeg",  caption: "nycccc" },
+  { src: "assets/images/a7.jpeg",  caption: "antelope canyon" },
+  { src: "assets/images/A8.jpeg",  caption: "the balancing act" },
+  { src: "assets/images/A9.jpeg",  caption: "work mode" },
+  { src: "assets/images/A10.jpeg", caption: "", pos: "center 72%" }
+];
 
 (function () {
   const track = document.getElementById("polaroidTrack");
@@ -165,11 +177,17 @@ const POLAROIDS = Array.from({ length: 10 }, (_, i) => ({ src: `assets/images/A$
       img.alt = item.alt || "";
       img.loading = "lazy";
       img.draggable = false;
+      if (item.pos) img.style.objectPosition = item.pos;
       photo.appendChild(img);
     } else {
       photo.textContent = String(i + 1).padStart(2, "0");
     }
     fig.append(photo);
+    if (item.caption) {
+      const cap = document.createElement("figcaption");
+      cap.textContent = item.caption;
+      fig.appendChild(cap);
+    }
     track.appendChild(fig);
   });
 
