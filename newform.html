@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NewForm × Wix Studio | Pragathi Ilango</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="newform.css" />
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<!--
+  IMAGES — put the three site screenshots in assets/images/newform/
+    site-1.png, site-2.png, site-3.png
+  Until a file exists, its card shows a soft placeholder.
+-->
+<body class="newform-page" data-header-theme="light" data-page="work">
+  <div data-shared-header></div>
+
+  <main class="nf-main dotted-bg">
+    <header class="nf-head reveal">
+      <p class="nf-kicker">2024 · Wix Studio challenges</p>
+      <h1>NewForm × Wix Studio</h1>
+      <p class="nf-intro">Websites designed and built in Wix Studio for NewForm’s design challenges, each one a quick, prompt-driven exploration of layout, typography and interaction.</p>
+    </header>
+
+    <div class="nf-grid">
+      <article class="nf-card reveal">
+        <div class="nf-image">
+          <span>site 01</span>
+          <img src="assets/images/newform/site-1.png" alt="Site 1 preview" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="nf-copy">
+          <h2>Site One</h2>
+          <p>A short description of the prompt, the idea behind the design and what you focused on.</p>
+          <ul class="nf-pills"><li>3rd Place</li></ul>
+        </div>
+      </article>
+
+      <article class="nf-card reveal">
+        <div class="nf-image">
+          <span>site 02</span>
+          <img src="assets/images/newform/site-2.png" alt="Site 2 preview" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="nf-copy">
+          <h2>Site Two</h2>
+          <p>A short description of the prompt, the idea behind the design and what you focused on.</p>
+          <ul class="nf-pills"><li>3rd Place</li><li>Honorable Mention</li></ul>
+        </div>
+      </article>
+
+      <article class="nf-card reveal">
+        <div class="nf-image">
+          <span>site 03</span>
+          <img src="assets/images/newform/site-3.png" alt="Site 3 preview" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="nf-copy">
+          <h2>Site Three</h2>
+          <p>A short description of the prompt, the idea behind the design and what you focused on.</p>
+          <ul class="nf-pills"><li>Honorable Mention</li></ul>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div data-shared-footer></div>
+
+  <script src="shared.js"></script>
+  <script>
+    /* cards settle in one by one as they scroll into view */
+    (() => {
+      const items = document.querySelectorAll(".reveal");
+      items.forEach((el, i) => el.style.setProperty("--d", `${(i % 4) * 110}ms`));
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+      }), { threshold: 0.15 });
+      items.forEach((el) => io.observe(el));
+    })();
+  </script>
+</body>
+</html>

@@ -1178,11 +1178,12 @@ a {
   font-size: clamp(27px, 2.25vw, 40px);
 }
 
-/* tail starts under the "k" of work, head points up to the right */
+/* flipped: tail starts just above the "k" of work, head points down to the right */
 .back-to-work-note .note-arrow-img {
   width: 3.4em;
   left: calc(100% - .45em);
-  top: calc(100% - 1.45em);
+  top: -.8em;
+  transform: scaleY(-1);
 }
 
 .wake-up-note path,

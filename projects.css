@@ -217,6 +217,12 @@ body.projects-page{
   object-position:center;
   display:grid;place-items:center;
 }
+/* logos sit smaller and centred in the frame (SIMBCM is a full screenshot, so it keeps the full frame) */
+.project-preview{display:flex;align-items:center;justify-content:center}
+.project-panel:not(.final-panel) .project-preview > img{
+  display:block;width:58%;height:58%;max-width:340px;margin:auto;
+}
+
 /* a real image laid over the label: if the file is missing it removes itself */
 .project-preview-placeholder{position:relative}
 .project-preview-placeholder:has(img){background:none;border:0;color:transparent}

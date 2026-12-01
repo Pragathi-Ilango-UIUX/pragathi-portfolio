@@ -404,8 +404,9 @@ body[data-header-theme="orange-cream"] .site-header{
 }
 
 /* Large cue statement.
-   Everything inside is sized from this box (cqw), so "say hi" keeps
-   the same slight overlap with "this is your cue" at every width. */
+   Everything inside is sized from this box (cqw), so the layout is
+   identical at every width: the cue runs ~3/4 across, and "say hi"
+   tucks in under the comma on the right, short of the edge. */
 .site-footer.site-footer .footer-display{
   position:relative;
   flex:0 0 auto;
@@ -413,13 +414,13 @@ body[data-header-theme="orange-cream"] .site-header{
 
   width:min(100%,1500px);
   margin:0 auto;
-  /* room below the cue for the "say hi" line */
-  padding-bottom:15cqw;
+  /* cue is ~14.9cqw tall; this leaves room for "say hi" below it */
+  padding-bottom:11.4cqw;
 }
 
 .site-footer.site-footer .footer-cue-svg{
   display:block;
-  width:100%;
+  width:77cqw;
   max-width:none;
   height:auto;
   object-fit:contain;
@@ -427,13 +428,13 @@ body[data-header-theme="orange-cream"] .site-header{
 
 .site-footer.site-footer .footer-display p{
   position:absolute;
-  right:-1cqw;
-  top:18.8cqw;
+  right:3.5cqw;
+  top:12.6cqw;
   margin:0;
 
   color:#000;
   font-family:"Playfair Display",Georgia,serif;
-  font-size:16cqw;
+  font-size:17.4cqw;
   font-style:italic;
   font-weight:500;
   line-height:.72;
