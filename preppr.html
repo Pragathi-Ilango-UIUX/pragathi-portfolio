@@ -1,14 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
+<style>html{background:#ffffff;color:#22212F}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
   <title>Preppr | Pragathi Ilango</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pragathi Ilango" />
+  <meta property="og:title" content="Preppr | Pragathi Ilango" />
+  <meta property="og:description" content="Preppr: a recipe app designed to help students cook simple, affordable, and personalized meals without the stress." />
+  <meta property="og:url" content="https://pragathi-ilango.com/preppr" />
+  <link rel="canonical" href="https://pragathi-ilango.com/preppr" />
+  <meta property="og:image" content="https://pragathi-ilango.com/assets/images/MORNING_BREW.png" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Preppr | Pragathi Ilango" />
+  <meta name="twitter:description" content="Preppr: a recipe app designed to help students cook simple, affordable, and personalized meals without the stress." />
+  <meta name="twitter:image" content="https://pragathi-ilango.com/assets/images/MORNING_BREW.png" />
   <meta name="description" content="Preppr: a recipe app designed to help students cook simple, affordable, and personalized meals without the stress.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600&family=Quicksand:wght@500;600&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="preppr.css">
   <link rel="stylesheet" href="shared.css">
@@ -25,6 +44,7 @@
   <div class="pp-progress" aria-hidden="true"><i id="ppProgress"></i></div>
 
   <!-- ============ HERO ============ -->
+  <main id="main">
   <section class="pp-hero">
     <p class="pp-hero-desc">A recipe app designed to help students cook <b>simple</b>, <b>affordable</b>, and <b>personalized</b> meals without the stress.</p>
     <h1 class="pp-title" aria-label="Preppr">
@@ -44,7 +64,7 @@
     </div>
     <figure class="pp-media pp-overview-img reveal">
       <span class="pp-ph">Overview image</span>
-      <img src="assets/images/preppr/overview.png" alt="Preppr app overview" loading="lazy" onerror="this.remove()">
+      <img src="assets/images/preppr/overview.png" alt="Preppr app overview" onerror="this.remove()" loading="lazy" decoding="async">
     </figure>
     <p class="pp-copy pp-copy-narrow reveal">In this project, I focused on creating a minimal user flow that balances clarity with functionality, so students can quickly find recipes that match their lifestyle. This is a revamped version of my UTD 2022 Designathon submission, where I revisited the original concept and refined the design to highlight a streamlined, student-first experience.</p>
   </section>
@@ -96,19 +116,19 @@
       <article class="pp-persona is-active" data-p="0">
         <figure class="pp-avatar">
           <span class="pp-ph">Ali</span>
-          <img src="assets/images/preppr/persona-1.png" alt="Ali Khan" loading="lazy" onerror="this.remove()">
+          <img src="assets/images/preppr/persona-1.png" alt="Ali Khan" onerror="this.remove()" loading="lazy" decoding="async">
           <figcaption>Ali Khan (Student)</figcaption>
         </figure>
         <div class="pp-persona-body">
           <p class="pp-quote">&ldquo;I don&rsquo;t know many recipes, and cooking feels overwhelming.&rdquo;</p>
           <div class="pp-cards3">
-            <div class="pp-card"><h4>Role</h4><p>Undergraduate student (tight budget, limited cooking experience)</p></div>
-            <div class="pp-card"><h4>Tech Savviness</h4><p>Comfortable with basic apps, but prefers simple and intuitive interfaces</p></div>
-            <div class="pp-card"><h4>Meal Awareness</h4><p>Low: repeats meals, often buys snacks or takeout, struggles to balance nutrition</p></div>
+            <div class="pp-card"><h3>Role</h3><p>Undergraduate student (tight budget, limited cooking experience)</p></div>
+            <div class="pp-card"><h3>Tech Savviness</h3><p>Comfortable with basic apps, but prefers simple and intuitive interfaces</p></div>
+            <div class="pp-card"><h3>Meal Awareness</h3><p>Low: repeats meals, often buys snacks or takeout, struggles to balance nutrition</p></div>
           </div>
           <div class="pp-cards2">
-            <div class="pp-card"><h4>Pain</h4><ul><li>Limited recipe knowledge</li><li>Feels overwhelmed by cooking</li><li>Settles for unhealthy food (e.g. takeout and fast food)</li></ul></div>
-            <div class="pp-card"><h4>Needs</h4><ul><li>Quick, budget-friendly recipes</li><li>Ingredient-based search</li><li>Simple guidance for cooking basics</li></ul></div>
+            <div class="pp-card"><h3>Pain</h3><ul><li>Limited recipe knowledge</li><li>Feels overwhelmed by cooking</li><li>Settles for unhealthy food (e.g. takeout and fast food)</li></ul></div>
+            <div class="pp-card"><h3>Needs</h3><ul><li>Quick, budget-friendly recipes</li><li>Ingredient-based search</li><li>Simple guidance for cooking basics</li></ul></div>
           </div>
         </div>
       </article>
@@ -116,19 +136,19 @@
       <article class="pp-persona" data-p="1">
         <figure class="pp-avatar">
           <span class="pp-ph">Jay</span>
-          <img src="assets/images/preppr/persona-2.png" alt="Jay Yang" loading="lazy" onerror="this.remove()">
+          <img src="assets/images/preppr/persona-2.png" alt="Jay Yang" onerror="this.remove()" loading="lazy" decoding="async">
           <figcaption>Jay Yang (Student Athlete)</figcaption>
         </figure>
         <div class="pp-persona-body">
           <p class="pp-quote">&ldquo;I need quick, protein-heavy meals that actually fit my diet.&rdquo;</p>
           <div class="pp-cards3">
-            <div class="pp-card"><h4>Role</h4><p>Student athlete (busy schedule, fitness-focused)</p></div>
-            <div class="pp-card"><h4>Tech Savviness</h4><p>Open to using apps for food and fitness, but needs efficiency</p></div>
-            <div class="pp-card"><h4>Meal Awareness</h4><p>Medium: knows dietary requirements but lacks variety and time to prepare meals</p></div>
+            <div class="pp-card"><h3>Role</h3><p>Student athlete (busy schedule, fitness-focused)</p></div>
+            <div class="pp-card"><h3>Tech Savviness</h3><p>Open to using apps for food and fitness, but needs efficiency</p></div>
+            <div class="pp-card"><h3>Meal Awareness</h3><p>Medium: knows dietary requirements but lacks variety and time to prepare meals</p></div>
           </div>
           <div class="pp-cards2">
-            <div class="pp-card"><h4>Pain</h4><ul><li>Eats the same meals repeatedly</li><li>Struggles to balance protein intake with time constraints</li><li>Few allergy-friendly options available</li></ul></div>
-            <div class="pp-card"><h4>Needs</h4><ul><li>High-protein, customizable meal options</li><li>Quick-prep recipes that fit a training schedule</li><li>Filtering by dietary restrictions</li></ul></div>
+            <div class="pp-card"><h3>Pain</h3><ul><li>Eats the same meals repeatedly</li><li>Struggles to balance protein intake with time constraints</li><li>Few allergy-friendly options available</li></ul></div>
+            <div class="pp-card"><h3>Needs</h3><ul><li>High-protein, customizable meal options</li><li>Quick-prep recipes that fit a training schedule</li><li>Filtering by dietary restrictions</li></ul></div>
           </div>
         </div>
       </article>
@@ -136,19 +156,19 @@
       <article class="pp-persona" data-p="2">
         <figure class="pp-avatar">
           <span class="pp-ph">Gia</span>
-          <img src="assets/images/preppr/persona-3.png" alt="Gia Chen" loading="lazy" onerror="this.remove()">
+          <img src="assets/images/preppr/persona-3.png" alt="Gia Chen" onerror="this.remove()" loading="lazy" decoding="async">
           <figcaption>Gia Chen (Teaching Assistant)</figcaption>
         </figure>
         <div class="pp-persona-body">
           <p class="pp-quote">&ldquo;My schedule is packed. I just need meals that are fast and convenient.&rdquo;</p>
           <div class="pp-cards3">
-            <div class="pp-card"><h4>Role</h4><p>Teaching assistant (juggles academics, teaching, and personal commitments)</p></div>
-            <div class="pp-card"><h4>Tech Savviness</h4><p>Comfortable with digital tools but values convenience</p></div>
-            <div class="pp-card"><h4>Meal Awareness</h4><p>Aware of healthy eating, but constrained by time and energy, so rarely cooks balanced meals</p></div>
+            <div class="pp-card"><h3>Role</h3><p>Teaching assistant (juggles academics, teaching, and personal commitments)</p></div>
+            <div class="pp-card"><h3>Tech Savviness</h3><p>Comfortable with digital tools but values convenience</p></div>
+            <div class="pp-card"><h3>Meal Awareness</h3><p>Aware of healthy eating, but constrained by time and energy, so rarely cooks balanced meals</p></div>
           </div>
           <div class="pp-cards2">
-            <div class="pp-card"><h4>Pain</h4><ul><li>Relies heavily on takeout and meal services</li><li>Feels constrained by lack of time and energy</li><li>Stress from repetitive, limited food options</li></ul></div>
-            <div class="pp-card"><h4>Needs</h4><ul><li>Affordable, quick-prep meals</li><li>Simple shopping lists with accessible ingredients</li><li>Recipes that fit a busy, structured schedule</li></ul></div>
+            <div class="pp-card"><h3>Pain</h3><ul><li>Relies heavily on takeout and meal services</li><li>Feels constrained by lack of time and energy</li><li>Stress from repetitive, limited food options</li></ul></div>
+            <div class="pp-card"><h3>Needs</h3><ul><li>Affordable, quick-prep meals</li><li>Simple shopping lists with accessible ingredients</li><li>Recipes that fit a busy, structured schedule</li></ul></div>
           </div>
         </div>
       </article>
@@ -162,11 +182,11 @@
       <p class="pp-copy reveal">In this project, I followed a weekly design process, from initial research and brainstorming to wireframes, prototypes, and final refinements. My goal was not only to create a functional recipe app but also to deliver a clean, intuitive, and student-friendly experience.</p>
     </div>
     <ol class="pp-process">
-      <li class="reveal"><span>01</span><h4>Research</h4><p>Surveys, competitor review and student interviews.</p></li>
-      <li class="reveal"><span>02</span><h4>Define</h4><p>Personas, pain points and the core problem.</p></li>
-      <li class="reveal"><span>03</span><h4>Ideate</h4><p>Brainstorming features and mapping the user flow.</p></li>
-      <li class="reveal"><span>04</span><h4>Design</h4><p>Lo-fi wireframes into a high-fidelity system.</p></li>
-      <li class="reveal"><span>05</span><h4>Test</h4><p>Prototype feedback and final refinements.</p></li>
+      <li class="reveal"><span>01</span><h3>Research</h3><p>Surveys, competitor review and student interviews.</p></li>
+      <li class="reveal"><span>02</span><h3>Define</h3><p>Personas, pain points and the core problem.</p></li>
+      <li class="reveal"><span>03</span><h3>Ideate</h3><p>Brainstorming features and mapping the user flow.</p></li>
+      <li class="reveal"><span>04</span><h3>Design</h3><p>Lo-fi wireframes into a high-fidelity system.</p></li>
+      <li class="reveal"><span>05</span><h3>Test</h3><p>Prototype feedback and final refinements.</p></li>
     </ol>
   </section>
 
@@ -180,20 +200,20 @@
       <span class="pp-sticker pp-sticker-tl">Insights Gained From Competitor Analysis</span>
       <article class="pp-flip" tabindex="0">
         <div class="pp-flip-inner">
-          <div class="pp-flip-front"><span class="pp-ph">Competitor 1</span><img src="assets/images/preppr/competitor-1.png" alt="Competitor 1" loading="lazy" onerror="this.remove()"></div>
-          <div class="pp-flip-back"><h4>Competitor 1</h4><ul><li>Strength: placeholder</li><li>Gap: placeholder</li><li>Takeaway: placeholder</li></ul></div>
+          <div class="pp-flip-front"><span class="pp-ph">Competitor 1</span><img src="assets/images/preppr/competitor-1.png" alt="Competitor 1" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <div class="pp-flip-back"><h3>Competitor 1</h3><ul><li>Strength: placeholder</li><li>Gap: placeholder</li><li>Takeaway: placeholder</li></ul></div>
         </div>
       </article>
       <article class="pp-flip" tabindex="0">
         <div class="pp-flip-inner">
-          <div class="pp-flip-front"><span class="pp-ph">Competitor 2</span><img src="assets/images/preppr/competitor-2.png" alt="Competitor 2" loading="lazy" onerror="this.remove()"></div>
-          <div class="pp-flip-back"><h4>Competitor 2</h4><ul><li>Strength: placeholder</li><li>Gap: placeholder</li><li>Takeaway: placeholder</li></ul></div>
+          <div class="pp-flip-front"><span class="pp-ph">Competitor 2</span><img src="assets/images/preppr/competitor-2.png" alt="Competitor 2" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <div class="pp-flip-back"><h3>Competitor 2</h3><ul><li>Strength: placeholder</li><li>Gap: placeholder</li><li>Takeaway: placeholder</li></ul></div>
         </div>
       </article>
       <article class="pp-flip" tabindex="0">
         <div class="pp-flip-inner">
-          <div class="pp-flip-front"><span class="pp-ph">Competitor 3</span><img src="assets/images/preppr/competitor-3.png" alt="Competitor 3" loading="lazy" onerror="this.remove()"></div>
-          <div class="pp-flip-back"><h4>Competitor 3</h4><ul><li>Strength: placeholder</li><li>Gap: placeholder</li><li>Takeaway: placeholder</li></ul></div>
+          <div class="pp-flip-front"><span class="pp-ph">Competitor 3</span><img src="assets/images/preppr/competitor-3.png" alt="Competitor 3" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <div class="pp-flip-back"><h3>Competitor 3</h3><ul><li>Strength: placeholder</li><li>Gap: placeholder</li><li>Takeaway: placeholder</li></ul></div>
         </div>
       </article>
       <span class="pp-sticker pp-sticker-br">Key Findings</span>
@@ -212,7 +232,7 @@
     </div>
     <figure class="pp-media pp-wide reveal">
       <span class="pp-ph">User flow diagram</span>
-      <img src="assets/images/preppr/userflow.png" alt="Preppr user flow diagram" loading="lazy" onerror="this.remove()">
+      <img src="assets/images/preppr/userflow.png" alt="Preppr user flow diagram" onerror="this.remove()" loading="lazy" decoding="async">
     </figure>
   </section>
 
@@ -223,10 +243,10 @@
       <p class="pp-copy reveal">Quick low-fidelity wireframes helped test layout and hierarchy before any visual design. They focused on search, filters and the recipe page, the screens students would use most.</p>
     </div>
     <div class="pp-phones">
-      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 1</span><img src="assets/images/preppr/wireframe-1.png" alt="Lo-fi wireframe 1" loading="lazy" onerror="this.remove()"></figure>
-      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 2</span><img src="assets/images/preppr/wireframe-2.png" alt="Lo-fi wireframe 2" loading="lazy" onerror="this.remove()"></figure>
-      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 3</span><img src="assets/images/preppr/wireframe-3.png" alt="Lo-fi wireframe 3" loading="lazy" onerror="this.remove()"></figure>
-      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 4</span><img src="assets/images/preppr/wireframe-4.png" alt="Lo-fi wireframe 4" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 1</span><img src="assets/images/preppr/wireframe-1.png" alt="Lo-fi wireframe 1" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 2</span><img src="assets/images/preppr/wireframe-2.png" alt="Lo-fi wireframe 2" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 3</span><img src="assets/images/preppr/wireframe-3.png" alt="Lo-fi wireframe 3" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+      <figure class="pp-phone reveal"><span class="pp-ph">Wireframe 4</span><img src="assets/images/preppr/wireframe-4.png" alt="Lo-fi wireframe 4" onerror="this.remove()" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
@@ -274,12 +294,12 @@
     </div>
     <div class="pp-carousel reveal">
       <div class="pp-reel" id="ppReel" tabindex="0" aria-label="Final screens, scroll sideways">
-        <figure class="pp-phone"><span class="pp-ph">Screen 1</span><img src="assets/images/preppr/screen-1.png" alt="Final screen 1" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="pp-phone"><span class="pp-ph">Screen 2</span><img src="assets/images/preppr/screen-2.png" alt="Final screen 2" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="pp-phone"><span class="pp-ph">Screen 3</span><img src="assets/images/preppr/screen-3.png" alt="Final screen 3" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="pp-phone"><span class="pp-ph">Screen 4</span><img src="assets/images/preppr/screen-4.png" alt="Final screen 4" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="pp-phone"><span class="pp-ph">Screen 5</span><img src="assets/images/preppr/screen-5.png" alt="Final screen 5" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="pp-phone"><span class="pp-ph">Screen 6</span><img src="assets/images/preppr/screen-6.png" alt="Final screen 6" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 1</span><img src="assets/images/preppr/screen-1.png" alt="Final screen 1" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 2</span><img src="assets/images/preppr/screen-2.png" alt="Final screen 2" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 3</span><img src="assets/images/preppr/screen-3.png" alt="Final screen 3" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 4</span><img src="assets/images/preppr/screen-4.png" alt="Final screen 4" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 5</span><img src="assets/images/preppr/screen-5.png" alt="Final screen 5" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 6</span><img src="assets/images/preppr/screen-6.png" alt="Final screen 6" onerror="this.remove()" loading="lazy" decoding="async"></figure>
       </div>
       <div class="pp-reel-nav">
         <button type="button" data-dir="-1" aria-label="Previous screens">&larr;</button>
@@ -310,9 +330,11 @@
     </div>
   </section>
 
+  </main>
+
   <div data-shared-footer></div>
 
-  <script src="shared.js"></script>
-  <script src="preppr.js"></script>
+  <script src="shared.js" defer></script>
+  <script src="preppr.js" defer></script>
 </body>
 </html>

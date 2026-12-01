@@ -1,0 +1,6 @@
+# dependencies (never pushed)
+node_modules/
+
+# macOS / editor clutter
+.DS_Store
+.history/

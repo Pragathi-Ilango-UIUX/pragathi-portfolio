@@ -1,14 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
+<style>html{background:#050505;color:#FCF8F1}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
   <title>UP.org Redesign | Pragathi Ilango</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pragathi Ilango" />
+  <meta property="og:title" content="UP.org Redesign | Pragathi Ilango" />
+  <meta property="og:description" content="Case study: redesigning and rebuilding UnderstandingPrejudice.org on a custom WordPress CMS for Wesleyan University." />
+  <meta property="og:url" content="https://pragathi-ilango.com/up" />
+  <link rel="canonical" href="https://pragathi-ilango.com/up" />
+  <meta property="og:image" content="https://pragathi-ilango.com/assets/images/MORNING_BREW.png" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UP.org Redesign | Pragathi Ilango" />
+  <meta name="twitter:description" content="Case study: redesigning and rebuilding UnderstandingPrejudice.org on a custom WordPress CMS for Wesleyan University." />
+  <meta name="twitter:image" content="https://pragathi-ilango.com/assets/images/MORNING_BREW.png" />
   <meta name="description" content="Case study: redesigning and rebuilding UnderstandingPrejudice.org on a custom WordPress CMS for Wesleyan University.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="up.css">
   <link rel="stylesheet" href="shared.css">
@@ -20,19 +39,19 @@
   <!-- ============ HERO: shifting image wall + big UP logo ============ -->
   <section class="up-hero" id="top">
     <div class="up-wall" id="upWall" aria-hidden="true">
-      <div class="wall-tile" style="--bg:#12393b"><img src="assets/images/up1.jpg" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#2b2418"><img src="assets/images/up2.jpg" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#1B4D4F"><img src="assets/images/up3.jpg" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#3a2f1a"><img src="assets/images/up4.webp" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#1d1d1d"><img src="assets/images/up9.jpg" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#12393b"><img src="assets/images/up5.webp" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#2b2418"><img src="assets/images/up6.webp" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#1B4D4F"><img src="assets/images/up7.jpg" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#3a2f1a"><img src="assets/images/up8.jpg" alt="" onerror="this.remove()"></div>
+      <div class="wall-tile" style="--bg:#12393b"><img src="assets/images/up1.webp" alt="" onerror="this.remove()" width="1200" height="435" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#2b2418"><img src="assets/images/up2.webp" alt="" onerror="this.remove()" width="1186" height="435" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#1B4D4F"><img src="assets/images/up3.webp" alt="" onerror="this.remove()" width="1500" height="1000" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#3a2f1a"><img src="assets/images/up4.webp" alt="" onerror="this.remove()" width="1050" height="837" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#1d1d1d"><img src="assets/images/up9.jpg" alt="" onerror="this.remove()" width="868" height="298" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#12393b"><img src="assets/images/up5.min.webp" alt="" onerror="this.remove()" width="2557" height="1883" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#2b2418"><img src="assets/images/up6.webp" alt="" onerror="this.remove()" width="1200" height="800" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#1B4D4F"><img src="assets/images/up7.webp" alt="" onerror="this.remove()" width="1045" height="800" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#3a2f1a"><img src="assets/images/up8.webp" alt="" onerror="this.remove()" width="1200" height="434" decoding="async"></div>
     </div>
 
     <h1 class="up-logo">
-      <img src="assets/images/understanding_p.svg" alt="Understanding Prejudice">
+      <img src="assets/images/understanding_p.svg" alt="Understanding Prejudice" width="370" height="94" fetchpriority="high" decoding="async">
     </h1>
 
     <p class="up-hero-desc">A modern foundation for two decades of educational impact: redesigning and rebuilding UnderstandingPrejudice.org on a custom WordPress CMS.</p>
@@ -118,11 +137,11 @@
           <div class="ba" style="--pos:50%">
             <div class="ba-layer ba-before">
               <span class="ba-ph">Before · Establishing the foundation</span>
-              <img src="assets/images/up/foundation-before.png" alt="Establishing the foundation: original design" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/up/foundation-before.png" alt="Establishing the foundation: original design" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <div class="ba-layer ba-after">
               <span class="ba-ph">After · Establishing the foundation</span>
-              <img src="assets/images/up/foundation-after.png" alt="Establishing the foundation: redesigned" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/up/foundation-after.png" alt="Establishing the foundation: redesigned" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <span class="ba-tag ba-tag-l">Before</span>
             <span class="ba-tag ba-tag-r">After</span>
@@ -146,11 +165,11 @@
           <div class="ba" style="--pos:50%">
             <div class="ba-layer ba-before">
               <span class="ba-ph">Before · Making complex knowledge easier to explore</span>
-              <img src="assets/images/up/topics-before.png" alt="Making complex knowledge easier to explore: original design" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/up/topics-before.png" alt="Making complex knowledge easier to explore: original design" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <div class="ba-layer ba-after">
               <span class="ba-ph">After · Making complex knowledge easier to explore</span>
-              <img src="assets/images/up/topics-after.png" alt="Making complex knowledge easier to explore: redesigned" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/up/topics-after.png" alt="Making complex knowledge easier to explore: redesigned" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <span class="ba-tag ba-tag-l">Before</span>
             <span class="ba-tag ba-tag-r">After</span>
@@ -174,11 +193,11 @@
           <div class="ba" style="--pos:50%">
             <div class="ba-layer ba-before">
               <span class="ba-ph">Before · Designing for learning and discovery</span>
-              <img src="assets/images/up/learning-before.png" alt="Designing for learning and discovery: original design" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/up/learning-before.png" alt="Designing for learning and discovery: original design" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <div class="ba-layer ba-after">
               <span class="ba-ph">After · Designing for learning and discovery</span>
-              <img src="assets/images/up/learning-after.png" alt="Designing for learning and discovery: redesigned" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/up/learning-after.png" alt="Designing for learning and discovery: redesigned" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <span class="ba-tag ba-tag-l">Before</span>
             <span class="ba-tag ba-tag-r">After</span>
@@ -200,11 +219,11 @@
           <div class="ba" style="--pos:50%">
             <div class="ba-layer ba-before">
               <span class="ba-ph">Before · Multilingual content and accessibility</span>
-              <img src="assets/images/up/languages-before.png" alt="Multilingual content and accessibility: original design" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/up/languages-before.png" alt="Multilingual content and accessibility: original design" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <div class="ba-layer ba-after">
               <span class="ba-ph">After · Multilingual content and accessibility</span>
-              <img src="assets/images/up/languages-after.png" alt="Multilingual content and accessibility: redesigned" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/up/languages-after.png" alt="Multilingual content and accessibility: redesigned" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <span class="ba-tag ba-tag-l">Before</span>
             <span class="ba-tag ba-tag-r">After</span>
@@ -228,11 +247,11 @@
           <div class="ba" style="--pos:50%">
             <div class="ba-layer ba-before">
               <span class="ba-ph">Before · Connecting people, organizations, and action</span>
-              <img src="assets/images/up/connections-before.png" alt="Connecting people, organizations, and action: original design" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/up/connections-before.png" alt="Connecting people, organizations, and action: original design" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <div class="ba-layer ba-after">
               <span class="ba-ph">After · Connecting people, organizations, and action</span>
-              <img src="assets/images/up/connections-after.png" alt="Connecting people, organizations, and action: redesigned" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/up/connections-after.png" alt="Connecting people, organizations, and action: redesigned" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <span class="ba-tag ba-tag-l">Before</span>
             <span class="ba-tag ba-tag-r">After</span>
@@ -249,10 +268,10 @@
         <h3 class="up-head">Designed to work on every screen.</h3>
         <p>Many visitors arrive on phones and tablets, so every template was designed and tested across screen sizes rather than adapted at the end. Navigation collapses into a clear menu, long-form pages keep a comfortable reading width, and directories, book listings and exercises reflow into single-column layouts that stay easy to scan and tap.</p>
         <div class="up-phones">
-          <figure class="up-phone dash"><span class="ba-ph">Mobile 1</span><img src="assets/images/up/mobile-1.png" alt="Mobile view 1 of the redesigned site" loading="lazy" onerror="this.remove()"></figure>
-          <figure class="up-phone dash"><span class="ba-ph">Mobile 2</span><img src="assets/images/up/mobile-2.png" alt="Mobile view 2 of the redesigned site" loading="lazy" onerror="this.remove()"></figure>
-          <figure class="up-phone dash"><span class="ba-ph">Mobile 3</span><img src="assets/images/up/mobile-3.png" alt="Mobile view 3 of the redesigned site" loading="lazy" onerror="this.remove()"></figure>
-          <figure class="up-phone dash"><span class="ba-ph">Mobile 4</span><img src="assets/images/up/mobile-4.png" alt="Mobile view 4 of the redesigned site" loading="lazy" onerror="this.remove()"></figure>
+          <figure class="up-phone dash"><span class="ba-ph">Mobile 1</span><img src="assets/images/up/mobile-1.png" alt="Mobile view 1 of the redesigned site" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+          <figure class="up-phone dash"><span class="ba-ph">Mobile 2</span><img src="assets/images/up/mobile-2.png" alt="Mobile view 2 of the redesigned site" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+          <figure class="up-phone dash"><span class="ba-ph">Mobile 3</span><img src="assets/images/up/mobile-3.png" alt="Mobile view 3 of the redesigned site" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+          <figure class="up-phone dash"><span class="ba-ph">Mobile 4</span><img src="assets/images/up/mobile-4.png" alt="Mobile view 4 of the redesigned site" onerror="this.remove()" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </section>
@@ -315,7 +334,7 @@
 
   <div data-shared-footer></div>
 
-  <script src="shared.js"></script>
-  <script src="up.js"></script>
+  <script src="shared.js" defer></script>
+  <script src="up.js" defer></script>
 </body>
 </html>

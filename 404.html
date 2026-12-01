@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>document.documentElement.classList.add("js")</script>
+  <style>html{background:#FFF7DE;color:#111111}</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- GitHub Pages serves this page for any missing URL, even nested ones
+       like /work/old-page, so every relative path resolves from the site root -->
+  <base href="/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
+  <title>Page not found | Pragathi Ilango</title>
+  <meta name="description" content="This page doesn’t exist. Head back to Pragathi Ilango’s portfolio." />
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: #FFF7DE;
+      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .nf404 {
+      flex: 1;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: clamp(14px, 2vw, 24px);
+      padding: clamp(60px, 10vw, 140px) var(--shared-pad, 24px);
+      text-align: center;
+    }
+    .nf404 h1 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(110px, 22vw, 320px);
+      font-weight: 400;
+      line-height: .85;
+      letter-spacing: -.05em;
+      color: var(--portfolio-orange);
+    }
+    .nf404 .note {
+      margin: 0;
+      font-family: "Caveat", cursive;
+      font-size: clamp(28px, 3.2vw, 46px);
+      font-weight: 600;
+      transform: rotate(-3deg);
+    }
+    .nf404 p {
+      max-width: 42ch;
+      margin: 0;
+      font-size: clamp(15px, 1.05vw, 18px);
+      line-height: 1.6;
+    }
+    .nf404 a.home {
+      margin-top: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: #111;
+      color: #FFF7DE;
+      text-decoration: none;
+      font-size: 15px;
+      transition: background .25s ease, transform .25s ease;
+    }
+    .nf404 a.home:hover,
+    .nf404 a.home:focus-visible { background: var(--portfolio-orange); color: #111; transform: translateY(-2px); }
+  </style>
+</head>
+<body data-header-theme="light" data-page="">
+  <div data-shared-header></div>
+
+  <main class="nf404">
+    <h1>404</h1>
+    <p class="note">well, this is awkward…</p>
+    <p>The page you’re looking for doesn’t exist or has moved. Let’s get you back somewhere useful.</p>
+    <a class="home" href="/">Back to home</a>
+  </main>
+
+  <div data-shared-footer></div>
+
+  <script src="shared.js" defer></script>
+</body>
+</html>

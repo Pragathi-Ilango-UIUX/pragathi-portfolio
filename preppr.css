@@ -133,7 +133,7 @@ h1,h2,h3,h4{margin:0;font-weight:600}
   margin:34px auto 0;max-width:720px;background:var(--pp-cream);border-radius:20px;padding:24px 28px;text-align:center;
   animation:ppUp .5s var(--ease);
 }
-.pp-week-panel h4{font-family:Quicksand,sans-serif;font-size:20px;color:var(--pp-orange);margin-bottom:6px}
+.pp-week-panel h3{font-family:Quicksand,sans-serif;font-size:20px;color:var(--pp-orange);margin-bottom:6px}
 .pp-week-panel p{margin:0;color:#3a3946}
 
 /* ---------- personas ---------- */
@@ -168,7 +168,7 @@ h1,h2,h3,h4{margin:0;font-weight:600}
 .pp-cards2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
 .pp-card{background:var(--pp-navy-2);border-radius:14px;padding:18px 20px;transition:transform .3s var(--ease),background .3s}
 .pp-card:hover{transform:translateY(-3px);background:#353447}
-.pp-card h4{font-family:Quicksand,sans-serif;font-size:16px;color:var(--pp-white);margin-bottom:8px}
+.pp-card h3{font-family:Quicksand,sans-serif;font-size:16px;color:var(--pp-white);margin-bottom:8px}
 .pp-card p,.pp-card ul{margin:0;font-size:14px;color:rgba(255,255,255,.75)}
 .pp-card ul{padding-left:18px}
 
@@ -183,7 +183,7 @@ h1,h2,h3,h4{margin:0;font-weight:600}
 }
 .pp-process li:hover{transform:translateY(-6px);background:var(--pp-orange);color:var(--pp-cream)}
 .pp-process span{display:block;font-size:13px;opacity:.6;margin-bottom:30px}
-.pp-process h4{font-family:Quicksand,sans-serif;font-size:22px;margin-bottom:6px}
+.pp-process h3{font-family:Quicksand,sans-serif;font-size:22px;margin-bottom:6px}
 .pp-process p{margin:0;font-size:14px}
 
 /* ---------- competitive analysis ---------- */
@@ -203,7 +203,7 @@ h1,h2,h3,h4{margin:0;font-weight:600}
 .pp-flip-front,.pp-flip-back{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pp-flip-front{background:var(--pp-navy)}
 .pp-flip-back{background:var(--pp-orange);color:var(--pp-cream);transform:rotateY(180deg);padding:26px;display:flex;flex-direction:column;justify-content:center}
-.pp-flip-back h4{font-family:Quicksand,sans-serif;font-size:22px;margin-bottom:10px}
+.pp-flip-back h3{font-family:Quicksand,sans-serif;font-size:22px;margin-bottom:10px}
 .pp-flip-back ul{margin:0;padding-left:18px;font-size:15px}
 .pp-flip:focus-visible .pp-flip-back{outline:3px solid var(--pp-navy);outline-offset:3px}
 .pp-hint{max-width:1400px;margin:44px auto 0;font-size:13px;color:#8a8995}

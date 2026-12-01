@@ -1,0 +1,11 @@
+{
+  "name": "pragathi-portfolio",
+  "private": true,
+  "description": "Static portfolio site (GitHub Pages). npm is only used for build helpers.",
+  "scripts": {
+    "images": "node scripts/optimize-images.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

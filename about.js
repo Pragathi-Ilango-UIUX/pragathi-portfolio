@@ -154,10 +154,10 @@ const POLAROIDS = [
   { src: "assets/images/A3.jpeg",  caption: "prince" },
   { src: "assets/images/A4.jpeg",  caption: "ventura, CA" },
   { src: "assets/images/A5.jpeg",  caption: "udaipur 2026" },
-  { src: "assets/images/a6.jpeg",  caption: "nycccc" },
+  { src: "assets/images/a6.webp",  caption: "nycccc" },
   { src: "assets/images/a7.jpeg",  caption: "antelope canyon" },
-  { src: "assets/images/A8.jpeg",  caption: "the balancing act" },
-  { src: "assets/images/A9.jpeg",  caption: "work mode" },
+  { src: "assets/images/A8.webp",  caption: "the balancing act" },
+  { src: "assets/images/A9.webp",  caption: "work mode" },
   { src: "assets/images/A10.jpeg", caption: "", pos: "center 72%" }
 ];
 
@@ -174,7 +174,8 @@ const POLAROIDS = [
     if (item.src) {
       const img = document.createElement("img");
       img.src = item.src;
-      img.alt = item.alt || "";
+      img.alt = item.alt || item.caption || "";
+      img.decoding = "async";
       img.loading = "lazy";
       img.draggable = false;
       if (item.pos) img.style.objectPosition = item.pos;

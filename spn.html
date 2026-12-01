@@ -1,14 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
+<style>html{background:#050505;color:#FCF8F1}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
   <title>SPN Profiles | Pragathi Ilango</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pragathi Ilango" />
+  <meta property="og:title" content="SPN Profiles | Pragathi Ilango" />
+  <meta property="og:description" content="Case study: SPN Profiles." />
+  <meta property="og:url" content="https://pragathi-ilango.com/spn" />
+  <link rel="canonical" href="https://pragathi-ilango.com/spn" />
+  <meta property="og:image" content="https://pragathi-ilango.com/assets/images/MORNING_BREW.png" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SPN Profiles | Pragathi Ilango" />
+  <meta name="twitter:description" content="Case study: SPN Profiles." />
+  <meta name="twitter:image" content="https://pragathi-ilango.com/assets/images/MORNING_BREW.png" />
   <meta name="description" content="Case study: SPN Profiles.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
 
   <!-- shares the case-study layout with up.html -->
   <link rel="stylesheet" href="up.css">
@@ -21,18 +40,18 @@
   <!-- Images go in assets/images/spn/ : hero-1..8.png, logo.svg, <section>-before.png / -after.png, mobile-1..4.png -->
   <section class="up-hero" id="top">
     <div class="up-wall" id="upWall" aria-hidden="true">
-      <div class="wall-tile" style="--bg:#12393b"><img src="assets/images/spn/hero-1.png" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#2b2418"><img src="assets/images/spn/hero-2.png" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#1B4D4F"><img src="assets/images/spn/hero-3.png" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#3a2f1a"><img src="assets/images/spn/hero-4.png" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#1d1d1d"><img src="assets/images/spn/hero-5.png" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#12393b"><img src="assets/images/spn/hero-6.png" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#2b2418"><img src="assets/images/spn/hero-7.png" alt="" onerror="this.remove()"></div>
-      <div class="wall-tile" style="--bg:#1B4D4F"><img src="assets/images/spn/hero-8.png" alt="" onerror="this.remove()"></div>
+      <div class="wall-tile" style="--bg:#12393b"><img src="assets/images/spn/hero-1.png" alt="" onerror="this.remove()" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#2b2418"><img src="assets/images/spn/hero-2.png" alt="" onerror="this.remove()" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#1B4D4F"><img src="assets/images/spn/hero-3.png" alt="" onerror="this.remove()" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#3a2f1a"><img src="assets/images/spn/hero-4.png" alt="" onerror="this.remove()" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#1d1d1d"><img src="assets/images/spn/hero-5.png" alt="" onerror="this.remove()" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#12393b"><img src="assets/images/spn/hero-6.png" alt="" onerror="this.remove()" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#2b2418"><img src="assets/images/spn/hero-7.png" alt="" onerror="this.remove()" decoding="async"></div>
+      <div class="wall-tile" style="--bg:#1B4D4F"><img src="assets/images/spn/hero-8.png" alt="" onerror="this.remove()" decoding="async"></div>
     </div>
 
     <h1 class="up-logo">
-      <img src="assets/images/spn/logo.svg" alt="SPN Profiles" onerror="this.replaceWith(document.createTextNode('SPN Profiles'))">
+      <img src="assets/images/spn/logo.svg" alt="SPN Profiles" onerror="this.replaceWith(document.createTextNode('SPN Profiles'))" fetchpriority="high" decoding="async">
     </h1>
 
     <p class="up-hero-desc">Profile and account experience for Social Psychology Network, focused on clarity.</p>
@@ -110,11 +129,11 @@
           <div class="ba" style="--pos:50%">
             <div class="ba-layer ba-before">
               <span class="ba-ph">Before · Profile pages</span>
-              <img src="assets/images/spn/profiles-before.png" alt="Profile pages: before" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/spn/profiles-before.png" alt="Profile pages: before" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <div class="ba-layer ba-after">
               <span class="ba-ph">After · Profile pages</span>
-              <img src="assets/images/spn/profiles-after.png" alt="Profile pages: after" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/spn/profiles-after.png" alt="Profile pages: after" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <span class="ba-tag ba-tag-l">Before</span>
             <span class="ba-tag ba-tag-r">After</span>
@@ -137,11 +156,11 @@
           <div class="ba" style="--pos:50%">
             <div class="ba-layer ba-before">
               <span class="ba-ph">Before · Editing experience</span>
-              <img src="assets/images/spn/editing-before.png" alt="Editing experience: before" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/spn/editing-before.png" alt="Editing experience: before" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <div class="ba-layer ba-after">
               <span class="ba-ph">After · Editing experience</span>
-              <img src="assets/images/spn/editing-after.png" alt="Editing experience: after" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/spn/editing-after.png" alt="Editing experience: after" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <span class="ba-tag ba-tag-l">Before</span>
             <span class="ba-tag ba-tag-r">After</span>
@@ -164,11 +183,11 @@
           <div class="ba" style="--pos:50%">
             <div class="ba-layer ba-before">
               <span class="ba-ph">Before · Directory &amp; search</span>
-              <img src="assets/images/spn/directory-before.png" alt="Directory &amp; search: before" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/spn/directory-before.png" alt="Directory &amp; search: before" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <div class="ba-layer ba-after">
               <span class="ba-ph">After · Directory &amp; search</span>
-              <img src="assets/images/spn/directory-after.png" alt="Directory &amp; search: after" loading="lazy" onerror="this.remove()">
+              <img src="assets/images/spn/directory-after.png" alt="Directory &amp; search: after" onerror="this.remove()" loading="lazy" decoding="async">
             </div>
             <span class="ba-tag ba-tag-l">Before</span>
             <span class="ba-tag ba-tag-r">After</span>
@@ -185,10 +204,10 @@
         <h3 class="up-head">Designed to work on every screen.</h3>
         <p>Placeholder text. Replace this with the real content for this section once it is ready.</p>
         <div class="up-phones">
-          <figure class="up-phone dash"><span class="ba-ph">Mobile 1</span><img src="assets/images/spn/mobile-1.png" alt="Mobile view 1" loading="lazy" onerror="this.remove()"></figure>
-          <figure class="up-phone dash"><span class="ba-ph">Mobile 2</span><img src="assets/images/spn/mobile-2.png" alt="Mobile view 2" loading="lazy" onerror="this.remove()"></figure>
-          <figure class="up-phone dash"><span class="ba-ph">Mobile 3</span><img src="assets/images/spn/mobile-3.png" alt="Mobile view 3" loading="lazy" onerror="this.remove()"></figure>
-          <figure class="up-phone dash"><span class="ba-ph">Mobile 4</span><img src="assets/images/spn/mobile-4.png" alt="Mobile view 4" loading="lazy" onerror="this.remove()"></figure>
+          <figure class="up-phone dash"><span class="ba-ph">Mobile 1</span><img src="assets/images/spn/mobile-1.png" alt="Mobile view 1" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+          <figure class="up-phone dash"><span class="ba-ph">Mobile 2</span><img src="assets/images/spn/mobile-2.png" alt="Mobile view 2" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+          <figure class="up-phone dash"><span class="ba-ph">Mobile 3</span><img src="assets/images/spn/mobile-3.png" alt="Mobile view 3" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+          <figure class="up-phone dash"><span class="ba-ph">Mobile 4</span><img src="assets/images/spn/mobile-4.png" alt="Mobile view 4" onerror="this.remove()" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </section>
@@ -229,7 +248,7 @@
 
   <div data-shared-footer></div>
 
-  <script src="shared.js"></script>
-  <script src="up.js"></script>
+  <script src="shared.js" defer></script>
+  <script src="up.js" defer></script>
 </body>
 </html>

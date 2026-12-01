@@ -728,3 +728,82 @@ body[data-header-theme="orange-cream"] .site-header{
   }
 }
 
+
+
+/* =========================================================
+   LOADING SAFETY (all pages)
+   ========================================================= */
+
+/* images carry width/height attributes so the browser can reserve
+   their space before they load; this keeps them responsive.
+   (any class rule that sets a height still wins) */
+img { height: auto; }
+
+/* Elements below start hidden and are revealed by JavaScript.
+   They only stay hidden while JS is running (the <head> script adds
+   .js to <html>); without JS, or with reduced motion, they show at once. */
+html:not(.js) :is(.reveal, .reveal-card, .stagger-card, .calendar-scroll-reveal,
+  .skill-card li, .about-headline .ch, .pp-flow span) {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+html:not(.js) .about-photo-note { opacity: 1 !important; translate: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.reveal, .reveal-card, .stagger-card, .calendar-scroll-reveal,
+    .skill-card li, .about-headline .ch, .pp-flow span, .step-card .anim) {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .about-photo-note { opacity: 1 !important; translate: none !important; transition: none !important; }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY HELPERS (all pages)
+   ========================================================= */
+
+/* readable by screen readers and search engines, invisible on screen */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* hidden until a keyboard user tabs to it */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 3000;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font: 600 15px/1.2 Arial, Helvetica, sans-serif;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform .2s ease;
+}
+.skip-link:focus { transform: none; outline: 3px solid #ff9138; outline-offset: 2px; }
+main:focus { outline: none; }
+
+/* a clear focus ring for keyboard users wherever a page doesn't set its own.
+   :where() keeps it at zero specificity, so page styles still win. */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .skip-link { transition: none; }
+}

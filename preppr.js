@@ -67,7 +67,7 @@ const WEEKS = [
       b.setAttribute("aria-selected", String(k === i));
     });
     fill.style.transform = `scaleX(${i / (buttons.length - 1)})`;
-    panel.innerHTML = `<h4>${WEEKS[i].title}</h4><p>${WEEKS[i].text}</p>`;
+    panel.innerHTML = `<h3>${WEEKS[i].title}</h3><p>${WEEKS[i].text}</p>`;
     panel.style.animation = "none";
     void panel.offsetWidth;
     panel.style.animation = "";

@@ -39,6 +39,7 @@
           class="footer-cue-svg"
           src="assets/images/This_is_your_cue.svg"
           alt="This is your cue"
+          width="842" height="163" loading="lazy" decoding="async"
         >
         <p>say hi</p>
       </div>
@@ -46,16 +47,16 @@
       <div class="footer-contact">
         <div class="footer-socials">
           <a href="${CONFIG.social.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <img src="assets/images/linkedin.svg" alt="">
+            <img src="assets/images/linkedin.svg" alt="" width="262" height="262" loading="lazy" decoding="async">
           </a>
           <a href="${CONFIG.social.behance}" target="_blank" rel="noopener" aria-label="Behance">
-            <img src="assets/images/behance.svg" alt="">
+            <img src="assets/images/behance.svg" alt="" width="262" height="262" loading="lazy" decoding="async">
           </a>
           <a href="${CONFIG.social.dribbble}" target="_blank" rel="noopener" aria-label="Dribbble">
-            <img src="assets/images/dribbble.svg" alt="">
+            <img src="assets/images/dribbble.svg" alt="" width="262" height="262" loading="lazy" decoding="async">
           </a>
           <a href="${CONFIG.resumeUrl}" target="_blank" rel="noopener" aria-label="Resume">
-            <img src="assets/images/resume.svg" alt="">
+            <img src="assets/images/resume.svg" alt="" width="262" height="262" loading="lazy" decoding="async">
           </a>
         </div>
 
@@ -82,6 +83,18 @@
 
   const headerMounts = document.querySelectorAll("[data-shared-header]");
   const footerMounts = document.querySelectorAll("[data-shared-footer]");
+
+  /* "Skip to main content": first thing a keyboard user reaches */
+  const main = document.querySelector("main");
+  if (main && headerMounts.length) {
+    if (!main.id) main.id = "main";
+    if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+    const skip = document.createElement("a");
+    skip.className = "skip-link";
+    skip.href = "#" + main.id;
+    skip.textContent = "Skip to main content";
+    document.body.prepend(skip);
+  }
 
   headerMounts.forEach((mount) => {
     mount.outerHTML = headerMarkup;
