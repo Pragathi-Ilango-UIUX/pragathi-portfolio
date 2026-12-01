@@ -5,22 +5,22 @@
     resumeUrl: "assets/files/Pragathi_Ilango_Resume.pdf",
     email: "ilango.pragathi@gmail.com",
     social: {
-      linkedin: "#",
-      behance: "#",
-      dribbble: "#"
+      linkedin: "https://www.linkedin.com/in/ilangopragathi/",
+      behance: "https://www.behance.net/pragathiilango2",
+      dribbble: "https://dribbble.com/pragathi-ilango"
     }
   };
 
   const headerMarkup = `
     <header class="site-header">
-      <a class="site-logo-link" href="index.html" aria-label="Pragathi Ilango home">
+      <a class="site-logo-link" href="/" aria-label="Pragathi Ilango home">
         <span class="site-logo-mark" aria-hidden="true"></span>
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="projects.html" data-nav-key="work">Work</a>
-        <a href="about.html" data-nav-key="about">About</a>
-        <a href="playground.html" data-nav-key="playground">Playground</a>
+        <a href="/projects" data-nav-key="work">Work</a>
+        <a href="/about" data-nav-key="about">About</a>
+        <a href="/playground" data-nav-key="playground">Playground</a>
         <a href="${CONFIG.resumeUrl}" target="_blank" rel="noopener">Resume</a>
       </nav>
 
@@ -45,13 +45,13 @@
 
       <div class="footer-contact">
         <div class="footer-socials">
-          <a href="${CONFIG.social.linkedin}" aria-label="LinkedIn">
+          <a href="${CONFIG.social.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">
             <img src="assets/images/linkedin.svg" alt="">
           </a>
-          <a href="${CONFIG.social.behance}" aria-label="Behance">
+          <a href="${CONFIG.social.behance}" target="_blank" rel="noopener" aria-label="Behance">
             <img src="assets/images/behance.svg" alt="">
           </a>
-          <a href="${CONFIG.social.dribbble}" aria-label="Dribbble">
+          <a href="${CONFIG.social.dribbble}" target="_blank" rel="noopener" aria-label="Dribbble">
             <img src="assets/images/dribbble.svg" alt="">
           </a>
           <a href="${CONFIG.resumeUrl}" target="_blank" rel="noopener" aria-label="Resume">

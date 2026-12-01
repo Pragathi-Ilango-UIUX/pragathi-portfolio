@@ -110,7 +110,7 @@
   layout();
   setTimeout(() => show(0), 250);
 
-  /* Deep link (e.g. inspiration.html#books): start at the top, then scroll
+  /* Deep link (e.g. /inspiration#books): start at the top, then scroll
      through the stack on its own so the cards rise one after another and
      settle on the requested one. */
   function goToAnchor() {
