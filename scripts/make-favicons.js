@@ -17,9 +17,16 @@ const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
               left: Math.floor((side - width) / 2), right: Math.ceil((side - width) / 2), background: CLEAR })
     .png().toBuffer();
 
-  // browser tab icons: transparent, face filling the square
+  // browser tab icons: the face on a small cream circle, so the black hair
+  // still reads on dark browser tabs
   for (const size of [16, 32, 48, 192, 512]) {
-    await sharp(square).resize(size, size).png().toFile(`${OUT}/favicon-${size}.png`);
+    const face = Math.round(size * 0.86);
+    const circle = Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">` +
+      `<circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="#FFF7DE"/></svg>`);
+    await sharp(circle)
+      .composite([{ input: await sharp(square).resize(face, face).png().toBuffer(), gravity: "center" }])
+      .png().toFile(`${OUT}/favicon-${size}.png`);
   }
   // iPhone / iPad home screen: needs a solid background and some breathing room
   const inner = 150;

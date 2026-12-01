@@ -416,6 +416,13 @@ a {
 }
 
 
+/* The typed text and an invisible copy of the longest phrase share one grid
+   cell, so the line is always as tall as its longest phrase at any width and
+   the board below never gets pushed down while typing. */
+.typewriter-line { display: grid; min-height: 0; }
+.typewriter-line > .typewriter-text { grid-area: 1 / 1; }
+.typewriter-ghost { visibility: hidden; pointer-events: none; user-select: none; }
+
 /*
   The cursor is attached directly to the typed text.
   This prevents it from wrapping onto an unrelated line.
@@ -1168,12 +1175,11 @@ a {
   font-size: clamp(27px, 2.25vw, 40px);
 }
 
-/* flipped: tail starts just above the "k" of work, head points down to the right */
+/* tail starts under the "k" of work, head points up to the right */
 .back-to-work-note .note-arrow-img {
   width: 3.4em;
   left: calc(100% - .45em);
-  top: -.8em;
-  transform: scaleY(-1);
+  top: calc(100% - 1.45em);
 }
 
 .wake-up-note path,
@@ -2499,7 +2505,7 @@ a {
 }
 
 @container (max-width: 620px) {
-  .pin-surface { aspect-ratio: 5 / 19; }
+  .pin-surface { aspect-ratio: 100 / 306; }
 }
 
 /* =========================================================
