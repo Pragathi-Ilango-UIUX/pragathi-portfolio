@@ -65,10 +65,10 @@ img { display: block; max-width: 100%; }
   line-height: 1.65;
 }
 
-/* three cards across, then two, then one */
+/* two cards across, then one */
 .nf-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(18px, 2vw, 28px);
 }
 
@@ -141,6 +141,49 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
 }
 
+.nf-copy { display: flex; flex-direction: column; }
+.nf-copy .nf-pills { margin: 0 0 14px; }
+.nf-pills li.nf-award { background: var(--orange); border-color: var(--orange); color: #111; font-weight: 700; }
+
+/* skills sit at the bottom of each card, above the month + link */
+.nf-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 18px 0 0;
+  list-style: none;
+}
+.nf-skills li {
+  padding: 4px 10px;
+  border: 1px solid rgba(17, 17, 17, .22);
+  border-radius: 999px;
+  color: #333;
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+
+.nf-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(17, 17, 17, .1);
+  font-size: 14px;
+}
+.nf-month { color: #555; letter-spacing: .02em; }
+.nf-link {
+  color: #111;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.nf-link:hover { color: #b45309; }
+
 /* reveal */
 .reveal {
   opacity: 0;
@@ -150,11 +193,7 @@ img { display: block; max-width: 100%; }
 .reveal.is-visible { opacity: 1; transform: none; }
 .nf-card.reveal.is-visible:hover { transform: translateY(-7px); }
 
-@media (max-width: 1000px) {
-  .nf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 620px) {
+@media (max-width: 760px) {
   .nf-grid { grid-template-columns: 1fr; }
 }
 

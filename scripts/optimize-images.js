@@ -110,6 +110,11 @@ async function main() {
     if (upToDate && !FORCE) { skipped++; continue; }
 
     const max = maxWidthFor(src);
+    if (/\.webp$/i.test(src) && !hasOut) {
+      // a WebP whose original was deleted is already optimized; only shrink it if it is too wide
+      const { width } = await sharp(src).metadata();
+      if (width <= max) { jobs.pop(); small++; continue; }
+    }
     if (DRY) { console.log(`would build  ${rel(out)}  (max ${max}px)`); built++; continue; }
 
     const img = sharp(src, { failOn: "none" }).rotate();          // respect phone EXIF orientation

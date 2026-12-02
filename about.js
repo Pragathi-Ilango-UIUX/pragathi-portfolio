@@ -154,11 +154,11 @@ const POLAROIDS = [
   { src: "assets/images/A3.jpeg",  caption: "prince" },
   { src: "assets/images/A4.jpeg",  caption: "ventura, CA" },
   { src: "assets/images/A5.jpeg",  caption: "udaipur 2026" },
-  { src: "assets/images/a6.webp",  caption: "nycccc" },
+  { src: "assets/images/a6.min.webp",  caption: "nycccc" },
   { src: "assets/images/a7.jpeg",  caption: "antelope canyon" },
   { src: "assets/images/A8.webp",  caption: "the balancing act" },
-  { src: "assets/images/A9.webp",  caption: "work mode" },
-  { src: "assets/images/A10.jpeg", caption: "", pos: "center 72%" }
+  { src: "assets/images/a9.webp",  caption: "work mode" },
+  { src: "assets/images/A10.jpeg", caption: "bike rides", pos: "center 92%" }
 ];
 
 (function () {
