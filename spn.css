@@ -1,0 +1,66 @@
+/* =========================================================
+   SPN case study — extra pieces on top of up.css
+   (galleries instead of before/after sliders, feature rows,
+   partner site cards)
+   ========================================================= */
+
+/* a quiet divider label inside a section: "Before", "After", "Feature highlights" */
+.sp-sub{
+  display:flex;align-items:center;gap:14px;margin-top:2.6em!important;
+  font-size:12px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)!important;max-width:none!important;
+}
+.sp-sub::after{content:"";flex:1;height:1px;background:var(--faint)}
+
+/* image placeholder shared by every shot on this page */
+.sp-shot{
+  position:relative;margin:0;overflow:hidden;background:#161616;
+  display:grid;place-items:center;aspect-ratio:16/10;
+}
+.sp-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.sp-shot figcaption{
+  position:absolute;left:12px;bottom:12px;z-index:2;padding:4px 11px;border-radius:999px;
+  font-size:12px;color:var(--cream);background:rgba(5,5,5,.8);border:1px solid rgba(252,248,241,.25);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+/* while a shot is still a placeholder, its label is enough */
+.sp-shot:not(:has(img)) figcaption{display:none}
+
+/* before: a row of smaller, muted thumbnails */
+.sp-before{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:1em!important}
+.sp-before .sp-shot img{filter:grayscale(.35) brightness(.85);transition:filter .35s ease}
+.sp-before .sp-shot:hover img{filter:none}
+
+/* after: larger screenshots, one or two across */
+.sp-after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:1em!important}
+.sp-after .sp-shot:first-child{grid-column:1 / -1}
+
+/* feature highlights: screenshot beside a short explanation */
+.sp-features{list-style:none;padding:0;margin-top:1.2em!important;display:grid;gap:clamp(34px,4vw,56px)}
+.sp-feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.sp-feature:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.sp-feature:nth-child(even) .sp-shot{order:2}
+.sp-feature > div > span{display:block;color:var(--gold);font-size:13px;letter-spacing:.08em;margin-bottom:10px}
+.sp-feature h4{font-size:var(--lead);line-height:1.3;color:var(--cream);margin-bottom:8px}
+.sp-feature p{margin:0;font-size:15px}
+
+/* partner websites */
+.sp-partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:2.2em!important}
+.sp-partner{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.sp-partner .sp-shot{aspect-ratio:16/11}
+.sp-partner > div{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px}
+.sp-partner .up-tags{margin:0 0 10px!important}
+.sp-partner .up-link{margin-top:auto!important;align-self:flex-start;padding-top:18px}
+
+/* outcome list */
+.sp-outcome{list-style:none;padding:0;margin-top:1.8em!important;display:grid;gap:14px}
+.sp-outcome li{border-left:2px solid var(--gold);padding-left:18px;color:var(--soft)}
+
+@media (max-width:1000px){
+  .sp-partners{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .sp-before{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sp-after,.sp-partners{grid-template-columns:1fr}
+  .sp-feature,.sp-feature:nth-child(even){grid-template-columns:1fr}
+  .sp-feature:nth-child(even) .sp-shot{order:0}
+}
