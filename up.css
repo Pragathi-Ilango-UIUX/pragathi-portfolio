@@ -134,17 +134,17 @@ h1,h2,h3,h4{font-weight:400;margin:0}
   position:relative;aspect-ratio:16/10;overflow:hidden;background:#161616;
   cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;
 }
-.ba-layer{position:absolute;inset:0;display:grid;place-items:center}
-.ba-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ba-layer{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.ba-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;-webkit-user-drag:none;user-select:none}
 .ba-ph{font-family:"Caveat",cursive;font-size:clamp(20px,2vw,28px);color:rgba(252,248,241,.45);text-align:center;padding:12px}
 .ba-before{background:#1b1b1b}
 .ba-after{background:#173f41;clip-path:inset(0 0 0 var(--pos))}
 .ba-tag{
   position:absolute;top:14px;z-index:3;padding:5px 13px;border-radius:999px;font-size:12px;pointer-events:none;
-  background:rgba(5,5,5,.8);color:var(--cream);border:1px solid rgba(252,248,241,.3);
+  background:rgba(5,5,5,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);border:1px solid rgba(252,248,241,.3);
 }
 .ba-tag-l{left:14px}
-.ba-tag-r{right:14px;background:var(--gold);color:var(--black);border-color:var(--gold)}
+.ba-tag-r{right:14px}
 .ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--cream);z-index:2;pointer-events:none}
 .ba-handle i{
   position:absolute;top:50%;left:50%;width:42px;height:42px;transform:translate(-50%,-50%);
@@ -156,6 +156,27 @@ h1,h2,h3,h4{font-weight:400;margin:0}
 .ba-handle i::before{left:11px;transform:translateY(-50%) rotate(45deg)}
 .ba-handle i::after{right:11px;transform:translateY(-50%) rotate(-135deg)}
 .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}
+.ba-dragging{cursor:grabbing}
+.ba-dragging .ba-handle i{transform:translate(-50%,-50%) scale(1.08)}
+.ba-handle i{transition:transform .2s ease}
+
+/* small "Drag" pill under the knob; nudges side to side until first use */
+.ba-hint{
+  position:absolute;top:calc(50% + 32px);left:50%;transform:translateX(-50%);
+  padding:4px 11px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.04em;white-space:nowrap;
+  background:rgba(5,5,5,.8);color:var(--cream);border:1px solid rgba(252,248,241,.3);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  animation:ba-nudge 2.4s ease-in-out infinite;transition:opacity .4s ease;
+}
+.ba-hint::before,.ba-hint::after{font-size:10px;opacity:.7}
+.ba-hint::before{content:"\2039\00a0"}
+.ba-hint::after{content:"\00a0\203A"}
+@keyframes ba-nudge{
+  0%,100%{transform:translateX(-50%)}
+  25%{transform:translateX(calc(-50% - 5px))}
+  75%{transform:translateX(calc(-50% + 5px))}
+}
+.ba-used .ba-hint{opacity:0;animation:none}
 .ba-frame:has(.ba-range:focus-visible) .ba{outline:2px solid var(--gold);outline-offset:2px}
 
 /* mobile section */
@@ -179,6 +200,8 @@ h1,h2,h3,h4{font-weight:400;margin:0}
 .up-card-wide:hover{background:#1f5759;border-color:var(--gold)}
 .up-card-wide p{max-width:720px}
 .up-card-wide .up-link{margin-top:18px!important}
+.up-figma{position:relative;margin:22px 0 0!important;width:100%;aspect-ratio:16/9;background:rgba(5,5,5,.35);display:grid;place-items:center;overflow:hidden}
+.up-figma img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 
 /* project details */
 .up-details{margin:0;border-top:1px solid var(--faint)}

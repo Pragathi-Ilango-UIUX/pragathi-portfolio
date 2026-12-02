@@ -14,7 +14,11 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 document.querySelectorAll(".ba").forEach((slider) => {
   const range = slider.querySelector(".ba-range");
   const set = (v) => slider.style.setProperty("--pos", `${v}%`);
-  range.addEventListener("input", () => set(range.value));
+  const used = () => slider.classList.add("ba-used");
+  range.addEventListener("input", () => { set(range.value); used(); });
+
+  // stop the browser from dragging the screenshots themselves
+  slider.addEventListener("dragstart", (e) => e.preventDefault());
 
   let dragging = false;
   const move = (clientX) => {
@@ -23,13 +27,21 @@ document.querySelectorAll(".ba").forEach((slider) => {
     range.value = v;
     set(v);
   };
+  const stop = () => {
+    dragging = false;
+    slider.classList.remove("ba-dragging");
+  };
   slider.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
     dragging = true;
-    slider.setPointerCapture(e.pointerId);
+    slider.classList.add("ba-dragging");
+    used();
     move(e.clientX);
   });
-  slider.addEventListener("pointermove", (e) => { if (dragging) move(e.clientX); });
-  ["pointerup", "pointercancel"].forEach((n) => slider.addEventListener(n, () => { dragging = false; }));
+  window.addEventListener("pointermove", (e) => { if (dragging) move(e.clientX); });
+  window.addEventListener("pointerup", stop);
+  window.addEventListener("pointercancel", stop);
 });
 
 /* ---------- reveal each section slowly as it comes into view ---------- */
