@@ -64,3 +64,13 @@
   .sp-feature,.sp-feature:nth-child(even){grid-template-columns:1fr}
   .sp-feature:nth-child(even) .sp-shot{order:0}
 }
+
+/* lead line under each area's tags */
+.sp-lead{font-size:var(--lead)!important;line-height:1.35;color:var(--cream)!important}
+
+/* skills, grouped */
+.sp-skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:1em!important}
+.sp-skills .up-tags{margin:0 0 12px!important}
+.sp-skills ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:7px}
+.sp-skills li{padding:5px 12px;border:1px solid rgba(252,248,241,.22);border-radius:999px;font-size:13px;line-height:1.2;color:var(--soft)}
+@media (max-width:1000px){ .sp-skills{grid-template-columns:1fr} }
