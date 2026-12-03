@@ -4,6 +4,10 @@
    partner site cards)
    ========================================================= */
 
+/* SPN accent: sage green from the SPN logo, replacing UP's gold */
+:root{--gold:#8CCB9F}
+.up-card:hover{border-color:rgba(140,203,159,.55)}
+
 /* a quiet divider label inside a section: "Before", "After", "Feature highlights" */
 .sp-sub{
   display:flex;align-items:center;gap:14px;margin-top:2.6em!important;
@@ -41,10 +45,6 @@
 .sp-partner > div{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px}
 .sp-partner .up-tags{margin:0 0 10px!important}
 .sp-partner .up-link{margin-top:auto!important;align-self:flex-start;padding-top:18px}
-
-/* outcome list */
-.sp-outcome{list-style:none;padding:0;margin-top:1.8em!important;display:grid;gap:14px}
-.sp-outcome li{border-left:2px solid var(--gold);padding-left:18px;color:var(--soft)}
 
 @media (max-width:1000px){
   .sp-partners{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -90,3 +90,7 @@
 .sp-compare > div:first-child .sp-shot:hover img{filter:none}
 .sp-main-shot{margin-top:20px!important}
 @media (max-width:760px){ .sp-compare{grid-template-columns:1fr} }
+
+/* bullet list inside partner cards */
+.sp-list{list-style:disc;padding:0 0 0 1.1em;margin:0;display:grid;gap:6px;font-size:15px;color:var(--soft)}
+.sp-list li::marker{color:var(--gold)}
