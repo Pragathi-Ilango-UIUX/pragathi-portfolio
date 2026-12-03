@@ -124,14 +124,3 @@ document.querySelectorAll(".pp-flip").forEach((card) => {
   reel.addEventListener("pointermove", (e) => { if (down) reel.scrollLeft = startLeft - (e.clientX - startX); });
   ["pointerup", "pointercancel"].forEach((n) => reel.addEventListener(n, () => { down = false; reel.classList.remove("dragging"); }));
 })();
-
-/* ---------- copy color hex ---------- */
-document.querySelectorAll(".pp-sw").forEach((sw) => {
-  sw.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(sw.dataset.hex); } catch {}
-    const label = sw.querySelector("span");
-    const old = label.textContent;
-    label.textContent = "Copied!";
-    setTimeout(() => { label.textContent = old; }, 1100);
-  });
-});

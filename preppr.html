@@ -27,7 +27,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@400;500;600&family=Quicksand:wght@500;600&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="preppr.css">
   <link rel="stylesheet" href="shared.css">
@@ -35,9 +35,9 @@
 
 <!--
   Images go in assets/images/preppr/ (missing ones show a placeholder):
-    overview.png · persona-1..3.webp (made from Ali.png, jay.png, gia.png)
-    competitor-1.png … competitor-3.png · userflow.png
-    wireframe-1.png … wireframe-4.png · screen-1.png … screen-6.png
+    persona-1..3.webp (made from Ali.png, jay.png, gia.png)
+    screen-1..14.webp (made from assets/images/Screen-1..14.png; overview uses 5, 9, 10)
+    competitor-1.png … competitor-3.png · userflow.png · wireframe-1.png … wireframe-4.png
 -->
 <body class="preppr-page" data-header-theme="orange-cream" data-page="work">
   <div data-shared-header></div>
@@ -62,10 +62,11 @@
       <div class="pp-head reveal"><span class="pp-num">/01</span><h2>Overview</h2></div>
       <p class="pp-copy reveal">Preppr is a mobile app designed to help students manage their meals. By combining budget filters, time-based preparation, and dietary preferences, it reduces the stress of cooking and empowers students to make healthier choices. It also introduces features like ingredient-based search and allergen-friendly options, ensuring inclusivity for diverse student needs.</p>
     </div>
-    <figure class="pp-media pp-overview-img reveal">
-      <span class="pp-ph">Overview image</span>
-      <img src="assets/images/preppr/overview.png" alt="Preppr app overview" onerror="this.remove()" loading="lazy" decoding="async">
-    </figure>
+    <div class="pp-overview-img reveal">
+      <figure class="pp-phone pp-ov-phone"><span class="pp-ph">Home</span><img src="assets/images/preppr/screen-5.webp" alt="Preppr home screen" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+      <figure class="pp-phone pp-ov-phone"><span class="pp-ph">Recipe</span><img src="assets/images/preppr/screen-9.webp" alt="Preppr recipe screen" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+      <figure class="pp-phone pp-ov-phone"><span class="pp-ph">Cooking step</span><img src="assets/images/preppr/screen-10.webp" alt="Preppr cooking step screen" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+    </div>
     <p class="pp-copy pp-copy-narrow reveal">In this project, I focused on creating a minimal user flow that balances clarity with functionality, so students can quickly find recipes that match their lifestyle. This is a revamped version of my UTD 2022 Designathon submission, where I revisited the original concept and refined the design to highlight a streamlined, student-first experience.</p>
   </section>
 
@@ -96,14 +97,17 @@
     </div>
   </section>
 
-  <!-- ============ 04 TARGET AUDIENCE + PERSONAS ============ -->
+  <!-- ============ 04 TARGET AUDIENCE ============ -->
   <section class="pp-sec pp-cream" id="audience">
     <div class="pp-row">
       <div class="pp-head reveal"><span class="pp-num">/04</span><h2>Target Audience</h2></div>
       <p class="pp-copy reveal">Our users are predominantly individuals who want to improve their cooking skills in limited time while enjoying delicious meals without breaking the bank. Specifically, these are young students and teaching assistants with busy lifestyles, who are looking for an easy, tech-savvy solution to make cooking more manageable and improve their daily routines.</p>
     </div>
+  </section>
 
-    <div class="pp-head pp-head-solo reveal"><span class="pp-num">/05</span><h2>User Personas</h2></div>
+  <!-- ============ 05 USER PERSONAS ============ -->
+  <section class="pp-sec pp-dark" id="personas">
+    <div class="pp-head pp-head-solo reveal"><span class="pp-num">/05</span><h2 class="pp-white">User Personas</h2></div>
 
     <div class="pp-persona-tabs reveal" role="tablist" aria-label="User personas">
       <button type="button" role="tab" class="on" aria-selected="true" data-p="0">Ali Khan</button>
@@ -239,21 +243,23 @@
   <section class="pp-sec pp-light" id="typography">
     <div class="pp-row">
       <div class="pp-head reveal"><span class="pp-num">/09</span><h2>Typography</h2></div>
-      <p class="pp-copy reveal">A friendly, rounded display face keeps the app approachable, paired with a clean sans-serif for comfortable reading of recipes and steps.</p>
+      <p class="pp-copy reveal">One typeface, Plus Jakarta Sans, carries the whole app. ExtraBold headings give it a friendly, confident voice, while Medium body text keeps recipes, filters and steps easy to read at small sizes.</p>
     </div>
     <div class="pp-type">
-      <div class="pp-type-card reveal">
-        <span class="pp-type-tag">Display</span>
-        <p class="pp-type-aa q">Aa</p>
-        <p class="pp-type-name">Quicksand</p>
-        <p class="pp-type-set q">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+      <div class="pp-type-card pp-type-hero reveal">
+        <span class="pp-type-tag">Typeface</span>
+        <p class="pp-type-aa">Aa</p>
+        <p class="pp-type-name">Plus Jakarta Sans</p>
+        <p class="pp-type-set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 $ &middot; %</p>
       </div>
-      <div class="pp-type-card reveal">
-        <span class="pp-type-tag">Body</span>
-        <p class="pp-type-aa i">Aa</p>
-        <p class="pp-type-name">Inter</p>
-        <p class="pp-type-set i">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
-      </div>
+      <ul class="pp-scale reveal">
+        <li><span class="t-display">Display</span><small>38 / ExtraBold / &minus;1</small></li>
+        <li><span class="t-h1">Heading 1</span><small>26 / ExtraBold / &minus;0.5</small></li>
+        <li><span class="t-h2">Heading 2</span><small>18 / ExtraBold</small></li>
+        <li><span class="t-label">Label / section title</span><small>15 / Bold</small></li>
+        <li><span class="t-body">Body text for descriptions and steps.</span><small>15 / Medium / 1.45</small></li>
+        <li><span class="t-cap">Caption &middot; 20 min &middot; $1.80</span><small>12 / SemiBold / Muted</small></li>
+      </ul>
     </div>
   </section>
 
@@ -261,30 +267,83 @@
   <section class="pp-sec pp-light pp-tight-top" id="colors">
     <div class="pp-row">
       <div class="pp-head reveal"><span class="pp-num">/10</span><h2>Color Palette</h2></div>
-      <p class="pp-copy reveal">A warm orange for energy and appetite, a soft cream for calm surfaces, and a deep navy for contrast and readability. Click a swatch to copy it.</p>
+      <p class="pp-copy reveal">A warm orange for energy and appetite, a soft cream for calm surfaces, and a deep navy for contrast and readability, supported by quiet neutrals for text, inputs and dividers.</p>
     </div>
     <div class="pp-swatches">
-      <button type="button" class="pp-sw reveal" style="--c:#E87500;--t:#FFF3D6" data-hex="#E87500"><b>Orange</b><span>#E87500</span></button>
-      <button type="button" class="pp-sw reveal" style="--c:#FFF3D6;--t:#222133" data-hex="#FFF3D6"><b>Cream</b><span>#FFF3D6</span></button>
-      <button type="button" class="pp-sw reveal" style="--c:#222133;--t:#FFF3D6" data-hex="#222133"><b>Navy</b><span>#222133</span></button>
-      <button type="button" class="pp-sw reveal" style="--c:#FFFFFF;--t:#222133" data-hex="#FFFFFF"><b>White</b><span>#FFFFFF</span></button>
+      <div class="pp-sw reveal" style="--c:#222133;--t:#FFF3D6"><b>Navy</b><span>#222133</span><em>Text, primary buttons, focus screens</em></div>
+      <div class="pp-sw reveal" style="--c:#E87500;--t:#222133"><b>Orange</b><span>#E87500</span><em>Accents, progress, icons, active states</em></div>
+      <div class="pp-sw reveal" style="--c:#FFF3D6;--t:#222133"><b>Cream</b><span>#FFF3D6</span><em>Warm cards, photo fills, highlights</em></div>
+      <div class="pp-sw reveal" style="--c:#FFFFFF;--t:#222133"><b>White</b><span>#FFFFFF</span><em>Screen background</em></div>
+    </div>
+    <div class="pp-swatches pp-swatches-sm">
+      <div class="pp-sw reveal" style="--c:#6B6A7A;--t:#FFFFFF"><b>Muted</b><span>#6B6A7A</span><em>Secondary text (passes 4.5:1)</em></div>
+      <div class="pp-sw reveal" style="--c:#F4F4F6;--t:#222133"><b>Surface</b><span>#F4F4F6</span><em>Inputs, segmented controls</em></div>
+      <div class="pp-sw reveal" style="--c:#E6E5EB;--t:#222133"><b>Line</b><span>#E6E5EB</span><em>Borders, dividers</em></div>
     </div>
   </section>
 
-  <!-- ============ 11 FINAL SCREENS ============ -->
+  <!-- ============ 11 COMPONENTS ============ -->
+  <section class="pp-sec pp-light pp-tight-top" id="components">
+    <div class="pp-row">
+      <div class="pp-head reveal"><span class="pp-num">/11</span><h2>Components</h2></div>
+      <p class="pp-copy reveal">A small kit of buttons, inputs, chips and segmented controls is reused across every screen, built on shared radius and spacing rules so new screens stay consistent.</p>
+    </div>
+    <div class="pp-kit">
+      <div class="pp-kit-card reveal">
+        <span class="pp-type-tag">Buttons</span>
+        <div class="pp-kit-stack">
+          <span class="ui-btn ui-primary">Primary button</span>
+          <span class="ui-btn ui-accent">Accent button</span>
+          <span class="ui-btn ui-secondary">Secondary button</span>
+        </div>
+      </div>
+      <div class="pp-kit-card reveal">
+        <span class="pp-type-tag">Inputs &amp; chips</span>
+        <div class="pp-kit-stack">
+          <span class="ui-input">Search input</span>
+          <div class="ui-chips">
+            <span class="ui-chip">Chip</span>
+            <span class="ui-chip ui-sel">Selected</span>
+            <span class="ui-chip ui-allergen">Allergen</span>
+            <span class="ui-chip ui-filter">Active filter</span>
+          </div>
+          <div class="ui-seg"><span>Any</span><span class="on">&lt; $4</span><span>15m</span><span>30m</span></div>
+        </div>
+      </div>
+      <div class="pp-kit-card reveal">
+        <span class="pp-type-tag">Rules</span>
+        <dl class="pp-rules">
+          <dt>Radius</dt><dd>Chips 999 &middot; inputs &amp; buttons 16 &middot; cards 20 &middot; sheets 28</dd>
+          <dt>Spacing</dt><dd>4 &middot; 8 &middot; 12 &middot; 16 &middot; 20 &middot; 24 (screen margin)</dd>
+          <dt>Frame</dt><dd>390 &times; 844, tab bar 84</dd>
+          <dt>Contrast</dt><dd>White text on orange is too faint (3:1). Use navy text on orange, and white on navy.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12 FINAL SCREENS ============ -->
   <section class="pp-sec pp-dark" id="screens">
     <div class="pp-row">
-      <div class="pp-head reveal"><span class="pp-num">/11</span><h2>Final Screens</h2></div>
+      <div class="pp-head reveal"><span class="pp-num">/12</span><h2>Final Screens</h2></div>
       <p class="pp-copy reveal">The final high-fidelity screens bring the flow together: personalised onboarding, ingredient and budget search, and clear step-by-step recipes.</p>
     </div>
     <div class="pp-carousel reveal">
       <div class="pp-reel" id="ppReel" tabindex="0" aria-label="Final screens, scroll sideways">
-        <figure class="pp-phone"><span class="pp-ph">Screen 1</span><img src="assets/images/preppr/screen-1.png" alt="Final screen 1" onerror="this.remove()" loading="lazy" decoding="async"></figure>
-        <figure class="pp-phone"><span class="pp-ph">Screen 2</span><img src="assets/images/preppr/screen-2.png" alt="Final screen 2" onerror="this.remove()" loading="lazy" decoding="async"></figure>
-        <figure class="pp-phone"><span class="pp-ph">Screen 3</span><img src="assets/images/preppr/screen-3.png" alt="Final screen 3" onerror="this.remove()" loading="lazy" decoding="async"></figure>
-        <figure class="pp-phone"><span class="pp-ph">Screen 4</span><img src="assets/images/preppr/screen-4.png" alt="Final screen 4" onerror="this.remove()" loading="lazy" decoding="async"></figure>
-        <figure class="pp-phone"><span class="pp-ph">Screen 5</span><img src="assets/images/preppr/screen-5.png" alt="Final screen 5" onerror="this.remove()" loading="lazy" decoding="async"></figure>
-        <figure class="pp-phone"><span class="pp-ph">Screen 6</span><img src="assets/images/preppr/screen-6.png" alt="Final screen 6" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 1</span><img src="assets/images/preppr/screen-1.webp" alt="Welcome" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 2</span><img src="assets/images/preppr/screen-2.webp" alt="Setup step 1: about you" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 3</span><img src="assets/images/preppr/screen-3.webp" alt="Setup step 2: kitchen and diet" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 4</span><img src="assets/images/preppr/screen-4.webp" alt="Setup step 3: kitchen and goals" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 5</span><img src="assets/images/preppr/screen-5.webp" alt="Home" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 6</span><img src="assets/images/preppr/screen-6.webp" alt="Filters" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 7</span><img src="assets/images/preppr/screen-7.webp" alt="Search by ingredients" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 8</span><img src="assets/images/preppr/screen-8.webp" alt="Search results" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 9</span><img src="assets/images/preppr/screen-9.webp" alt="Recipe detail: Lemon Rice" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 10</span><img src="assets/images/preppr/screen-10.webp" alt="Step-by-step cooking" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 11</span><img src="assets/images/preppr/screen-11.webp" alt="Recipe complete and review" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 12</span><img src="assets/images/preppr/screen-12.webp" alt="Grocery list" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 13</span><img src="assets/images/preppr/screen-13.webp" alt="Profile" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="pp-phone"><span class="pp-ph">Screen 14</span><img src="assets/images/preppr/screen-14.webp" alt="Meal plan" onerror="this.remove()" loading="lazy" decoding="async"></figure>
       </div>
       <div class="pp-reel-nav">
         <button type="button" data-dir="-1" aria-label="Previous screens">&larr;</button>
@@ -293,10 +352,10 @@
     </div>
   </section>
 
-  <!-- ============ 12 CONCLUSION ============ -->
+  <!-- ============ 13 CONCLUSION ============ -->
   <section class="pp-sec pp-light" id="conclusion">
     <div class="pp-row">
-      <div class="pp-head reveal"><span class="pp-num">/12</span><h2>Conclusion</h2></div>
+      <div class="pp-head reveal"><span class="pp-num">/13</span><h2>Conclusion</h2></div>
       <p class="pp-copy reveal">Revisiting my designathon submission let me focus on what mattered most: a simple, student-first flow. Preppr shows how budget, time and dietary needs can shape a recipe app that feels approachable rather than overwhelming.</p>
     </div>
   </section>
