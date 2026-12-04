@@ -142,7 +142,11 @@
         return;
       }
       const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        el.classList.add("is-visible"); io.unobserve(el);
+        /* drop the stagger once it has played, so hovers respond instantly */
+        setTimeout(() => el.style.setProperty("--d", "0ms"), 1200);
       }), { threshold: 0.15 });
       items.forEach((el) => io.observe(el));
     })();

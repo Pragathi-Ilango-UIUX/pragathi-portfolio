@@ -308,7 +308,7 @@ button {
   min-height: 100%;
   background: #fff;
   border: 1px solid rgba(40, 40, 40, 0.1);
-  transition: transform 0.24s ease, box-shadow 0.24s ease;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .project-card:hover {
@@ -322,7 +322,28 @@ button {
 }
 
 .project-copy {
+  display: flex;
+  flex-direction: column;
   padding: 20px 20px 24px;
+}
+
+/* pills at the bottom of a card (same look as the NewForm page) */
+.project-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: auto 0 0;
+  padding: 16px 0 0;
+  list-style: none;
+}
+.project-pills li {
+  padding: 5px 12px;
+  border: 1px solid var(--orange);
+  border-radius: 999px;
+  color: #c4600e;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .project-copy h3 {
@@ -464,6 +485,15 @@ button {
   opacity: 1;
   transform: none;
 }
+
+/* once a card has revealed, hover must still lift it (the reveal's transform:none
+   would otherwise win), matching the NewForm cards exactly */
+.project-card.reveal-card.is-visible,
+.ui-card.reveal-card.is-visible {
+  transition: opacity 0.8s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+.project-card.reveal-card.is-visible:hover,
+.ui-card.reveal-card.is-visible:hover { transform: translateY(-7px); }
 
 /* switching categories: the old set fades out, the new one settles in */
 .work-section { transition: opacity 0.22s ease, transform 0.22s ease; }
