@@ -82,10 +82,17 @@
 .sp-hero-desc{
   max-width:460px;margin:clamp(20px,2.4vw,34px) 0 0;font-size:var(--lead);line-height:1.5;color:var(--soft);
 }
-/* hero: two images on top, one centred underneath */
-.sp-hero-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.8vw,26px);animation:heroIn 1.4s .25s cubic-bezier(.2,.7,.2,1) both}
-.sp-hero-imgs .sp-shot{aspect-ratio:16/10}
-.sp-hero-imgs .sp-shot:nth-child(3){grid-column:1 / -1;justify-self:center;width:calc(50% - clamp(8px,.9vw,13px))}
+/* hero: one long screen on the right, two green cards overlapping it on the left */
+.sp-hero-imgs{position:relative;aspect-ratio:16/12.5}
+.sp-hero-imgs figure{position:absolute;margin:0;overflow:hidden}
+.sp-hero-main{right:0;top:0;bottom:0;width:62%;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45);
+  animation:heroIn 1.4s .2s cubic-bezier(.2,.7,.2,1) both}
+.sp-hero-main img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sp-hero-card{left:0;width:50%;aspect-ratio:16/10;background:var(--gold);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.sp-hero-card img{position:absolute;inset:9% 7% 0;width:86%;height:91%;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 12px 22px rgba(5,5,5,.3))}
+.sp-hero-card-1{top:4%;animation:heroIn 1.4s .45s cubic-bezier(.2,.7,.2,1) both}
+.sp-hero-card-2{bottom:4%;left:7%;animation:heroIn 1.4s .7s cubic-bezier(.2,.7,.2,1) both}
 @media (max-width:900px){
   .sp-hero{grid-template-columns:1fr;min-height:0}
 }
@@ -137,6 +144,3 @@
 /* partner site logos */
 .sp-partner-logo{margin:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;aspect-ratio:16/9;padding:0 10%;background:#161616;overflow:hidden}
 .sp-partner-logo img{display:block;width:100%;height:auto;max-height:clamp(26px,3vw,44px);object-fit:contain}
-.sp-partner-pnc{background:#2A1433;padding:0 8%}
-.sp-partner-pnc img{width:clamp(48px,22%,76px);flex:none;max-height:none;aspect-ratio:1}
-.sp-partner-pnc span{text-align:left;font-family:"Times New Roman",Times,serif;font-size:clamp(20px,1.8vw,28px);line-height:1.1;color:#fff}
