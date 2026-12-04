@@ -380,11 +380,12 @@ h1,h2,h3,h4{margin:0;font-weight:600}
 .pp-carousel{max-width:1400px;margin:clamp(50px,6vw,90px) auto 0}
 .pp-reel{
   display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,22vw,290px);gap:clamp(16px,2vw,28px);
-  overflow-x:auto;scroll-snap-type:x proximity;padding:10px 4px 24px;scrollbar-width:none;cursor:grab;
+  overflow-x:auto;padding:10px 4px 24px;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;
 }
 .pp-reel::-webkit-scrollbar{display:none}
-.pp-reel.dragging{cursor:grabbing;scroll-snap-type:none}
-.pp-reel .pp-phone{scroll-snap-align:start}
+.pp-reel.dragging{cursor:grabbing}
+/* no drop shadow inside the scrolling row: the row clips it into a hard-edged dark box */
+.pp-reel .pp-phone:has(img){box-shadow:0 0 0 1px rgba(255,255,255,.16)}
 .pp-reel:focus-visible{outline:2px solid var(--pp-orange);outline-offset:4px}
 .pp-reel-nav{display:flex;gap:10px;margin-top:10px}
 .pp-reel-nav button{

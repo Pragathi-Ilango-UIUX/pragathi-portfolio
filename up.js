@@ -5,7 +5,7 @@
      assets/images/up/<key>-before.png    redesign sliders
      assets/images/up/<key>-after.png       keys: foundation, topics,
                                             learning, languages, connections
-     assets/images/up/mobile-1..4.png     mobile section
+     assets/images/up/mobile-1..4.webp    mobile section (cropped from up-mobile-*.png)
    ========================================================= */
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

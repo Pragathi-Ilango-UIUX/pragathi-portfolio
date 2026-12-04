@@ -72,8 +72,10 @@
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,5vw,90px);align-items:center;
 }
 .sp-hero-copy{animation:heroIn 1.4s cubic-bezier(.2,.7,.2,1) both}
+.sp-logo{display:block;width:clamp(56px,5vw,84px);height:auto;margin:0 0 clamp(18px,2vw,28px)}
+/* Times New Roman, as on the real SPN site */
 .sp-title{
-  margin:0;font-size:clamp(44px,5.6vw,96px);font-weight:700;line-height:.98;letter-spacing:-.04em;color:var(--cream);
+  margin:0;font-family:"Times New Roman",Times,serif;font-size:clamp(48px,6vw,104px);font-weight:400;line-height:.98;letter-spacing:-.01em;color:var(--cream);
 }
 .sp-hero-desc{
   max-width:460px;margin:clamp(20px,2.4vw,34px) 0 0;font-size:var(--lead);line-height:1.5;color:var(--soft);

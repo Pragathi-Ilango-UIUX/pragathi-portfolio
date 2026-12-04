@@ -181,7 +181,7 @@ h1,h2,h3,h4{font-weight:400;margin:0}
 
 /* mobile section */
 .up-phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);margin-top:clamp(46px,5vw,70px)!important}
-.up-phone{margin:0;aspect-ratio:9/19;background:#161616;display:grid;place-items:center;overflow:visible}
+.up-phone{margin:0;aspect-ratio:390/844;background:#161616;display:grid;place-items:center;overflow:visible}
 .up-phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .up-phone:nth-child(even){transform:translateY(40px)}
 .up-phones{padding-bottom:40px}

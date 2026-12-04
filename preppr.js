@@ -114,14 +114,25 @@ document.querySelectorAll(".pp-flip").forEach((card) => {
     b.addEventListener("click", () => reel.scrollBy({ left: step() * Number(b.dataset.dir), behavior: "smooth" }))
   );
 
-  /* a normal (vertical) mouse wheel over the screens scrolls them sideways;
-     once the row reaches either end, the wheel goes back to scrolling the page */
+  /* a vertical wheel or two-finger scroll over the screens moves them sideways,
+     eased so it glides; at either end the page takes over again */
+  let target = reel.scrollLeft, raf = 0;
+  const max = () => reel.scrollWidth - reel.clientWidth;
+  const glide = () => {
+    const d = target - reel.scrollLeft;
+    if (Math.abs(d) < 0.5) { reel.scrollLeft = target; raf = 0; return; }
+    reel.scrollLeft += d * 0.18;
+    raf = requestAnimationFrame(glide);
+  };
+  reel.addEventListener("scroll", () => { if (!raf) target = reel.scrollLeft; }, { passive: true });
   reel.addEventListener("wheel", (e) => {
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // trackpad sideways swipe: native
-    const max = reel.scrollWidth - reel.clientWidth;
-    if ((e.deltaY < 0 && reel.scrollLeft <= 0) || (e.deltaY > 0 && reel.scrollLeft >= max - 1)) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // sideways trackpad swipe: native
+    const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? reel.clientWidth : 1);
+    const from = raf ? target : reel.scrollLeft;
+    if ((dy < 0 && from <= 0) || (dy > 0 && from >= max() - 1)) return;
     e.preventDefault();
-    reel.scrollLeft += e.deltaY;
+    target = Math.max(0, Math.min(max(), from + dy));
+    if (!raf) raf = requestAnimationFrame(glide);
   }, { passive: false });
 
   reel.addEventListener("dragstart", (e) => e.preventDefault());

@@ -172,6 +172,9 @@ body.projects-page{
   text-decoration:none;
 }
 .project-link{cursor:pointer}
+/* a case study that isn't open yet: hover still works, but it isn't a link */
+.project-locked{cursor:default;outline:none}
+.project-tags li.tag-locked{display:inline-flex;align-items:center;gap:5px;font-weight:600}
 
 /* bubbles (Behance, awards, etc.): a row under the description */
 .project-tags{
