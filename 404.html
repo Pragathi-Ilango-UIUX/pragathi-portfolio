@@ -18,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Sacramento&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="shared.css" />
   <style>
@@ -31,38 +31,39 @@
       font-family: Arial, Helvetica, sans-serif;
     }
 
-    /* hero: fills the first screen, content centred vertically,
+    /* hero: fills the first screen, content starts just under the header,
        left-aligned with the logo like the other pages */
     .nf {
       min-height: 100svh;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: calc(var(--header-h, 80px) + clamp(12px, 2vw, 28px)) var(--shared-pad, 24px) clamp(48px, 6vw, 80px);
+      justify-content: flex-start;
+      padding: calc(var(--header-h, 80px) + clamp(4px, 1.5vh, 16px)) var(--shared-pad, 24px) clamp(40px, 6vh, 80px);
     }
 
-    /* thin ink handwriting, written out left to right */
+    /* the site's handwritten font, lighter, written out left to right */
     .nf h1 {
       align-self: flex-start;
       margin: 0;
-      padding: .1em .25em .12em 0;   /* room for loops and tails */
-      font-family: "Sacramento", "Caveat", cursive;
-      font-size: clamp(76px, 11vw, 170px);
+      padding-right: .2em;
+      font-family: "Caveat", cursive;
+      font-size: clamp(64px, 8.5vw, 132px);
       font-weight: 400;
-      line-height: 1;
-      letter-spacing: -.01em;
+      line-height: .95;
+      letter-spacing: -.015em;
       color: var(--ink);
-      animation: nf-write 2.4s cubic-bezier(.45,.1,.35,1) .3s both;
+      animation: nf-write 2s cubic-bezier(.45,.1,.35,1) .25s both;
     }
+    /* the vertical overhang keeps tails and loops from being clipped */
     @keyframes nf-write {
-      from { clip-path: inset(0 100% 0 0); }
-      to   { clip-path: inset(0 -5% 0 0); }
+      from { clip-path: inset(-30% 100% -30% 0); }
+      to   { clip-path: inset(-30% -5% -30% 0); }
     }
 
     .nf-copy {
       max-width: 52ch;
-      margin: clamp(6px, 1vw, 14px) 0 0;
+      margin: clamp(16px, 1.8vw, 26px) 0 0;
       font-size: clamp(16px, 1.15vw, 19px);
       line-height: 1.65;
       animation: nf-fade .8s ease 1.9s both;
@@ -73,13 +74,13 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(26px, 2.6vw, 38px);
       max-width: 1100px;
-      margin: clamp(34px, 4vw, 56px) 0 0 6px;   /* room for the dashes, which sit outside the box */
+      margin: clamp(28px, 3.2vw, 44px) 0 0 6px;   /* room for the dashes, which sit outside the box */
       animation: nf-fade .8s ease 2.1s both;
     }
     @keyframes nf-fade { from { opacity: 0; transform: translateY(10px); } }
 
     /* dashed border only, close-set dashes */
-    .nf-box { position: relative; padding: clamp(18px, 2.2vw, 30px); }
+    .nf-box { position: relative; padding: clamp(16px, 1.8vw, 26px) clamp(18px, 2.2vw, 30px); }
     .nf-box::before {
       content: "";
       position: absolute;
@@ -105,15 +106,14 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      padding: 11px 0;
+      padding: 8px 0;
       color: var(--ink);
       text-decoration: none;
       font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(19px, 1.6vw, 23px);
+      font-size: clamp(18px, 1.4vw, 21px);
       transition: color .2s ease, padding .25s ease;
     }
     .nf-box a::after { content: "→"; font-family: Arial, sans-serif; font-size: 18px; transition: transform .25s ease; }
-    .nf-box a[target="_blank"]::after { content: "↗"; }
     .nf-box a:hover,
     .nf-box a:focus-visible { color: var(--orange); padding-left: 6px; }
     .nf-box a:hover::after,

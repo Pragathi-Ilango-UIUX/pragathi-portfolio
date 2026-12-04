@@ -440,7 +440,7 @@ body[data-header-theme="orange-cream"] .site-header{
   line-height:.72;
   letter-spacing:-.045em;
   white-space:nowrap;
-  transform:rotate(-7deg);
+  transform:rotate(-3.5deg);
   transform-origin:left center;
 
   pointer-events:none;
