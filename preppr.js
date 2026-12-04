@@ -114,9 +114,22 @@ document.querySelectorAll(".pp-flip").forEach((card) => {
     b.addEventListener("click", () => reel.scrollBy({ left: step() * Number(b.dataset.dir), behavior: "smooth" }))
   );
 
+  /* a normal (vertical) mouse wheel over the screens scrolls them sideways;
+     once the row reaches either end, the wheel goes back to scrolling the page */
+  reel.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // trackpad sideways swipe: native
+    const max = reel.scrollWidth - reel.clientWidth;
+    if ((e.deltaY < 0 && reel.scrollLeft <= 0) || (e.deltaY > 0 && reel.scrollLeft >= max - 1)) return;
+    e.preventDefault();
+    reel.scrollLeft += e.deltaY;
+  }, { passive: false });
+
+  reel.addEventListener("dragstart", (e) => e.preventDefault());
+
   let down = false, startX = 0, startLeft = 0;
   reel.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse") return;   // touch already scrolls natively
+    if (e.pointerType !== "mouse" || e.button !== 0) return;   // touch already scrolls natively
+    e.preventDefault();
     down = true; startX = e.clientX; startLeft = reel.scrollLeft;
     reel.classList.add("dragging");
     reel.setPointerCapture(e.pointerId);
