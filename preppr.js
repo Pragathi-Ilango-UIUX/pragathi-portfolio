@@ -50,10 +50,10 @@ document.querySelectorAll(".pp-title span").forEach((letter) => {
 
 /* ---------- timeline: click a week ---------- */
 const WEEKS = [
-  { title: "Week 1 · Research", text: "Surveyed UTD students, reviewed competitor apps and identified the biggest pain points around cost, time and cooking confidence." },
-  { title: "Week 2 · Ideation", text: "Built personas, brainstormed features like budget and time filters, and mapped the core user flow." },
-  { title: "Week 3 · Wireframes", text: "Sketched lo-fi wireframes for search, filters and recipe pages, then tested the layout and hierarchy." },
-  { title: "Week 4 · Prototype", text: "Created the high-fidelity visual system and an interactive prototype of the refined flow." }
+  { title: "Week 1 · Research", text: "Explored the UTD student lifestyle, campus food options, and common challenges around meal planning. Conducted secondary research and competitor analysis of existing food and recipe apps to identify opportunities." },
+  { title: "Week 2 · Ideation", text: "Developed a user persona and empathy map (Says, Thinks, Does, Feels) to understand student motivations and frustrations. Translated these insights into potential features centered on affordability, convenience, dietary needs, and cooking confidence." },
+  { title: "Week 3 · Wireframes", text: "Mapped the core user journey and sketched low-fidelity wireframes to establish the app's structure, navigation, and key interactions. Explored layouts for meal discovery, search, filters, and recipe details." },
+  { title: "Week 4 · Prototype", text: "Developed the visual direction and high-fidelity screens, refining typography, colors, and interface components. Connected the screens into an interactive prototype demonstrating the primary user flow." }
 ];
 (() => {
   const buttons = [...document.querySelectorAll(".pp-weeks button")];
