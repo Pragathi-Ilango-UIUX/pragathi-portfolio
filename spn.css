@@ -90,8 +90,6 @@
 /* one before + one after side by side, then a full-width shot */
 .sp-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:2.6em!important}
 .sp-compare > div > .sp-sub{margin:0 0 1em!important}
-.sp-compare > div:first-child .sp-shot img{filter:grayscale(.35) brightness(.85);transition:filter .35s ease}
-.sp-compare > div:first-child .sp-shot:hover img{filter:none}
 .sp-main-shot{margin-top:20px!important}
 @media (max-width:760px){ .sp-compare{grid-template-columns:1fr} }
 
@@ -100,21 +98,35 @@
 .sp-list li::marker{color:var(--gold)}
 
 /* ---------- screens rising up from the bottom edge ----------
-   before/after: SPN green panel, no frame
-   main shot + feature shots: dashed frame, no fill
-   the screen fits whole, sits flush on the bottom edge, square corners */
-.sp-rise{overflow:hidden;display:block;background:none;outline:1px dashed rgba(255,255,255,.8);outline-offset:8px}
-.sp-compare .sp-rise{background:var(--gold);outline:0}
-.sp-rise img,
-.sp-compare > div:first-child .sp-shot.sp-rise img{
+   before/after + feature shots: SPN green panel, no frame
+   big main shot: dashed frame drawn flush with the box, no fill
+   the screen fits whole, sits on the bottom edge, square corners */
+.sp-rise{overflow:hidden;display:block;background:var(--gold)}
+.sp-main-shot .sp-rise{background:none;outline:1px dashed rgba(255,255,255,.75);outline-offset:-1px}
+.sp-shot.sp-rise img{
   position:absolute;inset:8% 6% 0;width:88%;height:92%;
   object-fit:contain;object-position:center bottom;border-radius:0;
   filter:drop-shadow(0 14px 28px rgba(5,5,5,.35));
   transform:translateY(100%);opacity:0;
   transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .2s,opacity .6s ease .2s;
 }
-.sp-rise.in img{transform:none;opacity:1}
-.sp-compare > div:last-child .sp-rise img{transition-delay:.45s}
+/* must outrank the old "before" greyscale rule, which also set the transition */
+.sp-compare .sp-shot.sp-rise img{filter:drop-shadow(0 14px 28px rgba(5,5,5,.35));transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .2s,opacity .6s ease .2s}
+.sp-compare > div:last-child .sp-shot.sp-rise img{transition-delay:.45s}
+.sp-shot.sp-rise.in img,.sp-compare .sp-shot.sp-rise.in img{transform:none;opacity:1}
+
+/* ---------- more breathing room ---------- */
+.up-group .up-text > * + *{margin-top:1.5em}
+.up-group .up-text p{line-height:1.75}
+.up-group .up-focus-title{margin-top:2.4em!important}
+.up-group .up-focus{gap:12px 40px;margin-top:1em!important}
+.up-group .up-focus li{line-height:1.6}
+.sp-compare{margin-top:3.6em!important}
+.sp-main-shot{margin-top:24px!important}
+.up-text > .sp-sub{margin-top:4em!important}
+.sp-features{margin-top:2.2em!important;gap:clamp(60px,7vw,104px)}
+.sp-feature h4{margin-bottom:12px}
+.sp-feature p{line-height:1.75}
 .sp-feature-sub{margin:0 0 10px!important;font-weight:600;color:var(--cream)!important}
 @media (prefers-reduced-motion:reduce){ .sp-rise img{transform:none;opacity:1;transition:none} }
 .sp-note{margin-top:1.2em!important;font-size:14px!important;font-style:italic;color:var(--soft)!important}
