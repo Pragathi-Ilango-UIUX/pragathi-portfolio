@@ -428,7 +428,7 @@ body[data-header-theme="orange-cream"] .site-header{
 
 .site-footer.site-footer .footer-display p{
   position:absolute;
-  right:3.5cqw;
+  right:7cqw;
   top:12.6cqw;
   margin:0;
 
@@ -812,3 +812,6 @@ main:focus { outline: none; }
 @media (max-width:760px){
   .up-focus,.sp-list,.experience-points,.pp-card ul{padding-left:1.7em!important}
 }
+
+/* never allow sideways page scroll (100vw footer, off-screen reveal starts) */
+html,body{overflow-x:clip}
