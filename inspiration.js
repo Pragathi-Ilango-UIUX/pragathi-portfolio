@@ -3,8 +3,6 @@
    - the first card loads in place; scrolling raises the next
      cards from the bottom so each settles over the previous
    - equal card heights (tallest content wins)
-   - contents of a card fade in slowly, one piece at a time,
-     once the card has (nearly) arrived
    ========================================================= */
 
 (function () {
@@ -16,15 +14,6 @@
 
   document.documentElement.classList.add("js");
 
-  cards.forEach(card => {
-    card.querySelectorAll(
-      ".step-eyebrow, .value-stack span, .research-groups > div, " +
-      ".book-cover-placeholder, .article-list a, .step-description"
-    ).forEach((el, i) => {
-      el.classList.add("anim");
-      el.style.setProperty("--i", i);
-    });
-  });
 
   const N = cards.length;
   let stacked = false, stick = 0, seg = 0, stageH = 0, step = 16;
