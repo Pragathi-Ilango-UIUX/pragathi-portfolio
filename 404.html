@@ -18,71 +18,81 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Sacramento&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="shared.css" />
   <style>
-    :root { --cream: #FFF7DE; --yellow: #FFA60F; --dash: #ffae14; --ink: #111; }
+    :root { --cream: #FFF7DE; --dash: #ffae14; --ink: #111; --orange: var(--portfolio-orange, #ff9138); }
 
     body {
       margin: 0;
-      min-height: 100svh;
       background: var(--cream);
       color: var(--ink);
       font-family: Arial, Helvetica, sans-serif;
     }
 
-    /* left-aligned with the logo, like the other pages */
+    /* hero: fills the first screen, content centred vertically,
+       left-aligned with the logo like the other pages */
     .nf {
-      padding: calc(var(--header-h, 80px) + clamp(28px, 5vw, 70px)) var(--shared-pad, 24px) clamp(56px, 7vw, 96px);
+      min-height: 100svh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(var(--header-h, 80px) + clamp(12px, 2vw, 28px)) var(--shared-pad, 24px) clamp(48px, 6vw, 80px);
     }
 
+    /* thin ink handwriting, written out left to right */
     .nf h1 {
+      align-self: flex-start;
       margin: 0;
-      font-family: "Caveat", cursive;
-      font-size: clamp(72px, 11vw, 170px);
-      font-weight: 600;
-      line-height: .9;
-      color: var(--yellow);
+      padding: .1em .25em .12em 0;   /* room for loops and tails */
+      font-family: "Sacramento", "Caveat", cursive;
+      font-size: clamp(76px, 11vw, 170px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.01em;
+      color: var(--ink);
+      animation: nf-write 2.4s cubic-bezier(.45,.1,.35,1) .3s both;
+    }
+    @keyframes nf-write {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0 -5% 0 0); }
     }
 
     .nf-copy {
       max-width: 52ch;
-      margin: clamp(18px, 2.2vw, 30px) 0 0;
+      margin: clamp(6px, 1vw, 14px) 0 0;
       font-size: clamp(16px, 1.15vw, 19px);
       line-height: 1.65;
-    }
-
-    .nf-lead {
-      margin: clamp(34px, 4vw, 54px) 0 clamp(24px, 2.4vw, 32px);
-      font-family: "Caveat", cursive;
-      font-size: clamp(26px, 2.6vw, 36px);
-      font-weight: 600;
+      animation: nf-fade .8s ease 1.9s both;
     }
 
     .nf-boxes {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(30px, 3vw, 44px);
+      gap: clamp(26px, 2.6vw, 38px);
       max-width: 1100px;
-      margin-left: 9px;   /* room for the dashes, which sit outside the box */
+      margin: clamp(34px, 4vw, 56px) 0 0 6px;   /* room for the dashes, which sit outside the box */
+      animation: nf-fade .8s ease 2.1s both;
     }
+    @keyframes nf-fade { from { opacity: 0; transform: translateY(10px); } }
 
-    /* dashed border only, same long dashes as the inspiration page */
-    .nf-box { position: relative; padding: clamp(20px, 2.4vw, 32px); }
+    /* dashed border only, close-set dashes */
+    .nf-box { position: relative; padding: clamp(18px, 2.2vw, 30px); }
     .nf-box::before {
       content: "";
       position: absolute;
-      inset: -9px;
+      inset: -6px;
       pointer-events: none;
       background:
-        linear-gradient(90deg, var(--dash) 58%, transparent 0) 0 0 / 26px 2px repeat-x,
-        linear-gradient(90deg, var(--dash) 58%, transparent 0) 0 100% / 26px 2px repeat-x,
-        linear-gradient(0deg, var(--dash) 58%, transparent 0) 0 0 / 2px 26px repeat-y,
-        linear-gradient(0deg, var(--dash) 58%, transparent 0) 100% 0 / 2px 26px repeat-y;
+        linear-gradient(90deg, var(--dash) 60%, transparent 0) 0 0 / 12px 2px repeat-x,
+        linear-gradient(90deg, var(--dash) 60%, transparent 0) 0 100% / 12px 2px repeat-x,
+        linear-gradient(0deg, var(--dash) 60%, transparent 0) 0 0 / 2px 12px repeat-y,
+        linear-gradient(0deg, var(--dash) 60%, transparent 0) 100% 0 / 2px 12px repeat-y;
     }
     .nf-box h2 {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: .16em;
@@ -95,24 +105,27 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      padding: 12px 0;
+      padding: 11px 0;
       color: var(--ink);
       text-decoration: none;
       font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(19px, 1.7vw, 24px);
+      font-size: clamp(19px, 1.6vw, 23px);
       transition: color .2s ease, padding .25s ease;
     }
     .nf-box a::after { content: "→"; font-family: Arial, sans-serif; font-size: 18px; transition: transform .25s ease; }
+    .nf-box a[target="_blank"]::after { content: "↗"; }
     .nf-box a:hover,
-    .nf-box a:focus-visible { color: #c46f00; padding-left: 6px; }
+    .nf-box a:focus-visible { color: var(--orange); padding-left: 6px; }
     .nf-box a:hover::after,
     .nf-box a:focus-visible::after { transform: translateX(4px); }
     .nf-box a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
     @media (max-width: 700px) {
-      .nf-boxes { grid-template-columns: 1fr; gap: 44px; margin-right: 9px; }
+      .nf { min-height: 0; justify-content: flex-start; padding-top: calc(var(--header-h, 80px) + 24px); }
+      .nf-boxes { grid-template-columns: 1fr; gap: 36px; margin-right: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      .nf h1, .nf-copy, .nf-boxes { animation: none; }
       .nf-box a, .nf-box a::after { transition: none; }
     }
   </style>
@@ -123,8 +136,6 @@
   <main class="nf" id="main">
     <h1>Whoopsy daisy</h1>
     <p class="nf-copy">This isn’t quite where you can see all my greatness, but don’t worry, I can point you in the right direction.</p>
-
-    <p class="nf-lead">Here’s where the good stuff lives:</p>
 
     <div class="nf-boxes">
       <nav class="nf-box" aria-labelledby="nf-main">
@@ -144,11 +155,14 @@
           <li><a href="/up">Understanding Prejudice</a></li>
           <li><a href="/spn">Social Psychology Network</a></li>
           <li><a href="/preppr">Preppr</a></li>
-          <li><a href="/newform">NewForm × Wix</a></li>
+          <li><a href="https://www.behance.net/gallery/233920291/CoDES-Logo-Design-for-Wesleyan-University" target="_blank" rel="noopener">CoDES</a></li>
+          <li><a href="https://www.behance.net/gallery/235042259/SIMBCM-Platform-Redesign-UIUX-Case-Study" target="_blank" rel="noopener">SIMBCM</a></li>
         </ul>
       </nav>
     </div>
   </main>
+
+  <div data-shared-footer></div>
 
   <script src="shared.js" defer></script>
 </body>
