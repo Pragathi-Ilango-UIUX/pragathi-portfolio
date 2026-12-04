@@ -42,9 +42,12 @@
       padding: calc(var(--header-h, 80px) + clamp(4px, 1.5vh, 16px)) var(--shared-pad, 24px) clamp(40px, 6vh, 80px);
     }
 
+    /* same content column as the footer, so the left edges line up */
+    .nf-inner { width: min(100%, 1500px); margin-inline: auto; }
+
     /* the site's handwritten font, lighter, written out left to right */
     .nf h1 {
-      align-self: flex-start;
+      width: fit-content;
       margin: 0;
       padding-right: .2em;
       font-family: "Caveat", cursive;
@@ -134,6 +137,7 @@
   <div data-shared-header></div>
 
   <main class="nf" id="main">
+    <div class="nf-inner">
     <h1>Whoopsy daisy</h1>
     <p class="nf-copy">This isn’t quite where you can see all my greatness, but don’t worry, I can point you in the right direction.</p>
 
@@ -159,6 +163,7 @@
           <li><a href="https://www.behance.net/gallery/235042259/SIMBCM-Platform-Redesign-UIUX-Case-Study" target="_blank" rel="noopener">SIMBCM</a></li>
         </ul>
       </nav>
+    </div>
     </div>
   </main>
 
