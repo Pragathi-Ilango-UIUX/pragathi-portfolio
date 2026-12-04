@@ -807,3 +807,8 @@ main:focus { outline: none; }
   html { scroll-behavior: auto !important; }
   .skip-link { transition: none; }
 }
+
+/* small screens: bulleted lists sit slightly indented from the paragraph text, on every page */
+@media (max-width:760px){
+  .up-focus,.sp-list,.experience-points,.pp-card ul{padding-left:1.7em!important}
+}

@@ -40,15 +40,18 @@
 
   <!-- Images go in assets/images/spn/ :
        hero.png
-       profiles|members|admin -before.png, -after.png, -main.png, -feature-1..3.png
-       partner-prison.png, partner-news.png, partner-action.png -->
+       hero-1..3.png (two on top, one centred below) -->
   <section class="sp-hero" id="top">
     <div class="sp-hero-copy">
       <span class="sp-logo"><img src="assets/images/spn-logo.png" alt="" width="166" height="202" decoding="async"></span>
       <h1 class="sp-title">Social Psychology Network</h1>
       <p class="sp-hero-desc">Modernizing a decades-old platform connecting the global social psychology community, across its public profiles, member portal, admin tools and partner websites.</p>
     </div>
-    <figure class="sp-shot sp-hero-img dash"><span class="ba-ph">Hero image</span><img src="assets/images/spn/hero.png" alt="Social Psychology Network redesign preview" onerror="this.remove()" fetchpriority="high" decoding="async"></figure>
+    <div class="sp-hero-imgs">
+      <figure class="sp-shot dash"><span class="ba-ph">Hero image 1</span><img src="assets/images/spn/hero-1.png" alt="" onerror="this.remove()" fetchpriority="high" decoding="async"></figure>
+      <figure class="sp-shot dash"><span class="ba-ph">Hero image 2</span><img src="assets/images/spn/hero-2.png" alt="" onerror="this.remove()" fetchpriority="high" decoding="async"></figure>
+      <figure class="sp-shot dash"><span class="ba-ph">Hero image 3</span><img src="assets/images/spn/hero-3.png" alt="" onerror="this.remove()" decoding="async"></figure>
+    </div>
   </section>
 
   <main class="up-main">
@@ -182,11 +185,11 @@
         <p class="sp-sub">Feature highlights</p>
         <ul class="sp-features">
           <li class="sp-feature">
-            <figure class="sp-shot dash"><span class="ba-ph">Member dashboard</span><img src="assets/images/spn/members-feature-1.png" alt="Member dashboard" onerror="this.remove()" draggable="false" loading="lazy" decoding="async"><figcaption>Member dashboard</figcaption></figure>
+            <figure class="sp-shot sp-rise reveal"><img src="assets/images/spn/members-feature-1.webp" alt="The redesigned member dashboard" draggable="false" loading="lazy" decoding="async"></figure>
             <div><span>01</span><h4>Member dashboard</h4><p>Updated the member dashboard to better align with the public-facing profile experience, creating a more consistent way for members to manage their information and navigate their account. The revised layout brings key member sections together, making profile updates and account management easier to access.</p></div>
           </li>
           <li class="sp-feature">
-            <figure class="sp-shot dash"><span class="ba-ph">Member profile management</span><img src="assets/images/spn/members-feature-2.png" alt="Member profile management" onerror="this.remove()" draggable="false" loading="lazy" decoding="async"><figcaption>Member profile management</figcaption></figure>
+            <figure class="sp-shot sp-rise reveal"><img src="assets/images/spn/members-feature-2.webp" alt="Member profile editing with refined navigation and forms" draggable="false" loading="lazy" decoding="async"></figure>
             <div><span>02</span><h4>Member profile management</h4><p>Refined member navigation, editing forms, and modal windows to simplify how members manage their profiles and account information. Expanded profile options give members more ways to highlight their education, experience, skills, and professional interests, helping them showcase their expertise and become more discoverable through the SPN member directory.</p></div>
           </li>
         </ul>
@@ -215,16 +218,16 @@
         <p class="sp-sub">Feature highlights</p>
         <ul class="sp-features">
           <li class="sp-feature">
-            <figure class="sp-shot dash"><span class="ba-ph">Responsive accordion layout</span><img src="assets/images/spn/admin-feature-1.png" alt="Responsive accordion layout" onerror="this.remove()" draggable="false" loading="lazy" decoding="async"><figcaption>Responsive accordion layout</figcaption></figure>
-            <div><span>01</span><h4>Responsive accordion layout</h4><p>The old admin page used inline CSS and a fixed two-column layout. Every link showed at once, so the page was dense and hard to scan, especially on smaller screens. I removed the inline styling and rebuilt the page as a responsive accordion. Each category is now a collapsible card with its own icon. Staff start from a clean overview and open only the section they need. This cuts visual noise and text overload, and the layout adapts to different screen sizes.</p></div>
+            <figure class="sp-shot sp-rise reveal"><img src="assets/images/spn/admin-feature-1.webp" alt="Admin categories as collapsible accordion cards with icons" draggable="false" loading="lazy" decoding="async"></figure>
+            <div><span>01</span><h4>Responsive accordion layout</h4><p>Replaced the old fixed two-column layout with a responsive accordion featuring collapsible category cards and icons. Staff can now expand only the sections they need, making the admin page easier to scan and navigate across screen sizes.</p></div>
           </li>
           <li class="sp-feature">
-            <figure class="sp-shot dash"><span class="ba-ph">Link cleanup and grouping</span><img src="assets/images/spn/admin-feature-2.png" alt="Link cleanup and grouping" onerror="this.remove()" draggable="false" loading="lazy" decoding="async"><figcaption>Link cleanup and grouping</figcaption></figure>
-            <div><span>02</span><h4>Link cleanup and grouping</h4><p>Over the years the admin page had filled up with links that were outdated, duplicated or never used. I audited the full list, removed what the team no longer needed, and sorted the rest into 14 categories based on how staff actually work. Examples include Psychology News, Online Forums &amp; Study Requests, Member Dues &amp; Other Payments, and Team Administration. Related tools now sit together, so staff no longer have to remember where something lives in a long list, and new interns can find recurring tasks and get up to speed faster.</p></div>
+            <figure class="sp-shot sp-rise reveal"><img src="assets/images/spn/admin-feature-2.webp" alt="Admin links grouped into task-based categories" draggable="false" loading="lazy" decoding="async"></figure>
+            <div><span>02</span><h4>Link cleanup and grouping</h4><p>Audited and reorganized the admin page, removing outdated and duplicate links and grouping the remaining tools into 14 categories based on staff workflows. Related resources now sit together, making everyday tasks easier to find and helping new interns get familiar with the platform.</p></div>
           </li>
           <li class="sp-feature">
-            <figure class="sp-shot dash"><span class="ba-ph">Daily monitoring at a glance</span><img src="assets/images/spn/admin-feature-3.png" alt="Daily monitoring at a glance" onerror="this.remove()" draggable="false" loading="lazy" decoding="async"><figcaption>Daily monitoring at a glance</figcaption></figure>
-            <div><span>03</span><h4>Daily monitoring at a glance</h4><p>Some tasks need checking every day, like pending headlines, Add-a-Link submissions and job forum payments. In the old layout these were easy to miss. Now a red dot marks any category with items waiting for review, and inline pending counts show exactly how much needs attention. Account and member search moved to the top of the page as the main entry points. Staff and interns can see what needs action right away, without searching for it.</p></div>
+            <figure class="sp-shot sp-rise reveal"><img src="assets/images/spn/admin-feature-3.webp" alt="Red dots and pending counts flagging admin work that needs attention" draggable="false" loading="lazy" decoding="async"></figure>
+            <div><span>03</span><h4>Daily monitoring at a glance</h4><p>Added red notification indicators and inline pending counts to highlight items requiring staff attention, including headlines, link submissions, and job forum payments. Account and member search were also moved to the top, giving staff quick access to key tools and a clearer view of outstanding tasks.</p></div>
           </li>
         </ul>
       </div>
@@ -237,17 +240,17 @@
         <p>Beyond its central platform, Social Psychology Network supports a wider collection of educational initiatives, research tools, and psychology resources, including Stanford Prison Experiment, The Jigsaw Classroom, Research Randomizer, eInterview, Understanding Prejudice and Psychology News Center. I contributed targeted design and development updates across several of these websites, focusing on usability, responsive behavior, visual consistency, and content presentation.</p>
         <div class="sp-partners">
           <article class="up-card sp-partner">
-            <figure class="sp-shot dash"><span class="ba-ph">The Prison Experiment</span><img src="assets/images/spn/partner-prison.png" alt="The Prison Experiment website" onerror="this.remove()" draggable="false" loading="lazy" decoding="async"><figcaption>The Prison Experiment</figcaption></figure>
+            <figure class="sp-partner-logo"><img src="assets/images/Prison_exp_logo.webp" alt="Stanford Prison Experiment" width="447" height="50" loading="lazy" decoding="async"></figure>
             <div><p class="up-tags">Squarespace</p><h4>The Prison Experiment</h4><ul class="sp-list"><li>Updated internal and external links to improve navigation and content accessibility.</li><li>Refined responsive layouts for a more consistent experience across screen sizes.</li><li>Maintained and updated website content to keep information accurate and accessible.</li></ul>
             <a class="up-link" href="https://www.prisonexp.org/" target="_blank" rel="noopener noreferrer">Visit site<span class="visually-hidden"> for The Prison Experiment (opens in a new tab)</span></a></div>
           </article>
           <article class="up-card sp-partner">
-            <figure class="sp-shot dash"><span class="ba-ph">Psychology News Center</span><img src="assets/images/spn/partner-news.png" alt="Psychology News Center website" onerror="this.remove()" draggable="false" loading="lazy" decoding="async"><figcaption>Psychology News Center</figcaption></figure>
+            <figure class="sp-partner-logo sp-partner-pnc"><img src="assets/images/pnc-logo.webp" alt="" width="125" height="125" loading="lazy" decoding="async"><span>Psychology News Center</span></figure>
             <div><p class="up-tags">Squarespace</p><h4>Psychology News Center</h4><ul class="sp-list"><li>Improved mobile responsiveness and layout behavior across devices.</li><li>Refined the visual presentation and filtering interface to make browsing news content easier.</li><li>Implemented CSS updates to improve usability, spacing, and interface consistency.</li></ul>
             <a class="up-link" href="https://www.psychology-news.org/" target="_blank" rel="noopener noreferrer">Visit site<span class="visually-hidden"> for Psychology News Center (opens in a new tab)</span></a></div>
           </article>
           <article class="up-card sp-partner">
-            <figure class="sp-shot dash"><span class="ba-ph">Action Teaching</span><img src="assets/images/spn/partner-action.png" alt="Action Teaching website" onerror="this.remove()" draggable="false" loading="lazy" decoding="async"><figcaption>Action Teaching</figcaption></figure>
+            <figure class="sp-partner-logo"><img src="assets/images/ActionTechingLogo.webp" alt="Action Teaching" width="1500" height="197" loading="lazy" decoding="async"></figure>
             <div><p class="up-tags">Squarespace</p><h4>Action Teaching</h4><ul class="sp-list"><li>Strengthened visual identity through improved styling and icon integration.</li><li>Refined content organization and page layouts to improve information hierarchy.</li><li>Improved responsive behavior and presentation across screen sizes.</li></ul>
             <a class="up-link" href="https://www.actionteaching.org/" target="_blank" rel="noopener noreferrer">Visit site<span class="visually-hidden"> for Action Teaching (opens in a new tab)</span></a></div>
           </article>
