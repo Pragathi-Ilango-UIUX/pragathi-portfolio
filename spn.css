@@ -73,7 +73,7 @@
 }
 .sp-hero-copy{animation:heroIn 1.4s cubic-bezier(.2,.7,.2,1) both}
 /* the real logo has a black S, so it sits on a small cream tile to stay visible on the dark page */
-.sp-logo{display:inline-grid;place-items:center;width:clamp(64px,5.6vw,92px);aspect-ratio:1;border-radius:18px;background:#FCF8F1;margin:0 0 clamp(18px,2vw,28px)}
+.sp-logo{display:inline-grid;place-items:center;width:clamp(64px,5.6vw,92px);aspect-ratio:1;border-radius:50%;background:#FCF8F1;margin:0 0 clamp(18px,2vw,28px)}
 .sp-logo img{width:62%;height:auto}
 /* Times New Roman, as on the real SPN site */
 .sp-title{
@@ -99,26 +99,22 @@
 .sp-list{list-style:disc;padding:0 0 0 1.1em;margin:0;display:grid;gap:6px;font-size:15px;color:var(--soft)}
 .sp-list li::marker{color:var(--gold)}
 
-/* ---------- screens rising out of a green panel ---------- */
-.sp-rise{background:var(--gold);overflow:hidden;display:block}
-.sp-rise{outline:1px dashed rgba(255,255,255,.8);outline-offset:8px}
-.sp-rise img{
-  position:absolute;inset:auto;left:7%;top:9%;width:86%;height:auto;object-fit:initial;border-radius:10px 10px 0 0;box-shadow:0 18px 40px rgba(5,5,5,.35);
-  transform:translateY(60%);opacity:0;
-  transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .2s,opacity .8s ease .2s;
+/* ---------- screens rising up from the bottom edge ----------
+   before/after: SPN green panel, no frame
+   main shot + feature shots: dashed frame, no fill
+   the screen fits whole, sits flush on the bottom edge, square corners */
+.sp-rise{overflow:hidden;display:block;background:none;outline:1px dashed rgba(255,255,255,.8);outline-offset:8px}
+.sp-compare .sp-rise{background:var(--gold);outline:0}
+.sp-rise img,
+.sp-compare > div:first-child .sp-shot.sp-rise img{
+  position:absolute;inset:8% 6% 0;width:88%;height:92%;
+  object-fit:contain;object-position:center bottom;border-radius:0;
+  filter:drop-shadow(0 14px 28px rgba(5,5,5,.35));
+  transform:translateY(100%);opacity:0;
+  transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .2s,opacity .6s ease .2s;
 }
 .sp-rise.in img{transform:none;opacity:1}
 .sp-compare > div:last-child .sp-rise img{transition-delay:.45s}
-.sp-compare > div:first-child .sp-shot.sp-rise img{filter:none}
-/* the long full page: taller panel, narrower screen so more of it fits */
-.sp-rise-tall{aspect-ratio:16/12}
-.sp-rise-tall img{left:18%;width:64%;top:7%}
-/* a wide page (public member profile): full width of the panel */
-.sp-rise-wide{aspect-ratio:16/10.5}
-.sp-rise-wide img{left:5%;width:90%;top:7%}
-/* feature screenshots: centred, sized to their shape */
-.sp-rise-feature img{left:50%;width:auto;max-width:86%;max-height:none;translate:-50% 0}
-.sp-rise-feature img[src*="feature-2"]{width:52%}
-.sp-rise-feature img[src*="feature-1"],.sp-rise-feature img[src*="feature-3"]{width:86%}
 .sp-feature-sub{margin:0 0 10px!important;font-weight:600;color:var(--cream)!important}
 @media (prefers-reduced-motion:reduce){ .sp-rise img{transform:none;opacity:1;transition:none} }
+.sp-note{margin-top:1.2em!important;font-size:14px!important;font-style:italic;color:var(--soft)!important}
