@@ -2505,7 +2505,7 @@ a {
 }
 
 @container (max-width: 620px) {
-  .pin-surface { aspect-ratio: 100 / 306; }
+  .pin-surface { aspect-ratio: 100 / 194; }
 }
 
 /* =========================================================

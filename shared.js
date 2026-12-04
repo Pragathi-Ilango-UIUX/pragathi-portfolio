@@ -166,7 +166,12 @@
     if (event.key === "Escape") closeMenu();
   });
 
+  // crossing the 820px breakpoint must not play the menu's fade-out
+  let resizeTimer;
   window.addEventListener("resize", () => {
     if (window.innerWidth > 820) closeMenu();
+    document.documentElement.classList.add("is-resizing");
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => document.documentElement.classList.remove("is-resizing"), 200);
   });
 })();

@@ -18,75 +18,161 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="shared.css" />
   <style>
+    :root { --cream: #FFF7DE; --yellow: #FFA60F; --ink: #111; }
+
     body {
       margin: 0;
       min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      background: #FFF7DE;
-      color: #111;
+      background: var(--cream);
+      color: var(--ink);
       font-family: Arial, Helvetica, sans-serif;
     }
-    .nf404 {
-      flex: 1;
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: clamp(14px, 2vw, 24px);
-      padding: clamp(60px, 10vw, 140px) var(--shared-pad, 24px);
-      text-align: center;
+
+    /* dashed frame around the whole page */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: clamp(8px, 1.2vw, 16px);
+      border: 2px dashed var(--yellow);
+      pointer-events: none;
+      z-index: 1200;
     }
-    .nf404 h1 {
-      margin: 0;
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(110px, 22vw, 320px);
-      font-weight: 400;
-      line-height: .85;
-      letter-spacing: -.05em;
-      color: var(--portfolio-orange);
+
+    .nf {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: calc(var(--header-h, 80px) + clamp(28px, 5vw, 70px)) clamp(28px, 5vw, 64px) clamp(56px, 7vw, 96px);
     }
-    .nf404 .note {
-      margin: 0;
+
+    .nf-code {
+      display: inline-block;
+      margin: 0 0 clamp(10px, 1.4vw, 18px);
       font-family: "Caveat", cursive;
-      font-size: clamp(28px, 3.2vw, 46px);
+      font-size: clamp(24px, 2.4vw, 34px);
       font-weight: 600;
+      color: var(--ink);
       transform: rotate(-3deg);
     }
-    .nf404 p {
-      max-width: 42ch;
+
+    .nf h1 {
       margin: 0;
-      font-size: clamp(15px, 1.05vw, 18px);
-      line-height: 1.6;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(64px, 11vw, 168px);
+      font-weight: 500;
+      line-height: .9;
+      letter-spacing: -.035em;
+      color: var(--yellow);
     }
-    .nf404 a.home {
-      margin-top: 10px;
-      padding: 14px 28px;
-      border-radius: 999px;
-      background: #111;
-      color: #FFF7DE;
+
+    .nf-copy {
+      max-width: 52ch;
+      margin: clamp(18px, 2.2vw, 30px) 0 0;
+      font-size: clamp(16px, 1.15vw, 19px);
+      line-height: 1.65;
+    }
+
+    .nf-lead {
+      margin: clamp(34px, 4vw, 54px) 0 clamp(14px, 1.6vw, 20px);
+      font-family: "Caveat", cursive;
+      font-size: clamp(26px, 2.6vw, 36px);
+      font-weight: 600;
+    }
+
+    .nf-boxes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 28px);
+    }
+
+    .nf-box {
+      padding: clamp(20px, 2.4vw, 32px);
+      border: 2px solid var(--ink);
+      background: #fffdf6;
+      box-shadow: 6px 6px 0 var(--yellow);
+    }
+    .nf-box h2 {
+      margin: 0 0 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .nf-box ul { list-style: none; margin: 0; padding: 0; }
+    .nf-box li + li { border-top: 1px solid rgba(17,17,17,.14); }
+    .nf-box a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      color: var(--ink);
       text-decoration: none;
-      font-size: 15px;
-      transition: background .25s ease, transform .25s ease;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(19px, 1.7vw, 24px);
+      transition: color .2s ease, padding .25s ease;
     }
-    .nf404 a.home:hover,
-    .nf404 a.home:focus-visible { background: var(--portfolio-orange); color: #111; transform: translateY(-2px); }
+    .nf-box a small {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      color: rgba(17,17,17,.6);
+      white-space: nowrap;
+    }
+    .nf-box a::after { content: "→"; font-family: Arial, sans-serif; font-size: 18px; transition: transform .25s ease; }
+    .nf-box a small { margin-left: auto; }
+    .nf-box a:hover,
+    .nf-box a:focus-visible { color: #c46f00; padding-left: 6px; }
+    .nf-box a:hover::after,
+    .nf-box a:focus-visible::after { transform: translateX(4px); }
+    .nf-box a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    @media (max-width: 700px) {
+      .nf-boxes { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .nf-box a small { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nf-box a, .nf-box a::after { transition: none; }
+    }
   </style>
 </head>
 <body data-header-theme="light" data-page="">
   <div data-shared-header></div>
 
-  <main class="nf404">
-    <h1>404</h1>
-    <p class="note">well, this is awkward…</p>
-    <p>The page you’re looking for doesn’t exist or has moved. Let’s get you back somewhere useful.</p>
-    <a class="home" href="/">Back to home</a>
-  </main>
+  <main class="nf" id="main">
+    <p class="nf-code">404, page not found</p>
+    <h1>Whoopsy daisy</h1>
+    <p class="nf-copy">This isn’t quite where you can see all my greatness, but don’t worry, I can point you in the right direction.</p>
 
-  <div data-shared-footer></div>
+    <p class="nf-lead">Here’s where the good stuff lives:</p>
+
+    <div class="nf-boxes">
+      <nav class="nf-box" aria-labelledby="nf-main">
+        <h2 id="nf-main">The main stuff</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects">Work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/playground">Playground</a></li>
+          <li><a href="/inspiration">Inspiration</a></li>
+        </ul>
+      </nav>
+
+      <nav class="nf-box" aria-labelledby="nf-cases">
+        <h2 id="nf-cases">Case studies</h2>
+        <ul>
+          <li><a href="/up">Understanding Prejudice <small>Web redesign</small></a></li>
+          <li><a href="/spn">Social Psychology Network <small>Platform redesign</small></a></li>
+          <li><a href="/preppr">Preppr <small>Mobile app</small></a></li>
+          <li><a href="/newform">NewForm × Wix <small>Design challenge</small></a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
 
   <script src="shared.js" defer></script>
 </body>

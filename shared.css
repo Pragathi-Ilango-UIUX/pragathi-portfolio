@@ -440,6 +440,8 @@ body[data-header-theme="orange-cream"] .site-header{
   line-height:.72;
   letter-spacing:-.045em;
   white-space:nowrap;
+  transform:rotate(-7deg);
+  transform-origin:left center;
 
   pointer-events:none;
 }
@@ -815,3 +817,6 @@ main:focus { outline: none; }
 
 /* never allow sideways page scroll (100vw footer, off-screen reveal starts) */
 html,body{overflow-x:clip}
+
+/* no nav fade while the window is being resized (see shared.js) */
+.is-resizing .main-nav,.is-resizing .main-nav a{transition:none!important}
