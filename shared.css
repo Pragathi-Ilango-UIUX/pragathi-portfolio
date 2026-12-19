@@ -55,8 +55,8 @@ body.playground-page .site-header{
 
 /* Home / cream background */
 body[data-header-theme="light"] .site-header{
-  /* deeper orange so the menu passes WCAG AA (4.8:1 on cream) */
-  --header-nav-color:#B35200;
+  /* the logo's grey, so the menu passes WCAG AA (5.4:1 on cream) */
+  --header-nav-color:#666;
   --header-logo-color:#666;
   --header-menu-bg:var(--portfolio-cream);
 }

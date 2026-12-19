@@ -94,6 +94,19 @@ body.projects-page{
   color:var(--work-cream);
 }
 .year-note{color:rgba(255,244,220,.78)}
+/* group titles are words, not years: a little smaller so they wrap cleanly */
+.group-kicker{font-size:clamp(52px,5.6vw,104px);max-width:9ch}
+.year-marker{flex-basis:clamp(300px,28vw,520px)}
+
+/* small year on each card */
+.project-year{
+  display:block;margin:0 0 8px;
+  font-size:13px;letter-spacing:.12em;line-height:1;
+  color:var(--work-cream);opacity:.75;transition:color .32s ease;
+}
+.project-panel:hover .project-year,
+.project-panel:focus-within .project-year,
+.project-panel.is-selected .project-year{color:var(--hover-ink,var(--work-black))}
 
 /* =========================================================
    YEAR BAR — one set of pills, always visible
@@ -219,11 +232,11 @@ body.projects-page{
 }
 /* logos sit smaller and centred in the frame (SIMBCM is a full screenshot, so it keeps the full frame) */
 .project-preview{display:flex;align-items:center;justify-content:center}
-.project-panel:not(.final-panel) .project-preview > img{
+.project-panel .project-preview > img{
   display:block;width:58%;height:58%;max-width:340px;margin:auto;
 }
 /* mockups and screenshots fill the frame instead of sitting small like a logo */
-.project-panel:not(.final-panel) .project-preview.project-preview-full > img{width:100%;height:100%;max-width:none}
+.project-panel .project-preview.project-preview-full > img{width:100%;height:100%;max-width:none}
 
 /* a real image laid over the label: if the file is missing it removes itself */
 .project-preview-placeholder{position:relative}
@@ -332,6 +345,8 @@ body.projects-page{
   }
   .intro-panel,.year-marker{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
   .year-kicker{font-size:clamp(64px,22vw,110px)}
+  .group-kicker{font-size:clamp(44px,13vw,72px)}
+  .intro-panel,.year-marker{min-height:0}
   .intro-bottom,.year-marker-bottom{width:100%;max-width:none}
   .intro-copy,.year-note{max-width:100%}
 

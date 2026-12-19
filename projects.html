@@ -39,18 +39,21 @@
   <main>
     <!-- Tall "scroll runway": vertical scrolling slides the timeline sideways
          (sticky stage). Normal page scroll, so the footer is always reachable. -->
-    <section class="work-scroll" id="workScroll" aria-label="Projects timeline">
+    <section class="work-scroll" id="workScroll" aria-label="Selected projects">
       <div class="work-stage" id="workStage">
         <div class="work-track-wrap">
         <h1 class="visually-hidden">Work: selected projects by Pragathi Ilango</h1>
         <div class="work-track" id="workTrack">
-
-          <section class="timeline-panel intro-panel year-start" id="year-2026" data-year="2026">
-            <div class="year-kicker">2026</div>
+          <section class="timeline-panel intro-panel">
+            <div class="year-kicker group-kicker">Selected work</div>
 
             <div class="intro-bottom">
-              <p class="intro-copy">A timeline of the work that shaped how I design, build, test, and think.</p>
+              <p class="intro-copy">Grouped by the kind of work, strongest first: sites I designed and built, product and UX work, design challenges, then brand identities.</p>
             </div>
+          </section>
+
+          <section class="timeline-panel year-marker" id="group-built" data-year="built">
+            <div class="year-kicker group-kicker">Designed &amp; Built</div>
           </section>
 
           <a class="timeline-panel project-panel project-link"
@@ -60,6 +63,7 @@
               <img src="assets/images/UP-Mockup.webp" alt="UP.org project preview" width="3333" height="1863" decoding="async">
             </div>
             <div class="project-copy">
+              <span class="project-year">2026</span>
               <h2>UP.ORG</h2>
               <p>UP.org (Understanding Prejudice) — large-scale redesign for accessibility and dense, multilingual content.</p>
               <ul class="project-tags"><li>Professional Work</li></ul>
@@ -67,53 +71,54 @@
           </a>
 
           <a class="timeline-panel project-panel project-link"
-             href="https://www.behance.net/gallery/246041261/Morning-Brew-Coffee-Bakery-Brand-Identity"
-             target="_blank" rel="noopener noreferrer" style="--hover-bg:#DE262A;--hover-ink:#F8F3E9">
+             href="/spn" style="--hover-bg:#8CCB9F;--hover-ink:#0b0b0b">
             <div class="project-number">02</div>
-            <div class="project-preview" aria-hidden="true">
-              <img src="assets/images/MB_white.svg" alt="Morning Brew project preview" width="455" height="569" loading="lazy" decoding="async">
+            <div class="project-preview project-preview-full" aria-hidden="true">
+              <img src="assets/images/SPN-Mockup.webp" alt="" width="1600" height="1133" loading="lazy" decoding="async">
             </div>
             <div class="project-copy">
-              <h2>MORNING BREW</h2>
-              <p>First-place NewForm challenge: a full brand identity for a coffee and bakery.</p>
-              <ul class="project-tags"><li>Behance</li><li>1st Place</li><li>Logo Design</li></ul>
+              <span class="project-year">2023</span>
+              <h2>SPN PROFILES</h2>
+              <p>Profile and account experience for Social Psychology Network, focused on clarity.</p>
+              <ul class="project-tags"><li>Professional Work</li></ul>
             </div>
           </a>
 
-          <section class="timeline-panel year-marker" id="year-2025" data-year="2025">
-            <div class="year-kicker">2025</div>
+          <section class="timeline-panel year-marker" id="group-product" data-year="product">
+            <div class="year-kicker group-kicker">Product &amp; UX Design</div>
           </section>
 
           <a class="timeline-panel project-panel project-link"
-             href="https://www.behance.net/gallery/234093079/Jivika-Brand-Identity-Logo-Design"
-             target="_blank" rel="noopener noreferrer" style="--hover-bg:#0A3E88;--hover-ink:#FFFFFF">
+             href="https://www.behance.net/gallery/235042259/SIMBCM-Platform-Redesign-UIUX-Case-Study"
+             target="_blank" rel="noopener noreferrer" style="--hover-bg:#F9FAFB;--hover-ink:#E36B09">
             <div class="project-number">03</div>
-            <div class="project-preview" aria-hidden="true">
-              <img src="assets/images/J.svg" alt="Jivika project preview" width="449" height="557" loading="lazy" decoding="async">
+            <div class="project-preview project-preview-full" aria-hidden="true">
+              <img src="assets/images/SIMBCM.webp" alt="SIMBCM project preview" width="1826" height="855" loading="lazy" decoding="async">
             </div>
             <div class="project-copy">
-              <h2>JIVIKA</h2>
-              <p>Top 10 finalist brand identity and logo for a social-impact startup.</p>
-              <ul class="project-tags"><li>Behance</li><li>Top 10 Finalist</li><li>Logo Design</li></ul>
+              <span class="project-year">2022</span>
+              <h2>SIMBCM</h2>
+              <p>Saras Analytics — UI/UX redesign of a business continuity platform with clearer workflows.</p>
+              <ul class="project-tags"><li>Professional Work</li><li>Behance</li></ul>
             </div>
           </a>
 
           <a class="timeline-panel project-panel project-link"
-             href="https://docs.google.com/presentation/d/1ujnwBpCR4eXoZRsdyEmyhEUU45Pm5x41dyGsq_05Yok/edit?usp=sharing"
-             target="_blank" rel="noopener noreferrer" style="--hover-bg:#DB324C;--hover-ink:#FAF9F6">
+             href="/preppr" style="--hover-bg:#E87500;--hover-ink:#FFF3D6">
             <div class="project-number">04</div>
             <div class="project-preview" aria-hidden="true">
-              <img src="assets/images/dd.svg" alt="DD Studio project preview" width="1047" height="416" loading="lazy" decoding="async">
+              <img src="assets/images/Pepper_full_logo.svg" alt="Preppr project preview" width="135" height="69" loading="lazy" decoding="async">
             </div>
             <div class="project-copy">
-              <h2>DD STUDIO</h2>
-              <p>Rapid redesign concept for the DubTech 2025 Protothon, balancing visuals and practicality.</p>
-              <ul class="project-tags"><li>Designathon</li><li>Runner Up</li></ul>
+              <span class="project-year">2022</span>
+              <h2>PREPPR</h2>
+              <p>A recipe app helping students cook simple, affordable, personalized meals without the stress.</p>
+              <ul class="project-tags"><li>University Designathon</li><li>UI/UX</li></ul>
             </div>
           </a>
 
-          <section class="timeline-panel year-marker" id="year-2024" data-year="2024">
-            <div class="year-kicker">2024</div>
+          <section class="timeline-panel year-marker" id="group-challenges" data-year="challenges">
+            <div class="year-kicker group-kicker">Web Design Challenges</div>
           </section>
 
           <a class="timeline-panel project-panel project-link"
@@ -123,85 +128,87 @@
               <img src="assets/images/wix_studio.png" alt="NewForm × Wix Studio project preview" width="520" height="68" loading="lazy" decoding="async">
             </div>
             <div class="project-copy">
+              <span class="project-year">2025</span>
               <h2>NEWFORM × WIX</h2>
-              <p>Visual and web design explorations from NewForm and Wix Studio challenge prompts.</p>
-              <ul class="project-tags"><li>Global Winner</li><li>UI Design</li></ul>
+              <p>Five entries in NewForm’s global web design challenges, with two 3rd-place finishes and three honorable mentions.</p>
+              <ul class="project-tags"><li>2× 3rd Place · Global Challenge</li><li>UI Design</li></ul>
+            </div>
+          </a>
+
+          <a class="timeline-panel project-panel project-link"
+             href="https://docs.google.com/presentation/d/1ujnwBpCR4eXoZRsdyEmyhEUU45Pm5x41dyGsq_05Yok/edit?usp=sharing"
+             target="_blank" rel="noopener noreferrer" style="--hover-bg:#DB324C;--hover-ink:#FAF9F6">
+            <div class="project-number">06</div>
+            <div class="project-preview" aria-hidden="true">
+              <img src="assets/images/dd.svg" alt="DD Studio project preview" width="1047" height="416" loading="lazy" decoding="async">
+            </div>
+            <div class="project-copy">
+              <span class="project-year">2025</span>
+              <h2>DD STUDIO</h2>
+              <p>Rapid redesign concept for the DubTech 2025 Protothon, balancing visuals and practicality.</p>
+              <ul class="project-tags"><li>Designathon</li><li>Runner Up</li></ul>
+            </div>
+          </a>
+
+          <section class="timeline-panel year-marker" id="group-brand" data-year="brand">
+            <div class="year-kicker group-kicker">Brand &amp; Identity</div>
+          </section>
+
+          <a class="timeline-panel project-panel project-link"
+             href="https://www.behance.net/gallery/246041261/Morning-Brew-Coffee-Bakery-Brand-Identity"
+             target="_blank" rel="noopener noreferrer" style="--hover-bg:#DE262A;--hover-ink:#F8F3E9">
+            <div class="project-number">07</div>
+            <div class="project-preview" aria-hidden="true">
+              <img src="assets/images/MB_white.svg" alt="Morning Brew project preview" width="455" height="569" loading="lazy" decoding="async">
+            </div>
+            <div class="project-copy">
+              <span class="project-year">2026</span>
+              <h2>MORNING BREW</h2>
+              <p>First-place NewForm challenge: a full brand identity for a coffee and bakery.</p>
+              <ul class="project-tags"><li>Behance</li><li>1st Place</li><li>Logo Design</li></ul>
             </div>
           </a>
 
           <a class="timeline-panel project-panel project-link"
              href="https://www.behance.net/gallery/233920291/CoDES-Logo-Design-for-Wesleyan-University"
              target="_blank" rel="noopener noreferrer" style="--hover-bg:#E5E6E8;--hover-ink:#000000">
-            <div class="project-number">06</div>
+            <div class="project-number">08</div>
             <div class="project-preview" aria-hidden="true">
               <img src="assets/images/codes.svg" alt="CoDES project preview" width="219" height="250" loading="lazy" decoding="async">
             </div>
             <div class="project-copy">
+              <span class="project-year">2024</span>
               <h2>CODES</h2>
               <p>First-place logo for Wesleyan University’s College of Design and Engineering Studies.</p>
               <ul class="project-tags"><li>Behance</li><li>Logo Design</li><li>1st Place</li></ul>
             </div>
           </a>
 
-          <section class="timeline-panel year-marker" id="year-2023" data-year="2023">
-            <div class="year-kicker">2023</div>
-          </section>
-
-          <a class="timeline-panel project-panel project-link"
-             href="/spn" style="--hover-bg:#8CCB9F;--hover-ink:#0b0b0b">
-            <div class="project-number">07</div>
-            <div class="project-preview project-preview-full" aria-hidden="true">
-              <img src="assets/images/SPN-Mockup.webp" alt="" width="1600" height="1133" loading="lazy" decoding="async">
-            </div>
-            <div class="project-copy">
-              <h2>SPN PROFILES</h2>
-              <p>Profile and account experience for Social Psychology Network, focused on clarity.</p>
-              <ul class="project-tags"><li>Professional Work</li></ul>
-            </div>
-          </a>
-
-          <section class="timeline-panel year-marker" id="year-2022" data-year="2022">
-            <div class="year-kicker">2022</div>
-          </section>
-
-          <a class="timeline-panel project-panel project-link"
-             href="/preppr" style="--hover-bg:#E87500;--hover-ink:#FFF3D6">
-            <div class="project-number">08</div>
-            <div class="project-preview" aria-hidden="true">
-              <img src="assets/images/Pepper_full_logo.svg" alt="Preppr project preview" width="135" height="69" loading="lazy" decoding="async">
-            </div>
-            <div class="project-copy">
-              <h2>PREPPR</h2>
-              <p>A recipe app helping students cook simple, affordable, personalized meals without the stress.</p>
-              <ul class="project-tags"><li>University Designathon</li><li>UI/UX</li></ul>
-            </div>
-          </a>
-
           <a class="timeline-panel project-panel project-link final-panel"
-             href="https://www.behance.net/gallery/235042259/SIMBCM-Platform-Redesign-UIUX-Case-Study"
-             target="_blank" rel="noopener noreferrer" style="--hover-bg:#F9FAFB;--hover-ink:#E36B09">
+             href="https://www.behance.net/gallery/234093079/Jivika-Brand-Identity-Logo-Design"
+             target="_blank" rel="noopener noreferrer" style="--hover-bg:#0A3E88;--hover-ink:#FFFFFF">
             <div class="project-number">09</div>
             <div class="project-preview" aria-hidden="true">
-              <img src="assets/images/SIMBCM.webp" alt="SIMBCM project preview" width="1826" height="855" loading="lazy" decoding="async">
+              <img src="assets/images/J.svg" alt="Jivika project preview" width="449" height="557" loading="lazy" decoding="async">
             </div>
             <div class="project-copy">
-              <h2>SIMBCM</h2>
-              <p>Saras Analytics — UI/UX redesign of a business continuity platform with clearer workflows.</p>
-              <ul class="project-tags"><li>Professional Work</li><li>Behance</li></ul>
+              <span class="project-year">2025</span>
+              <h2>JIVIKA</h2>
+              <p>Top 10 finalist brand identity and logo for a social-impact startup.</p>
+              <ul class="project-tags"><li>Behance</li><li>Top 10 Finalist</li><li>Logo Design</li></ul>
             </div>
           </a>
 
         </div>
       </div>
 
-        <nav class="year-bar" id="yearBar" aria-label="Jump to year">
+        <nav class="year-bar" id="yearBar" aria-label="Jump to a type of work">
           <span class="year-progress" aria-hidden="true"><i id="yearProgress"></i></span>
           <div class="year-jump">
-            <button type="button" data-target="year-2026" data-year="2026">2026</button>
-            <button type="button" data-target="year-2025" data-year="2025">2025</button>
-            <button type="button" data-target="year-2024" data-year="2024">2024</button>
-            <button type="button" data-target="year-2023" data-year="2023">2023</button>
-            <button type="button" data-target="year-2022" data-year="2022">2022</button>
+            <button type="button" data-target="group-built" data-year="built">Designed &amp; Built</button>
+            <button type="button" data-target="group-product" data-year="product">Product &amp; UX Design</button>
+            <button type="button" data-target="group-challenges" data-year="challenges">Web Design Challenges</button>
+            <button type="button" data-target="group-brand" data-year="brand">Brand &amp; Identity</button>
           </div>
         </nav>
       </div>
