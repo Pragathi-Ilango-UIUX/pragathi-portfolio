@@ -38,7 +38,7 @@ function measureHero() {
       : nameRect.width * 0.4;
 
   // portrait's un-scaled rendered width (offsetWidth ignores transforms)
-  const baseWidth = (portrait && portrait.offsetWidth) || 1;
+  const baseWidth = portrait.offsetWidth || 1;
   const wanted = Math.min(gap * 0.9, nameRect.height * 4.6);
 
   return {
@@ -56,10 +56,8 @@ function drawHero() {
   root.style.setProperty("--hero-left", `${-p * drift}px`);
   root.style.setProperty("--hero-right", `${p * drift}px`);
 
-  if (portrait) {
-    portrait.style.transform =
-      `translate(-50%, calc(-50% + ${p * drop}px)) scale(${1 - p * (1 - scale)})`;
-  }
+  portrait.style.transform =
+    `translate(-50%, calc(-50% + ${p * drop}px)) scale(${1 - p * (1 - scale)})`;
 }
 
 function heroFrame() {
@@ -76,7 +74,7 @@ function heroFrame() {
 }
 
 function updateHeroAnimation() {
-  if (!hero || reduceMotion) return;
+  if (!hero || !portrait || reduceMotion) return;
 
   // Lands between the two name halves once ~65% of the hero has scrolled by.
   const distance = Math.max(hero.offsetHeight * 0.65, 1);
