@@ -55,7 +55,8 @@ body.playground-page .site-header{
 
 /* Home / cream background */
 body[data-header-theme="light"] .site-header{
-  --header-nav-color:var(--portfolio-orange);
+  /* deeper orange so the menu passes WCAG AA (4.8:1 on cream) */
+  --header-nav-color:#B35200;
   --header-logo-color:#666;
   --header-menu-bg:var(--portfolio-cream);
 }
@@ -97,8 +98,9 @@ body[data-header-theme="teal-cream"] .site-header{
 
 /* Orange background + cream nav */
 body[data-header-theme="orange-cream"] .site-header{
-  --header-nav-color:var(--portfolio-cream);
-  --header-logo-color:var(--portfolio-cream);
+  /* ink, not cream: cream on orange is only ~2.1–2.8:1 */
+  --header-nav-color:#111;
+  --header-logo-color:#111;
   --header-menu-bg:var(--portfolio-orange);
 }
 
@@ -685,7 +687,7 @@ body[data-header-theme="orange-cream"] .site-header{
   align-items: center;
   gap: 3px;
 
-  color: var(--portfolio-cream);
+  color: #000;   /* cream on the orange footer was only ~2:1 */
   text-align: center;
   font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(11px, .8vw, 14px);
