@@ -95,18 +95,11 @@ body.projects-page{
 }
 .year-note{color:rgba(255,244,220,.78)}
 /* group titles are words, not years: a little smaller so they wrap cleanly */
-.group-kicker{font-size:clamp(52px,5.6vw,104px);max-width:9ch}
-.year-marker{flex-basis:clamp(300px,28vw,520px)}
+/* group panels: a narrow title card with a short brief */
+.year-marker{flex-basis:clamp(260px,22vw,380px);justify-content:flex-start}
+.group-kicker{font-size:clamp(34px,3vw,54px);line-height:1;letter-spacing:-.03em}
+.group-note{margin:clamp(14px,1.6vw,22px) 0 0;font-size:clamp(14px,1vw,17px);line-height:1.55;color:rgba(255,244,220,.78)}
 
-/* small year on each card */
-.project-year{
-  display:block;margin:0 0 8px;
-  font-size:13px;letter-spacing:.12em;line-height:1;
-  color:var(--work-cream);opacity:.75;transition:color .32s ease;
-}
-.project-panel:hover .project-year,
-.project-panel:focus-within .project-year,
-.project-panel.is-selected .project-year{color:var(--hover-ink,var(--work-black))}
 
 /* =========================================================
    YEAR BAR — one set of pills, always visible
@@ -218,9 +211,6 @@ body.projects-page{
   flex:1 1 0;
   min-height:0;
   margin:clamp(14px,2.4vh,32px) 0;
-  opacity:0;
-  transform:translateY(14px) scale(.985);
-  transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);
   pointer-events:none;
 }
 .project-preview img,
@@ -345,7 +335,8 @@ body.projects-page{
   }
   .intro-panel,.year-marker{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
   .year-kicker{font-size:clamp(64px,22vw,110px)}
-  .group-kicker{font-size:clamp(44px,13vw,72px)}
+  .group-kicker{font-size:clamp(34px,10vw,52px)}
+  .year-marker{gap:0;justify-content:flex-start}
   .intro-panel,.year-marker{min-height:0}
   .intro-bottom,.year-marker-bottom{width:100%;max-width:none}
   .intro-copy,.year-note{max-width:100%}
