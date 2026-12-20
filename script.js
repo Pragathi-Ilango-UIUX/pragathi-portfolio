@@ -12,9 +12,7 @@ const reduceMotion =
 
 const portrait = document.querySelector(".hero-portrait");
 const heroStage = document.querySelector(".hero-stage");
-const heroFoot = document.querySelector(".hero-foot");
-const heroIntro = document.querySelector(".hero-intro");
-const heroCta = document.querySelector(".hero-cta");
+const heroNameRow = document.querySelector(".hero-name-row");
 
 let heroTarget = 0;   // where scroll says we should be (0..1)
 let heroCurrent = 0;  // eased value actually drawn
@@ -23,49 +21,34 @@ let heroRunning = false;
 const clamp01 = value => Math.min(1, Math.max(0, value));
 const smooth = t => t * t * (3 - 2 * t);
 
-/* Layout-only measurements (unaffected by our own transforms).
-   On scroll the illustration drops into the footer row, centred in the space
-   between the intro text and "See my work", and shrinks to fit that space
-   while staying inside the hero. */
+/* Layout-only measurements (unaffected by our own transforms). */
 function measureHero() {
-  const still = { dx: 0, drop: 0, scale: 1 };
-  if (!heroFoot || !heroIntro || !heroCta) return still;
-
-  const heroRect = hero.getBoundingClientRect();
   const stageRect = heroStage.getBoundingClientRect();
-  const footRect = heroFoot.getBoundingClientRect();
-  const introRect = heroIntro.getBoundingClientRect();
-  const ctaRect = heroCta.getBoundingClientRect();
+  const nameRect = heroNameRow.getBoundingClientRect();
+  const spans = heroNameRow.querySelectorAll("span");
 
-  // portrait's un-scaled rendered size (offsetWidth ignores transforms)
-  const baseWidth = portrait.offsetWidth || 1;
-  const baseHeight = portrait.offsetHeight || baseWidth;
-
-  const gap = ctaRect.left - introRect.right;
-
-  // phones (text and link stacked below the illustration) and narrow gaps:
-  // the illustration stays in its own area and only settles a little smaller
-  if (gap < 220) return { dx: 0, drop: 0, scale: 0.82 };
-
-  const wanted = Math.min(gap * 0.9, footRect.height * 4.6);
-  const scale = Math.min(1, Math.max(0.2, wanted / baseWidth));
-
-  const stageCenterX = stageRect.left + stageRect.width / 2;
   const stageCenterY = stageRect.top + stageRect.height / 2;
-  const gapCenterX = (introRect.right + ctaRect.left) / 2;
+  const firstName = heroNameRow.querySelector("span").getBoundingClientRect();
+  const nameCenterY = firstName.top + firstName.height / 2;
 
-  // bottom edge sits just inside the bottom of the hero
-  const landedCenterY = heroRect.bottom - 10 - (baseHeight * scale) / 2;
+  const gap =
+    spans.length > 1
+      ? spans[1].getBoundingClientRect().left -
+        spans[0].getBoundingClientRect().right
+      : nameRect.width * 0.4;
+
+  // portrait's un-scaled rendered width (offsetWidth ignores transforms)
+  const baseWidth = portrait.offsetWidth || 1;
+  const wanted = Math.min(gap * 0.9, nameRect.height * 4.6);
 
   return {
-    dx: gapCenterX - stageCenterX,
-    drop: landedCenterY - stageCenterY,
-    scale
+    drop: nameCenterY - stageCenterY,
+    scale: Math.min(1, Math.max(0.2, wanted / baseWidth))
   };
 }
 
 function drawHero() {
-  const { dx, drop, scale } = measureHero();
+  const { drop, scale } = measureHero();
   const p = smooth(heroCurrent);
 
   const drift = Math.min(window.innerWidth * 0.03, 44);
@@ -74,7 +57,7 @@ function drawHero() {
   root.style.setProperty("--hero-right", `${p * drift}px`);
 
   portrait.style.transform =
-    `translate(calc(-50% + ${p * dx}px), calc(-50% + ${p * drop}px)) scale(${1 - p * (1 - scale)})`;
+    `translate(-50%, calc(-50% + ${p * drop}px)) scale(${1 - p * (1 - scale)})`;
 }
 
 function heroFrame() {
@@ -93,7 +76,7 @@ function heroFrame() {
 function updateHeroAnimation() {
   if (!hero || !portrait || reduceMotion) return;
 
-  // Lands between the intro text and the link once ~65% of the hero has scrolled by.
+  // Lands between the two name halves once ~65% of the hero has scrolled by.
   const distance = Math.max(hero.offsetHeight * 0.65, 1);
   heroTarget = clamp01(window.scrollY / distance);
 
@@ -444,37 +427,32 @@ document.querySelectorAll(".stack-image")
 
 
 /* =========================================================
-   CALENDAR: let the work block grow
-   The project cards can make the 8 AM–12 PM block taller than four hours.
-   Measure how much taller and hand it to CSS as --ws: the 8–11 AM rows
-   stretch by that much and everything after 12 PM moves down with them.
+   STICKY NOTES
+   Drop in one after another the first time the notes scroll into view.
+   With reduced motion they are simply shown in place (CSS).
    ========================================================= */
 
-(function fitWorkBlock() {
-  const dayCalendar = document.querySelector(".day-calendar");
-  const workBlock = dayCalendar?.querySelector(".work-event");
-  const hourRow = dayCalendar?.querySelector(".time-row:not(.time-row-work)");
-  if (!workBlock || !hourRow) return;
+(function dropInNotes() {
+  const notes = document.querySelector(".sticky-notes");
+  if (!notes) return;
 
-  const span = parseFloat(workBlock.style.getPropertyValue("--span")) || 4;
-
-  function fit() {
-    const hour = hourRow.offsetHeight;
-    workBlock.style.minHeight = "0px";
-    const natural = workBlock.offsetHeight;   // height the content actually needs
-    workBlock.style.minHeight = "";
-
-    const extra = Math.max(0, Math.ceil(natural - (span * hour - 14)));
-    dayCalendar.style.setProperty("--ws", `${extra}px`);
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    notes.classList.add("is-in");
+    return;
   }
 
-  fit();
-  window.addEventListener("resize", fit);
-  window.addEventListener("load", fit);
-  document.fonts?.ready.then(fit);
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(fit).observe(workBlock.querySelector(".work-projects") || workBlock);
-  }
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        notes.classList.add("is-in");
+        observer.disconnect();
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  observer.observe(notes);
 })();
 
 

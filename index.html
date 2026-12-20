@@ -98,12 +98,9 @@
 </div>
 <img alt="" aria-hidden="true" class="hero-portrait" src="assets/images/pragathi-icon.webp" width="2400" height="2400" fetchpriority="high" decoding="async" />
 </div>
-<div class="hero-foot">
-<p class="hero-intro">
-<span class="hero-intro-line">I design interfaces and build them in code.</span>
-<span class="hero-intro-line">Currently modernizing educational platforms at Wesleyan University.</span>
-</p>
-<a class="hero-cta" href="/projects">See my work</a>
+<div aria-label="Pragathi Ilango" class="hero-name-row">
+<span>Pragathi</span>
+<span>Ilango</span>
 </div>
 </section>
 <!-- ======================================================
@@ -124,11 +121,28 @@
 <span class="typewriter-text typewriter-ghost" aria-hidden="true">a designer + developer making complicated things feel simple.</span>
 </div>
 </div>
-<div class="home-intro">
-<p class="home-intro-text"><strong>Hi, I’m Pragathi.</strong> I work where design and development meet. I can map out a confusing website, design a clearer one in Figma, then build it. I have two degrees in Computer Science and 3+ years of experience improving large, older platforms without losing what makes them useful.</p>
-<p class="home-intro-skills">Figma · JavaScript · React · PHP · WordPress · Accessibility</p>
-<a class="home-intro-link" href="/about">More about me <span aria-hidden="true">→</span></a>
-</div>
+<ul class="sticky-notes" aria-label="A few quick facts about me">
+<li class="sticky-note sticky-note-1">
+<h2 class="sticky-note-title">experience</h2>
+<p class="sticky-note-text">3+ years designing and building websites. Now a Web Developer at Wesleyan University.</p>
+</li>
+<li class="sticky-note sticky-note-2">
+<h2 class="sticky-note-title">what I do</h2>
+<p class="sticky-note-text">UX/UI design + front-end development, from Figma to finished code.</p>
+</li>
+<li class="sticky-note sticky-note-3">
+<h2 class="sticky-note-title">recent work</h2>
+<p class="sticky-note-text">Rebuilt Understanding<wbr>Prejudice.org on WordPress, with a custom theme and plugins.</p>
+</li>
+<li class="sticky-note sticky-note-4">
+<h2 class="sticky-note-title">education</h2>
+<p class="sticky-note-text">M.S. + B.S. in Computer Science, UT Dallas. Certified Usability Analyst.</p>
+</li>
+<li class="sticky-note sticky-note-5">
+<h2 class="sticky-note-title">toolbox</h2>
+<p class="sticky-note-text">Figma, JavaScript, React, PHP, WordPress, accessibility + AI tools.</p>
+</li>
+</ul>
 </div>
 </section>
 <!-- ======================================================
@@ -156,169 +170,123 @@
 </div>
 </div>
 <div class="day-calendar">
-<!-- TIME GRID: 7 AM THROUGH MIDNIGHT -->
-<div aria-hidden="true" class="time-grid">
-<div class="time-row"><span>7 AM</span><i></i></div>
-<div class="time-row time-row-work"><span>8 AM</span><i></i></div>
-<div class="time-row time-row-work"><span>9 AM</span><i></i></div>
-<div class="time-row time-row-work"><span>10 AM</span><i></i></div>
-<div class="time-row time-row-work"><span>11 AM</span><i></i></div>
-<div class="time-row"><span>12 PM</span><i></i></div>
-<div class="time-row"><span>1 PM</span><i></i></div>
-<div class="time-row"><span>2 PM</span><i></i></div>
-<div class="time-row"><span>3 PM</span><i></i></div>
-<div class="time-row"><span>4 PM</span><i></i></div>
-<div class="time-row"><span>5 PM</span><i></i></div>
-<div class="time-row"><span>6 PM</span><i></i></div>
-<div class="time-row"><span>7 PM</span><i></i></div>
-<div class="time-row"><span>8 PM</span><i></i></div>
-<div class="time-row"><span>9 PM</span><i></i></div>
-<div class="time-row"><span>10 PM</span><i></i></div>
-<div class="time-row"><span>11 PM</span><i></i></div>
-<div class="time-row"><span>12 AM</span><i></i></div>
-</div>
-<!-- MORNING NOTE -->
+<!-- One time beside each block, no empty hour rows. -->
+<div class="day-events">
+<div class="day-row day-row-note">
+<span class="day-time" aria-hidden="true"></span>
 <div aria-hidden="true" class="wake-up-note calendar-scroll-reveal">
 <span class="note-words">time to wake up + plan the day<img class="note-arrow-img" src="assets/images/arrow1.svg" alt="" width="362" height="207" loading="lazy" decoding="async"></span>
 </div>
-<!-- BACK TO WORK NOTE -->
-<div aria-hidden="true" class="back-to-work-note calendar-scroll-reveal">
-<span class="note-words">okay... back to work<img class="note-arrow-img" src="assets/images/arrow2.svg" alt="" width="282" height="187" loading="lazy" decoding="async"></span>
 </div>
-<!-- EVENTS -->
-<div class="day-events">
-<div class="calendar-event work-event event-wide calendar-scroll-reveal" style="--start: 1; --span: 4;">
-<strong>Work mode: projects in motion</strong>
-<span class="event-time">8:00 AM – 12:00 PM</span>
-<p>
-
-              The real work — UX, web, accessibility, redesigns,
-
-              and projects I’ve built over the years.
-
-            </p>
+<div class="day-row">
+<span class="day-time">8 AM</span>
+<div class="calendar-event work-event event-wide calendar-scroll-reveal">
+<div class="work-head">
+<span class="event-body">
+<span class="event-label">Work mode: projects in motion</span>
+<strong class="event-title">Websites and products I’ve designed and built</strong>
+<span class="event-text">Real projects, from the first sketch to working code.</span>
+</span>
+<a class="work-all-link" href="/projects"><span>See all work</span><span class="event-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+</div>
 <ul class="work-projects">
 <li>
 <a class="work-card" href="/up">
 <span class="work-card-media"><img src="assets/images/UP-Mockup.webp" alt="Redesigned UnderstandingPrejudice.org homepage shown on a laptop and a phone" width="3333" height="1863" loading="lazy" decoding="async"></span>
+<span class="work-card-tag">designed + built</span>
 <span class="work-card-body">
-<span class="work-card-label">Designed &amp; built</span>
 <span class="work-card-title">UP.org</span>
 <span class="work-card-desc">Rebuilt a 20-year-old educational site on custom WordPress</span>
 </span>
+<span class="work-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
 </a>
 </li>
 <li>
 <a class="work-card" href="/spn">
 <span class="work-card-media"><img src="assets/images/SPN-Mockup.webp" alt="Social Psychology Network member profile editor shown on a tablet" width="1600" height="1133" loading="lazy" decoding="async"></span>
+<span class="work-card-tag">designed + built</span>
 <span class="work-card-body">
-<span class="work-card-label">Designed &amp; built</span>
 <span class="work-card-title">SPN</span>
 <span class="work-card-desc">Modernized profiles, member tools and admin for a global network</span>
 </span>
+<span class="work-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
 </a>
 </li>
 <li>
 <a class="work-card" href="https://www.behance.net/gallery/235042259/SIMBCM-Platform-Redesign-UIUX-Case-Study" target="_blank" rel="noopener noreferrer">
 <span class="work-card-media"><img src="assets/images/SIMBCM.webp" alt="Redesigned SIMBCM simulation training screen shown on a laptop" width="1826" height="855" loading="lazy" decoding="async"></span>
+<span class="work-card-tag">led design, helped build</span>
 <span class="work-card-body">
-<span class="work-card-label">Led design, helped build</span>
 <span class="work-card-title">SIMBCM</span>
 <span class="work-card-desc">Turned a content-heavy platform into interactive training</span>
 <span class="work-card-ext">Behance <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></span>
 </span>
+<span class="work-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
 </a>
 </li>
 </ul>
-<a class="event-link work-all-link" href="/projects">See all work</a>
 </div>
-<a class="calendar-event lunch-event event-medium event-offset-right calendar-scroll-reveal" href="/inspiration#inspiration" style="--start: 5.17; --span: 1.65;">
-<strong>Lunch + inspiration scroll</strong>
-<span class="event-time">12:10 PM – 1:50 PM</span>
-<p>
-
-              Refuel, browse, save — designers, websites, type,
-
-              layouts, and visual rabbit holes worth keeping.
-
-            </p>
-<span class="event-link">
-
-              See what inspires me
-
-            </span>
-</a>
-<a class="calendar-event play-event event-short calendar-scroll-reveal" href="/playground" style="--start: 9; --span: 1.72;">
-<strong>My time: make something weird</strong>
-<span class="event-time">4:00 PM – 5:45 PM</span>
-<p>
-
-              Posters, branding, typography, visual experiments,
-
-              and ideas with no client brief attached.
-
-            </p>
-<span class="event-link">
-
-              Enter the playground
-
-            </span>
-</a>
-<a class="calendar-event life-event event-medium event-offset-right calendar-scroll-reveal" href="/about" style="--start: 11.17; --span: 1.55;">
-<strong>Off the clock, mostly</strong>
-<span class="event-time">6:10 PM – 7:45 PM</span>
-<p>
-
-              Prince walks, music, cooking, biking, and the parts
-
-              of life that happen away from a screen.
-
-            </p>
-<span class="event-link">
-
-              A little more about me
-
-            </span>
-</a>
-<a class="calendar-event code-event event-wide-ish calendar-scroll-reveal" href="https://pragathi-ilango-uiux.github.io/ai-explorations/" target="_blank" rel="noopener" style="--start: 13.08; --span: 1.65;">
-<strong>One more build before bed</strong>
-<span class="event-time">8:05 PM – 9:45 PM</span>
-<p>
-
-              GitHub, coding experiments, interactions, front-end
-
-              ideas, and whatever I suddenly decided I needed to learn.
-
-            </p>
-<span class="event-link">
-
-              See my code
-
-            </span>
-</a>
-<a class="calendar-event night-event event-narrow event-offset-right calendar-scroll-reveal" href="/inspiration#books" style="--start: 15.08; --span: 1.92;">
-<strong>Almost snoozing, still curious</strong>
-<span class="event-time">10:05 PM – till brain shuts off</span>
-<p>
-
-              Books I’m reading, things I’m writing, notes,
-
-              goals, and ideas for tomorrow.
-
-            </p>
-<span class="event-link">
-
-              Read, write &amp; wander
-
-            </span>
+</div>
+<div class="day-row">
+<span class="day-time">12 PM</span>
+<a class="calendar-event lunch-event event-medium event-offset-right calendar-scroll-reveal" href="/inspiration#inspiration">
+<span class="event-body">
+<span class="event-label">Lunch + inspiration scroll</span>
+<strong class="event-title">Sites, studios and ideas that shape my work</strong>
+<span class="event-text">The references I return to, and how I use them.</span>
+</span>
+<span class="event-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
 </a>
 </div>
-<!-- END-OF-DAY NOTE -->
-<div aria-hidden="true" class="sleep-note calendar-scroll-reveal">
-
-          zzzzz...
-
-        </div>
+<div class="day-row">
+<span class="day-time">4 PM</span>
+<a class="calendar-event play-event event-short calendar-scroll-reveal" href="/playground">
+<span class="event-body">
+<span class="event-label">My time: make something weird</span>
+<strong class="event-title">Posters, branding and visual experiments</strong>
+<span class="event-text">Where I play with type, color and layout outside of work.</span>
+</span>
+<span class="event-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+</a>
+</div>
+<div class="day-row">
+<span class="day-time">6 PM</span>
+<a class="calendar-event life-event event-medium event-offset-right calendar-scroll-reveal" href="/about">
+<span class="event-body">
+<span class="event-label">Off the clock, mostly</span>
+<strong class="event-title">My experience, skills and life off screen</strong>
+<span class="event-text">My background, plus Prince walks, cooking and biking.</span>
+</span>
+<span class="event-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+</a>
+</div>
+<div class="day-row">
+<span class="day-time">8 PM</span>
+<a class="calendar-event code-event event-wide-ish calendar-scroll-reveal" href="https://pragathi-ilango-uiux.github.io/ai-explorations/" target="_blank" rel="noopener">
+<span class="event-body">
+<span class="event-label">One more build before bed</span>
+<strong class="event-title">AI experiments and interactive prototypes</strong>
+<span class="event-text">Small tools I make to test ideas with Claude and Figma Make.</span>
+</span>
+<span class="event-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+</a>
+</div>
+<div class="day-row">
+<span class="day-time">10 PM</span>
+<a class="calendar-event night-event event-narrow event-offset-right calendar-scroll-reveal" href="/inspiration#books">
+<span class="event-body">
+<span class="event-label">Almost snoozing, still curious</span>
+<strong class="event-title">Articles I write and books I learn from</strong>
+<span class="event-text">My thoughts on AI, design and code.</span>
+</span>
+<span class="event-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+</a>
+</div>
+<div class="day-row day-row-note">
+<span class="day-time" aria-hidden="true"></span>
+<div aria-hidden="true" class="sleep-note calendar-scroll-reveal">zzzzz...</div>
+</div>
+</div>
 </div>
 </section>
 </main>
