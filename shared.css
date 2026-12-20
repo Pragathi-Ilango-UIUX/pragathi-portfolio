@@ -55,9 +55,9 @@ body.playground-page .site-header{
 
 /* Home / cream background */
 body[data-header-theme="light"] .site-header{
-  /* the logo's grey, so the menu passes WCAG AA (5.4:1 on cream) */
-  --header-nav-color:#666;
-  --header-logo-color:#666;
+  /* warm grey that sits better on the cream (5.5:1, passes WCAG AA) */
+  --header-nav-color:#6B635A;
+  --header-logo-color:#6B635A;
   --header-menu-bg:var(--portfolio-cream);
 }
 
@@ -430,7 +430,7 @@ body[data-header-theme="orange-cream"] .site-header{
 
 .site-footer.site-footer .footer-display p{
   position:absolute;
-  right:7cqw;
+  right:.5cqw;                /* lines up with the right edge of the content, like the cue on the left */
   top:12.6cqw;
   margin:0;
 
@@ -822,3 +822,21 @@ html,body{overflow-x:clip}
 
 /* no nav fade while the window is being resized (see shared.js) */
 .is-resizing .main-nav,.is-resizing .main-nav a{transition:none!important}
+
+
+/* =========================================================
+   FOOTER — tighter (2026-12)
+   Less padding above and below, and the socials + email sit closer
+   under "say hi", so the footer is shorter and reads as one group.
+   ========================================================= */
+.site-footer.site-footer {
+  padding-top: clamp(26px, 2.6vw, 44px);
+}
+
+.site-footer.site-footer .footer-bottom {
+  padding-top: clamp(26px, 2.8vw, 44px);
+}
+
+/* less room under the cue: the socials + email start right below "say hi" */
+.site-footer.site-footer .footer-display { padding-bottom: 7.5cqw; }
+

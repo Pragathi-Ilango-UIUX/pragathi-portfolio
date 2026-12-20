@@ -2309,19 +2309,13 @@ a {
    HOMEPAGE UPDATE — sticky notes, calendar blocks, work cards
    ========================================================= */
 
-/* ---------- homepage header: logo + menu in burnt orange (5.4:1 on cream) ---------- */
-body.home-page[data-header-theme] .site-header {
-  --header-nav-color: #B0430C;
-  --header-logo-color: #B0430C;
-}
-
-
 /* ---------- STICKY NOTES under the typewriter ----------
    Desktop: all five in one overlapping row. Each note covers only the
    right-hand edge of the one before it, which has extra right padding,
    so no text is ever covered. Text scales with the note width. */
 .sticky-notes {
-  --nw: clamp(220px, (100vw - 100px) / 4.5, 270px);   /* note width */
+  /* note width: five notes with 11% overlaps (4.56 widths) fill the content column */
+  --nw: clamp(220px, min(100vw - 2 * var(--page-pad), 1500px) / 4.56, 330px);
   --overlap: calc(var(--nw) * -.11);
 
   list-style: none;
@@ -2371,6 +2365,21 @@ body.home-page[data-header-theme] .site-header {
   font-size: calc(var(--nw) * .0926);     /* 25px at full size */
   font-weight: 500;
   line-height: 1.1;
+}
+
+.sticky-note-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.sticky-note-link:hover,
+.sticky-note-link:focus-visible { text-decoration-thickness: 2px; }
+
+.sticky-note-link:focus-visible {
+  outline: 2px solid #2A1A10;
+  outline-offset: 2px;
 }
 
 .sticky-note-1 { --r: -4deg;  --paper: #FFE98F; --i: 0; }
@@ -2601,12 +2610,11 @@ body.home-page[data-header-theme] .site-header {
   transform: translateY(-8px) rotate(.7deg) scale(1.015);
 }
 
-/* the work block is a container, not a link: it stays still */
-.day-calendar .day-events .day-row .work-event.is-visible:hover,
-.day-calendar .day-events .day-row .work-event.is-visible:active {
-  transform: none;
-  border-left-width: 9px;
-  box-shadow: none;
+/* the work block gets the same lift and tilt on hover */
+.day-calendar .day-events .day-row .work-event.is-visible:hover {
+  transform: translateY(-8px) rotate(-.7deg) scale(1.015);
+  border-left-width: 16px;
+  box-shadow: 0 26px 46px rgba(0,0,0,.34), 0 0 0 1px rgba(255,255,255,.08);
 }
 
 .day-calendar .day-events .day-row a.calendar-event:is(:hover, :focus-visible) .event-arrow,
@@ -2657,49 +2665,82 @@ body.home-page[data-header-theme] .site-header {
   border-radius: 999px;
 }
 
-/* ---------- work cards: polaroid style ---------- */
+/* ---------- work cards ----------
+   One large card on the left (UP), two stacked on the right. Square corners,
+   each card in its project's colour, screenshot bleeding off the edge.
+   On hover the screenshot grows a little. */
 .work-projects {
   list-style: none;
-  margin: clamp(22px, 2.4vw, 36px) 0 clamp(6px, 1vw, 14px);
+  margin: clamp(22px, 2.4vw, 36px) 0 clamp(4px, .8vw, 10px);
   padding: 0;
 
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2.4vw, 40px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: clamp(14px, 1.6vw, 24px);
 }
 
 .work-projects li { display: flex; }
 
-/* image panels use each project's own colour: UP dark green, SPN sage, SIMBCM orange */
-.work-projects li:nth-child(1) { --tilt: -2.5deg; --media: #1B4D4F; --tape: #ffe27a; }
-.work-projects li:nth-child(2) { --tilt: 1.5deg;  --media: #8CCB9F; --tape: #cfe6c4; margin-top: clamp(14px, 2vw, 34px); }
-.work-projects li:nth-child(3) { --tilt: 2.5deg;  --media: #E36B09; --tape: #f1c6dd; }
+.work-card-up     { grid-row: 1 / 3; --card-bg: #1B4D4F; --card-ink: #FFF7DE; }   /* 8.8:1 */
+.work-card-spn    { --card-bg: #8CCB9F; --card-ink: #10301C; }                    /* 7.6:1 */
+.work-card-simbcm { --card-bg: #E36B09; --card-ink: #1D140C; }                    /* 5.5:1 */
 
 .work-card {
   position: relative;
   flex: 1;
+  overflow: hidden;
+
+  display: flex;
+  min-height: clamp(220px, 19vw, 300px);
+
+  background: var(--card-bg);
+  color: var(--card-ink);
+}
+
+.work-card-body {
+  position: relative;
+  z-index: 1;
 
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 
-  padding: clamp(10px, 1vw, 16px) clamp(10px, 1vw, 16px) clamp(18px, 1.8vw, 26px);
-
-  background: #fffcf5;
-  color: #1d140c;
-  box-shadow:
-    0 2px 4px rgba(60,35,0,.12),
-    0 14px 28px rgba(60,35,0,.16);
-
-  rotate: var(--tilt, 0deg);
-  transition: rotate .25s ease, translate .25s ease, box-shadow .25s ease;
+  padding: clamp(20px, 2.2vw, 36px);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
+.work-card-title {
+  font-size: clamp(22px, 1.1vw + 14px, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+
+.work-card-up .work-card-title { font-size: clamp(26px, 1.6vw + 16px, 44px); }
+
+.work-card-desc {
+  max-width: 34ch;
+  font-size: clamp(14px, .3vw + 12px, 18px);
+  line-height: 1.45;
+}
+
+/* "Read case study" with a thin underline */
+.work-card-read {
+  margin-top: 6px;
+  font-size: clamp(14px, .2vw + 12px, 16px);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.work-card:is(:hover, :focus-visible) .work-card-read { text-decoration-thickness: 2px; }
+
 .work-card-media {
+  position: relative;
   display: block;
-  aspect-ratio: 1 / .8;
-  padding: clamp(10px, 1.2vw, 18px);
-  background: var(--media);
 }
 
 .work-card-media img {
@@ -2707,98 +2748,75 @@ body.home-page[data-header-theme] .site-header {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
 }
 
-/* paper tag taped over the bottom edge of the image */
-.work-card-tag {
-  position: relative;
-  z-index: 1;
-  align-self: flex-end;
+/* big card: text on top, screenshot fills the rest and bleeds off the bottom-left */
+.work-card-up .work-card { flex-direction: column; }
 
-  margin: -20px -8px 0 0;
-  padding: 3px 14px 5px;
-
-  background: var(--tape);
-  color: #2A1A10;
-  box-shadow: 0 2px 4px rgba(0,0,0,.12);
-
-  font-family: "Caveat", cursive;
-  font-size: clamp(19px, 1.4vw, 24px);
-  font-weight: 700;
-  line-height: 1.1;
-
-  rotate: -3deg;
+.work-card-up .work-card-media {
+  flex: 1;
+  min-height: clamp(220px, 22vw, 380px);
+  margin: 0 clamp(10px, 1.6vw, 26px) -6% -4%;
 }
 
-.work-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 4px clamp(4px, .6vw, 10px) 0;
+.work-card-up .work-card-media img {
+  object-position: left bottom;
+  transform-origin: left bottom;
 }
 
-.work-card-title {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(20px, .6vw + 15px, 26px);
-  font-weight: 700;
-  line-height: 1.15;
+/* small cards: text on the left, screenshot bleeding off the right edge */
+.work-card-spn .work-card-body,
+.work-card-simbcm .work-card-body { flex: 1 1 56%; }
+
+.work-card-spn .work-card-media,
+.work-card-simbcm .work-card-media {
+  flex: 0 0 44%;
+  margin-right: -14%;
+  align-self: center;
+  height: 82%;
 }
 
-.work-card-desc {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(14px, .3vw + 12px, 17px);
-  line-height: 1.4;
-  color: #2b1a08;
+.work-card-spn .work-card-media img,
+.work-card-simbcm .work-card-media img {
+  object-position: left center;
+  transform-origin: left center;
 }
 
-/* "Read case study" with the site's orange underline */
-.work-card-read {
-  align-self: flex-start;
-  margin-top: 4px;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(14px, .2vw + 12px, 16px);
-  font-weight: 700;
-  color: #1d140c;
-
-  text-decoration: underline;
-  text-decoration-color: var(--orange);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-}
-
-.work-card-read::after {
-  content: " →";
-  display: inline-block;
-  margin-left: .25em;
-  transition: transform .25s ease;
-}
-
-.work-card:is(:hover, :focus-visible) .work-card-read::after { transform: translateX(4px); }
-
-.work-card:is(:hover, :focus-visible) {
-  rotate: 0deg;
-  translate: 0 -4px;
-  box-shadow:
-    0 4px 8px rgba(60,35,0,.14),
-    0 22px 38px rgba(60,35,0,.22);
-}
+.work-card:is(:hover, :focus-visible) .work-card-media img { transform: scale(1.07); }
 
 .work-card:focus-visible {
-  outline: 3px solid #90500d;
-  outline-offset: 4px;
+  outline: 3px solid var(--calendar-text);
+  outline-offset: 3px;
 }
 
-/* tablet + phones: cards stack, one centred column */
+/* tablets: the two small cards sit under the big one */
 @media (max-width: 900px) {
   .work-projects {
-    grid-template-columns: minmax(0, 420px);
-    justify-content: center;
-    gap: 26px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
 
-  .work-projects li:nth-child(2) { margin-top: 0; --tilt: 1.5deg; }
-  .work-projects li:nth-child(3) { --tilt: -1.5deg; }
+  .work-card-up { grid-row: auto; }
+
+  .work-card-up .work-card-media { min-height: clamp(200px, 46vw, 360px); }
+}
+
+/* phones: every card is text first, screenshot underneath */
+@media (max-width: 620px) {
+  .work-card-spn .work-card,
+  .work-card-simbcm .work-card { flex-direction: column; }
+
+  .work-card-spn .work-card-media,
+  .work-card-simbcm .work-card-media {
+    flex: none;
+    height: auto;
+    margin: 0 -12% -2% 10%;
+  }
+
+  /* the screenshot sets its own height, so no empty band above it */
+  .work-card-up .work-card-media { flex: none; min-height: 0; margin: 0 6% -2% -6%; }
+  .work-card-media img { height: auto; }
 }
 
 /* phones: smaller circles, notes and times sized down */
@@ -2814,10 +2832,6 @@ body.home-page[data-header-theme] .site-header {
     font-size: 10px;
   }
 
-  .day-calendar .day-events .day-row .work-event.is-visible:hover,
-  .day-calendar .day-events .day-row .work-event.is-visible:active {
-    border-left-width: 6px;
-  }
 
 }
 
@@ -2852,17 +2866,17 @@ body.home-page[data-header-theme] .site-header {
 @media (prefers-reduced-motion: reduce) {
   .event-arrow,
   .event-arrow svg,
-  .work-card,
-  .work-card-read::after {
+  .work-card-media img {
     transition: none;
   }
 
   .day-calendar .day-events .day-row a.calendar-event.is-visible:is(:hover, :focus-visible),
-  .day-calendar .day-events .day-row:nth-child(odd) a.calendar-event.is-visible:is(:hover, :focus-visible) {
+  .day-calendar .day-events .day-row:nth-child(odd) a.calendar-event.is-visible:is(:hover, :focus-visible),
+  .day-calendar .day-events .day-row .work-event.is-visible:hover {
     transform: none;
   }
 
-  .work-card:is(:hover, :focus-visible) {
-    translate: none;
+  .work-card:is(:hover, :focus-visible) .work-card-media img {
+    transform: none;
   }
 }
