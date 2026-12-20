@@ -2317,17 +2317,20 @@ body.home-page[data-header-theme] .site-header {
 
 
 /* ---------- STICKY NOTES under the typewriter ----------
-   Desktop: three on top, two below sitting between them. Six half-note
-   columns; each note spans two and spills 10px each side, so neighbours
-   overlap only at the edges (inside the padding, never over text). */
+   Desktop: all five in one overlapping row. Each note covers only the
+   right-hand edge of the one before it, which has extra right padding,
+   so no text is ever covered. Text scales with the note width. */
 .sticky-notes {
+  --nw: clamp(220px, (100vw - 100px) / 4.5, 270px);   /* note width */
+  --overlap: calc(var(--nw) * -.11);
+
   list-style: none;
   margin: clamp(18px, 2.4vw, 40px) 0 0;
-  padding: 18px 0 10px;            /* room for the tape and the tilt */
+  padding: 10px 0 24px;
 
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 125px));
+  display: flex;
   justify-content: center;
+  align-items: flex-start;
 }
 
 .sticky-note {
@@ -2337,10 +2340,10 @@ body.home-page[data-header-theme] .site-header {
   position: relative;
   z-index: 1;
 
-  margin: 0 -10px;
+  flex: 0 0 var(--nw);
+  width: var(--nw);
   aspect-ratio: 1 / 1;
-  min-height: 0;
-  padding: 34px 26px 64px;         /* deep bottom padding: the lower notes overlap here */
+  padding: calc(var(--nw) * .12) calc(var(--nw) * .16) calc(var(--nw) * .1) calc(var(--nw) * .1);
 
   background: var(--paper);        /* solid, so the dots don't show through */
   color: #2A1A10;
@@ -2354,39 +2357,27 @@ body.home-page[data-header-theme] .site-header {
   transition: rotate .25s ease, scale .25s ease, box-shadow .25s ease;
 }
 
-/* strip of semi-transparent orange tape */
-.sticky-note::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 50%;
-  width: 92px;
-  height: 26px;
-  margin-left: -46px;
-  background: rgba(254, 148, 60, .5);
-  box-shadow: 0 1px 2px rgba(0,0,0,.06);
-  rotate: var(--tape, -3deg);
-}
+.sticky-note + .sticky-note { margin-left: var(--overlap); }
 
 .sticky-note-title {
   margin: 0 0 8px;
-  font-size: 32px;
+  font-size: calc(var(--nw) * .1185);     /* 32px at full size */
   font-weight: 700;
   line-height: 1.05;
 }
 
 .sticky-note-text {
   margin: 0;
-  font-size: 25px;
+  font-size: calc(var(--nw) * .0926);     /* 25px at full size */
   font-weight: 500;
   line-height: 1.1;
 }
 
-.sticky-note-1 { grid-column: 1 / 3; grid-row: 1; --r: -4deg;   --paper: #FFE98F; --tape: 4deg;  --i: 0; }
-.sticky-note-2 { grid-column: 3 / 5; grid-row: 1; --r: 2.5deg;  --paper: #FFE27A; --tape: -5deg; --i: 1; }
-.sticky-note-3 { grid-column: 5 / 7; grid-row: 1; --r: -2deg;   --paper: #FFEFA8; --tape: 3deg;  --i: 2; }
-.sticky-note-4 { grid-column: 2 / 4; grid-row: 2; --r: 3.5deg;  --paper: #FFE27A; --tape: -2deg; --i: 3; margin-top: -32px; }
-.sticky-note-5 { grid-column: 4 / 6; grid-row: 2; --r: -3deg;   --paper: #FFE98F; --tape: 5deg;  --i: 4; margin-top: -32px; }
+.sticky-note-1 { --r: -4deg;  --paper: #FFE98F; --i: 0; }
+.sticky-note-2 { --r: 2.5deg; --paper: #FFE27A; --i: 1; margin-top: 22px; }
+.sticky-note-3 { --r: -2deg;  --paper: #FFEFA8; --i: 2; }
+.sticky-note-4 { --r: 3.5deg; --paper: #FFE27A; --i: 3; margin-top: 18px; }
+.sticky-note-5 { --r: -3deg;  --paper: #FFE98F; --i: 4; }
 
 /* hover: straighten, grow a little, come to the front */
 .sticky-note:hover {
@@ -2412,26 +2403,44 @@ body.home-page[data-header-theme] .site-header {
   to   { translate: 0 0;     opacity: 1; }
 }
 
+/* tablets: one row no longer fits, so three on top and two between them */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .sticky-notes {
+    --nw: min(250px, (100vw - 60px) / 3);
+    display: grid;
+    grid-template-columns: repeat(6, calc(var(--nw) / 2 - 8px));
+    justify-content: center;
+  }
+
+  .sticky-note { width: auto; margin: 0 -8px; }
+  .sticky-note + .sticky-note { margin-left: -8px; }
+
+  .sticky-note-1 { grid-column: 1 / 3; grid-row: 1; }
+  .sticky-note-2 { grid-column: 3 / 5; grid-row: 1; margin-top: 0; }
+  .sticky-note-3 { grid-column: 5 / 7; grid-row: 1; }
+  .sticky-note-4 { grid-column: 2 / 4; grid-row: 2; margin-top: -26px; }
+  .sticky-note-5 { grid-column: 4 / 6; grid-row: 2; margin-top: -26px; }
+}
+
 /* under 768px: one column, alternating left and right, small overlaps */
 @media (max-width: 767px) {
   .sticky-notes {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 16px;
+    --nw: min(270px, 78vw);
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 6px;
   }
 
   .sticky-note,
-  .sticky-note-4,
-  .sticky-note-5 {
-    grid-column: 1;
-    grid-row: auto;
-    width: min(270px, 78vw);
-    margin: -18px 0 0;
-    justify-self: start;
-    margin-left: 4%;
+  .sticky-note + .sticky-note {
+    width: var(--nw);
+    flex: none;
+    margin: -18px 0 0 4%;
+    align-self: flex-start;
   }
 
   .sticky-note:nth-child(even) {
-    justify-self: end;
+    align-self: flex-end;
     margin-left: 0;
     margin-right: 4%;
   }
@@ -2511,11 +2520,12 @@ body.home-page[data-header-theme] .site-header {
 }
 
 .day-calendar .day-events .day-row .work-event  { --ml: 2%;   --mr: clamp(12px, 6vw - 20px, 80px); }
+/* small nudges so the alternating blocks don't share an exact edge */
 .day-calendar .day-events .day-row .lunch-event { --ml: clamp(36px, 33.3vw - 93px, 380px); --mr: 0px; }
 .day-calendar .day-events .day-row .play-event  { --ml: 3%;   --mr: clamp(40px, 41vw - 121px, 430px); }
-.day-calendar .day-events .day-row .life-event  { --ml: clamp(36px, 33.3vw - 93px, 380px); --mr: clamp(16px, 7vw - 26px, 70px); }
-.day-calendar .day-events .day-row .code-event  { --ml: 1.5%; --mr: clamp(26px, 28vw - 86px, 285px); }
-.day-calendar .day-events .day-row .night-event { --ml: clamp(36px, 33.3vw - 93px, 380px); --mr: clamp(12px, 7vw - 18px, 80px); }
+.day-calendar .day-events .day-row .life-event  { --ml: clamp(48px, 36vw - 93px, 430px); --mr: clamp(16px, 7vw - 26px, 70px); }
+.day-calendar .day-events .day-row .code-event  { --ml: 6%;   --mr: clamp(26px, 28vw - 86px, 285px); }
+.day-calendar .day-events .day-row .night-event { --ml: clamp(28px, 30.5vw - 93px, 340px); --mr: clamp(12px, 7vw - 18px, 80px); }
 
 /* darker text per block, at least 5:1 on its background
    (the left strip keeps the original accent colour) */
@@ -2579,28 +2589,24 @@ body.home-page[data-header-theme] .site-header {
   transition: transform .25s ease;
 }
 
-/* hover + keyboard focus: circle fills, arrow turns light and points up-right,
-   block lifts 3px. Replaces the older tilt/scale hover. */
-.day-calendar .day-events .day-row .calendar-event {
-  transition:
-    opacity .7s cubic-bezier(.2,.75,.2,1),
-    transform .7s cubic-bezier(.2,.75,.2,1),
-    translate .25s ease,
-    box-shadow .25s ease;
+/* hover + keyboard focus: the original lift with a slight tilt (alternating
+   direction row by row), plus the circle fills and the arrow turns up-right */
+.day-calendar .day-events .day-row a.calendar-event.is-visible:is(:hover, :focus-visible) {
+  transform: translateY(-8px) rotate(-.7deg) scale(1.015);
+  border-left-width: 16px;
+  box-shadow: 0 26px 46px rgba(0,0,0,.34), 0 0 0 1px rgba(255,255,255,.08);
 }
 
-.day-calendar .day-events .day-row .calendar-event.is-visible:hover,
-.day-calendar .day-events .day-row .calendar-event.is-visible:focus-visible,
-.day-calendar .day-events .day-row .calendar-event.is-visible:active,
-.day-calendar .day-events .day-row .calendar-event.is-visible:nth-of-type(n):hover {
+.day-calendar .day-events .day-row:nth-child(odd) a.calendar-event.is-visible:is(:hover, :focus-visible) {
+  transform: translateY(-8px) rotate(.7deg) scale(1.015);
+}
+
+/* the work block is a container, not a link: it stays still */
+.day-calendar .day-events .day-row .work-event.is-visible:hover,
+.day-calendar .day-events .day-row .work-event.is-visible:active {
   transform: none;
   border-left-width: 9px;
   box-shadow: none;
-}
-
-.day-calendar .day-events .day-row a.calendar-event:is(:hover, :focus-visible) {
-  translate: 0 -3px;
-  box-shadow: 0 12px 26px rgba(0,0,0,.24);
 }
 
 .day-calendar .day-events .day-row a.calendar-event:is(:hover, :focus-visible) .event-arrow,
@@ -2665,9 +2671,10 @@ body.home-page[data-header-theme] .site-header {
 
 .work-projects li { display: flex; }
 
-.work-projects li:nth-child(1) { --tilt: -2.5deg; --media: #cfe3df; --tape: #ffe27a; }
-.work-projects li:nth-child(2) { --tilt: 1.5deg;  --media: #dcd3ec; --tape: #cfe6c4; margin-top: clamp(14px, 2vw, 34px); }
-.work-projects li:nth-child(3) { --tilt: 2.5deg;  --media: #f2c3a4; --tape: #f1c6dd; }
+/* image panels use each project's own colour: UP dark green, SPN sage, SIMBCM orange */
+.work-projects li:nth-child(1) { --tilt: -2.5deg; --media: #1B4D4F; --tape: #ffe27a; }
+.work-projects li:nth-child(2) { --tilt: 1.5deg;  --media: #8CCB9F; --tape: #cfe6c4; margin-top: clamp(14px, 2vw, 34px); }
+.work-projects li:nth-child(3) { --tilt: 2.5deg;  --media: #E36B09; --tape: #f1c6dd; }
 
 .work-card {
   position: relative;
@@ -2727,14 +2734,14 @@ body.home-page[data-header-theme] .site-header {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 2px clamp(56px, 4.6vw, 66px) 0 clamp(4px, .6vw, 10px);   /* right side kept clear for the arrow */
+  padding: 4px clamp(4px, .6vw, 10px) 0;
 }
 
 .work-card-title {
-  font-family: "Caveat", cursive;
-  font-size: clamp(36px, 3vw, 52px);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(20px, .6vw + 15px, 26px);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.15;
 }
 
 .work-card-desc {
@@ -2744,32 +2751,30 @@ body.home-page[data-header-theme] .site-header {
   color: #2b1a08;
 }
 
-.work-card-ext {
+/* "Read case study" with the site's orange underline */
+.work-card-read {
+  align-self: flex-start;
+  margin-top: 4px;
+
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
+  font-size: clamp(14px, .2vw + 12px, 16px);
   font-weight: 700;
-  color: #7a3e06;
-}
-
-.work-card-arrow {
-  position: absolute;
-  right: clamp(14px, 1.4vw, 22px);
-  bottom: clamp(18px, 1.8vw, 26px);
-
-  width: 44px;
-  height: 44px;
-
-  display: grid;
-  place-items: center;
-
-  border: 2px solid currentColor;
-  border-radius: 50%;
   color: #1d140c;
 
-  transition: background-color .25s ease, color .25s ease;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
-.work-card-arrow svg { display: block; transition: transform .25s ease; }
+.work-card-read::after {
+  content: " →";
+  display: inline-block;
+  margin-left: .25em;
+  transition: transform .25s ease;
+}
+
+.work-card:is(:hover, :focus-visible) .work-card-read::after { transform: translateX(4px); }
 
 .work-card:is(:hover, :focus-visible) {
   rotate: 0deg;
@@ -2778,13 +2783,6 @@ body.home-page[data-header-theme] .site-header {
     0 4px 8px rgba(60,35,0,.14),
     0 22px 38px rgba(60,35,0,.22);
 }
-
-.work-card:is(:hover, :focus-visible) .work-card-arrow {
-  background: #1d140c;
-  color: #fffcf5;
-}
-
-.work-card:is(:hover, :focus-visible) .work-card-arrow svg { transform: rotate(-45deg); }
 
 .work-card:focus-visible {
   outline: 3px solid #90500d;
@@ -2816,14 +2814,11 @@ body.home-page[data-header-theme] .site-header {
     font-size: 10px;
   }
 
-  .day-calendar .day-events .day-row .calendar-event.is-visible:hover,
-  .day-calendar .day-events .day-row .calendar-event.is-visible:focus-visible,
-  .day-calendar .day-events .day-row .calendar-event.is-visible:active,
-  .day-calendar .day-events .day-row .calendar-event.is-visible:nth-of-type(n):hover {
+  .day-calendar .day-events .day-row .work-event.is-visible:hover,
+  .day-calendar .day-events .day-row .work-event.is-visible:active {
     border-left-width: 6px;
   }
 
-  .work-card-arrow { width: 40px; height: 40px; }
 }
 
 /* ---------- start / end of day notes, in the flow ---------- */
@@ -2855,16 +2850,18 @@ body.home-page[data-header-theme] .site-header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .day-calendar .day-events .day-row .calendar-event,
   .event-arrow,
   .event-arrow svg,
   .work-card,
-  .work-card-arrow,
-  .work-card-arrow svg {
+  .work-card-read::after {
     transition: none;
   }
 
-  .day-calendar .day-events .day-row a.calendar-event:is(:hover, :focus-visible),
+  .day-calendar .day-events .day-row a.calendar-event.is-visible:is(:hover, :focus-visible),
+  .day-calendar .day-events .day-row:nth-child(odd) a.calendar-event.is-visible:is(:hover, :focus-visible) {
+    transform: none;
+  }
+
   .work-card:is(:hover, :focus-visible) {
     translate: none;
   }

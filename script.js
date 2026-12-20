@@ -39,7 +39,9 @@ function measureHero() {
 
   // portrait's un-scaled rendered width (offsetWidth ignores transforms)
   const baseWidth = portrait.offsetWidth || 1;
-  const wanted = Math.min(gap * 0.9, nameRect.height * 4.6);
+  // the face now starts ~13% smaller, so it lands ~13% smaller too:
+  // the shrink on scroll stays as strong as it was before
+  const wanted = Math.min(gap * 0.9, nameRect.height * 4.6) * 0.87;
 
   return {
     drop: nameCenterY - stageCenterY,
