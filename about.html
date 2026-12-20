@@ -30,6 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="about.css" />
+  <link rel="stylesheet" href="board.css" />
   <link rel="stylesheet" href="shared.css" />
 </head>
 <body class="about-page" data-header-theme="gold-ink" data-page="about">
@@ -235,17 +236,17 @@
 
     <!-- AFTER HOURS -->
     <section class="after-hours-section dotted-bg" id="after-hours">
-      <div class="after-hours-notes reveal">
-        <div class="after-hours-note" aria-label="My 5–9 after my 9–5">
-          <span>My 5–9<br />after my 9–5</span>
+      <div class="after-hours-board reveal">
+        <div class="after-hours-notes">
+          <div class="after-hours-note" aria-label="My 5–9 after my 9–5">
+            <span>My 5–9<br />after my 9–5</span>
+          </div>
+          <div class="after-hours-note after-hours-note-pink">
+            <span>Big fan of going places, trying new foods, getting a little lost, and taking far too many pictures along the way.</span>
+          </div>
         </div>
-        <div class="after-hours-note after-hours-note-pink">
-          <span>Big fan of going places, trying new foods, getting a little lost, and taking far too many pictures along the way.</span>
-        </div>
-      </div>
 
-      <div class="polaroid-carousel" aria-label="Photos from my 5–9">
-        <div class="polaroid-track" id="polaroidTrack"></div>
+        <div aria-label="My bulletin board of things I like" class="pin-board" id="pinBoard"></div>
       </div>
     </section>
   </main>
@@ -254,5 +255,6 @@
 
   <script src="shared.js" defer></script>
   <script src="about.js" defer></script>
+  <script src="board.js" defer></script>
 </body>
 </html>
