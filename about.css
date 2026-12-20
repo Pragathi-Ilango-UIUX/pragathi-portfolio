@@ -252,20 +252,23 @@ button { font: inherit; }
 .skills-grid {
   margin-top: clamp(48px, 5vw, 78px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* six tracks: the two wide cards take three each, the three small cards two each */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(18px,1.7vw,28px);
 }
 
 .skill-card {
-  min-height: clamp(280px, 23vw, 380px);
-  padding: clamp(28px, 2.8vw, 44px);
+  grid-column: span 2;
+  padding: clamp(26px, 2.6vw, 40px) clamp(26px, 2.8vw, 44px);
   background: var(--cream);
   border: 1px solid rgba(207,151,15,.42);
   box-shadow: 0 8px 22px rgba(0,0,0,.05);
 }
 
+.skill-card-wide { grid-column: span 3; }
+
 .skill-card h3 {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(24px,2vw,34px);
   font-weight: 400;
@@ -278,6 +281,29 @@ button { font: inherit; }
   color: #33302b;
   font-size: clamp(14px,.96vw,17px);
   line-height: 1.74;
+}
+
+/* the wide cards split their list into two columns, filled top to bottom */
+.skill-card-wide ul {
+  columns: 2;
+  column-gap: clamp(28px, 3vw, 52px);
+}
+
+.skill-card li { break-inside: avoid; }
+
+/* list columns follow each card's own width, so nothing wraps and nothing sits empty:
+   a narrow wide card drops to one column, a full-width small card spreads to three */
+.skill-card { container-type: inline-size; }
+
+@container (max-width: 420px) {
+  .skill-card-wide ul { columns: 1; }
+}
+
+@container (min-width: 560px) {
+  .skill-card:not(.skill-card-wide) ul {
+    columns: 3;
+    column-gap: clamp(28px, 3vw, 52px);
+  }
 }
 
 /* ============================= EXPERIENCE ============================= */
@@ -664,6 +690,8 @@ button { font: inherit; }
   }
 
   .skills-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .skill-card, .skill-card-wide { grid-column: span 1; }
+  .skill-card:last-child { grid-column: 1 / -1; }
   .experience-layout { grid-template-columns: minmax(300px,.72fr) minmax(0,1.35fr); }
 
   .certification-stack { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -726,6 +754,7 @@ button { font: inherit; }
   .about-copy { font-size: 16px; }
   .section-shell { padding-left: 18px; padding-right: 18px; }
   .skills-grid { grid-template-columns: 1fr; }
+  .skill-card:last-child { grid-column: auto; }
 
   .experience-layout { padding-left: 18px; padding-right: 18px; }
   .experience-content { padding-left: 0; gap: 54px; }

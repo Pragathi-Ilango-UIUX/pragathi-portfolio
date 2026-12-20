@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<style>html{background:#F9FAFB;color:#272727}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
+  <title>SIMBCM | Pragathi Ilango</title>
+  <meta name="description" content="SIMBCM redesign for Saras Analytics &amp; Consulting: turning a content-heavy business continuity platform into an interactive, simulation-based training experience.">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pragathi Ilango" />
+  <meta property="og:title" content="SIMBCM | Pragathi Ilango" />
+  <meta property="og:description" content="SIMBCM redesign for Saras Analytics &amp; Consulting: turning a content-heavy business continuity platform into an interactive, simulation-based training experience." />
+  <meta property="og:url" content="https://pragathi-ilango.com/simbcm" />
+  <link rel="canonical" href="https://pragathi-ilango.com/simbcm" />
+  <meta property="og:image" content="https://pragathi-ilango.com/assets/images/og-simbcm.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SIMBCM | Pragathi Ilango" />
+  <meta name="twitter:description" content="SIMBCM redesign for Saras Analytics &amp; Consulting: turning a content-heavy business continuity platform into an interactive, simulation-based training experience." />
+  <meta name="twitter:image" content="https://pragathi-ilango.com/assets/images/og-simbcm.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="simbcm.css">
+  <link rel="stylesheet" href="shared.css">
+</head>
+
+<!--
+  Images go in assets/images/simbcm/ (a missing one shows a labelled placeholder):
+    illustrations (transparent PNG/WebP, by ZUDRIT Studio):
+      char-arms-crossed.webp · char-cheer.webp · char-thinking.webp · char-walking.webp
+    photos / scenes:
+      laptop-room.webp · insights-photo.webp · gaming-instructions.webp · persona-matt.webp
+      pointing-scene.webp · future-photo.webp
+    client logos: logo-astrazeneca.svg · logo-cognizant.svg · logo-amadeus.svg · logo-herkey.svg · logo-bci.svg · logo-skillsda.svg
+    old interface: old-interface.webp (pins sit on top of it; nudge them with --x / --y in the HTML)
+    wireframes: wireframe-1.webp … wireframe-6.webp
+    final screens: screen-login.webp · screen-subscriptions.webp · screen-instructions.webp
+      screen-illustration-1.webp · screen-illustration-2.webp · screen-walkthrough.webp
+      screen-menu.webp · screen-collapsed.webp · screen-message-center.webp · screen-logout.webp
+      layout-double.webp · layout-integrated.webp · layout-single.webp · layout-inverse.webp
+  The hero already uses assets/images/SIMBCM.webp.
+-->
+<body class="simbcm-page" data-header-theme="simbcm" data-page="work">
+  <div data-shared-header></div>
+  <div class="s-progress" aria-hidden="true"><i id="sProgress"></i></div>
+
+  <main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="s-hero">
+    <h1 class="s-title" aria-label="SIMBCM: A Redesign UI/UX Case Study">
+      <span class="s-letters" aria-hidden="true"><span>S</span><span>I</span><span>M</span><span>B</span><span>C</span><span>M</span></span>
+      <span class="s-script" aria-hidden="true">A Redesign UI/UX Case Study</span>
+    </h1>
+    <figure class="s-hero-img">
+      <img src="assets/images/SIMBCM.webp" alt="The redesigned SIMBCM simulation screen on a laptop" width="1826" height="855" fetchpriority="high" decoding="async">
+    </figure>
+    <ul class="s-hero-tags" aria-label="Project type">
+      <li>UI/UX</li><li>Web app</li><li>Saras Analytics &amp; Consulting</li>
+    </ul>
+  </section>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="s-sec s-white s-intro" id="overview">
+    <div class="s-wrap">
+      <p class="s-eyebrow reveal">Saras Analytics &amp; Consulting</p>
+      <p class="s-lede reveal">SIMBCM Redesign: accelerating business continuity experience globally</p>
+
+      <div class="s-intro-grid">
+        <div class="s-intro-cards">
+          <article class="s-outline-card reveal">
+            <h2 class="s-card-title">Mission</h2>
+            <p>SIMBCM is a platform that fosters a spirit of healthy competition by leveraging simulation-based ideas to develop interactive games and activities centered around crisis management, business continuity, and resilience. While their learning content was rich and insightful, they needed an engaging and dynamic way to present it to their audience.</p>
+          </article>
+          <article class="s-outline-card reveal">
+            <h2 class="s-card-title">My Contribution</h2>
+            <p>As a UI/UX designer and front-end developer, I redesigned the main game site, taking the web app through various stages of the design process and contributing to its development. The revamped version enhances user navigation and elevates the gaming and learning experience.</p>
+          </article>
+        </div>
+        <figure class="s-char s-char-arms reveal">
+          <span class="s-ph">Illustration: arms crossed</span>
+          <img src="assets/images/simbcm/char-arms-crossed.webp" alt="" onerror="this.remove()" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- project facts -->
+  <section class="s-facts" aria-label="Project details">
+    <dl class="s-wrap s-facts-grid">
+      <div class="reveal"><dt>Platform</dt><dd>Web</dd></div>
+      <div class="reveal"><dt>Team</dt><dd>Founder</dd><dd>Developer</dd><dd>UI/UX Designer (me)</dd></div>
+      <div class="reveal"><dt>Toolkit</dt><dd>Figma</dd><dd>Adobe XD</dd><dd>HTML, CSS, JS, PHP</dd></div>
+      <div class="reveal"><dt>My Responsibilities</dt><dd>UI/UX Design</dd><dd>User Research &amp; User Flows</dd><dd>Wireframing</dd><dd>Prototyping</dd><dd>Development</dd></div>
+      <div class="reveal"><dt>Timeline</dt><dd>Oct 2022 &ndash; Jan 2023</dd></div>
+    </dl>
+  </section>
+
+  <figure class="s-band-img">
+    <span class="s-ph">Photo: the redesign on a laptop</span>
+    <img src="assets/images/simbcm/laptop-room.webp" alt="The redesigned SIMBCM simulation open on a laptop, with a results tooltip in the left menu" onerror="this.remove()" loading="lazy" decoding="async">
+  </figure>
+
+  <!-- ============ IMPACT ============ -->
+  <section class="s-impact" aria-labelledby="impact-title">
+    <figure class="s-char s-char-cheer">
+      <span class="s-ph">Illustration: cheering</span>
+      <img src="assets/images/simbcm/char-cheer.webp" alt="" onerror="this.remove()" loading="lazy" decoding="async">
+    </figure>
+    <div class="s-impact-copy">
+      <h2 class="visually-hidden" id="impact-title">Impact</h2>
+      <p class="s-stat"><span class="s-stat-num" aria-hidden="true"><span id="sCount">90</span>%</span><span class="visually-hidden">90%</span> <span class="s-stat-label">increase in user satisfaction</span></p>
+    </div>
+    <p class="s-impact-word" aria-hidden="true">IMPACT</p>
+  </section>
+
+  <!-- ============ THE CLIENT ============ -->
+  <section class="s-sec s-off" id="client">
+    <div class="s-wrap s-row">
+      <div class="s-head reveal"><span class="s-num">/01</span><h2>The Client</h2></div>
+      <div class="s-copy">
+        <h3 class="s-sub reveal">Saras Analytics &amp; Consulting</h3>
+        <p class="reveal">Saras Analytics &amp; Consulting is dedicated to providing a transformative learning experience, utilizing the power of interactive gamification and simulations. By crafting unique games, scenario simulators, quotient tests, and immersive training workshops, Saras Analytics &amp; Consulting aims to equip the workforce with the skills required to navigate emerging situations, events, and crisis. Their innovative approach leverages adaptive scenarios powered by AI and ML, ensuring a dynamic and effective learning experience.</p>
+        <h3 class="s-sub reveal">What is SIMBCM?</h3>
+        <p class="reveal">SIMBCM, a global award-winning platform for resilient strategy games and simulations, is an immersive experience that replicates real-world scenarios through the familiar framework of games such as Monopoly.</p>
+      </div>
+    </div>
+
+    <div class="s-wrap">
+      <div class="s-clients reveal">
+        <h3>Trusted by Global Clients</h3>
+        <ul>
+          <li><span class="s-logo-name">AstraZeneca</span><img src="assets/images/simbcm/logo-astrazeneca.svg" alt="AstraZeneca" onerror="this.remove()" loading="lazy"></li>
+          <li><span class="s-logo-name">Cognizant</span><img src="assets/images/simbcm/logo-cognizant.svg" alt="Cognizant" onerror="this.remove()" loading="lazy"></li>
+          <li><span class="s-logo-name">Amadeus</span><img src="assets/images/simbcm/logo-amadeus.svg" alt="Amadeus" onerror="this.remove()" loading="lazy"></li>
+          <li><span class="s-logo-name">Herkey</span><img src="assets/images/simbcm/logo-herkey.svg" alt="Herkey" onerror="this.remove()" loading="lazy"></li>
+          <li><span class="s-logo-name">Business Continuity Institute</span><img src="assets/images/simbcm/logo-bci.svg" alt="Business Continuity Institute" onerror="this.remove()" loading="lazy"></li>
+          <li><span class="s-logo-name">SkillsDA</span><img src="assets/images/simbcm/logo-skillsda.svg" alt="SkillsDA, Center for advance training" onerror="this.remove()" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DESIGN APPROACH ============ -->
+  <section class="s-sec s-orange" id="approach">
+    <div class="s-wrap">
+      <div class="s-head reveal"><span class="s-num">/02</span><h2>Design Approach</h2></div>
+
+      <ol class="s-steps" id="sSteps">
+        <li class="s-step">
+          <span class="s-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span>
+          <span class="visually-hidden">Step 1:</span>
+          <ul><li>User Research</li><li>Requirement Gathering</li></ul>
+        </li>
+        <li class="s-step">
+          <span class="s-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="visually-hidden">Step 2:</span>
+          <ul><li>User Persona</li><li>Business Goals</li><li>Problem Definition</li></ul>
+        </li>
+        <li class="s-step">
+          <span class="s-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></svg></span>
+          <span class="visually-hidden">Step 3:</span>
+          <ul><li>Wireframes</li><li>Mockups</li><li>Prototyping</li><li>UI Components</li></ul>
+        </li>
+        <li class="s-step">
+          <span class="s-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span>
+          <span class="visually-hidden">Step 4:</span>
+          <ul><li>Expert Feedback</li><li>Developer Handoff</li></ul>
+        </li>
+        <!-- hand-drawn arrows between the steps -->
+        <svg class="s-arrow s-arrow-1" viewBox="0 0 160 70" aria-hidden="true"><path d="M4 12C60 2 110 18 150 56"/><path d="M128 54 150 58 146 36"/></svg>
+        <svg class="s-arrow s-arrow-2" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 4C10 40 50 70 110 60"/><path d="M92 46 112 60 92 74"/></svg>
+        <svg class="s-arrow s-arrow-3" viewBox="0 0 140 50" aria-hidden="true"><path d="M4 20C50 8 100 12 134 34"/><path d="M112 36 136 36 126 14"/></svg>
+      </ol>
+
+      <p class="s-approach-note reveal">I worked closely with the Founder to understand project goals and organized weekly meetings with the developer, ensuring clarity during every step.</p>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH STEPS ============ -->
+  <section class="s-sec s-white" id="research">
+    <div class="s-wrap s-research">
+      <div>
+        <div class="s-head reveal"><span class="s-num">/03</span><h2>Research Steps</h2></div>
+        <ol class="s-research-list">
+          <li class="reveal"><span class="s-big-num" aria-hidden="true">01</span><p>To <strong>review user feedback</strong> and support communications for an in-depth understanding of challenges encountered.</p></li>
+          <li class="reveal"><span class="s-big-num" aria-hidden="true">02</span><p>Observe and <strong>analyze user behavior</strong> during gameplay sessions for direct insights into user experiences.</p></li>
+          <li class="reveal"><span class="s-big-num" aria-hidden="true">03</span><p>To <strong>gather expert insights</strong> and documented issues for a broader perspective on user challenges.</p></li>
+          <li class="reveal"><span class="s-big-num" aria-hidden="true">04</span><p>To synthesize and analyze collected data for <strong>identifying recurring themes</strong> and actionable insights.</p></li>
+        </ol>
+      </div>
+      <figure class="s-char s-char-think reveal">
+        <span class="s-ph">Illustration: thinking</span>
+        <img src="assets/images/simbcm/char-thinking.webp" alt="" onerror="this.remove()" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ KEY INSIGHTS ============ -->
+  <section class="s-sec s-off s-tight-top" id="insights">
+    <div class="s-wrap">
+      <div class="s-head s-head-solo reveal"><span class="s-num">/04</span><h2>Key Insights</h2></div>
+      <div class="s-insights reveal">
+        <figure class="s-insights-bg" aria-hidden="true">
+          <span class="s-ph">Photo: research session</span>
+          <img src="assets/images/simbcm/insights-photo.webp" alt="" onerror="this.remove()" loading="lazy" decoding="async">
+        </figure>
+        <p class="s-insights-note" aria-hidden="true">Key insights gained from<br>Research &amp; Analysis</p>
+        <article class="s-insight" tabindex="0">
+          <h3><span class="s-bulb" aria-hidden="true"></span>Overwhelming Icons and Controls</h3>
+          <p>Users experienced challenges navigating the interface due to an excess of icons and controls. The cluttered layout, paired with inconsistent icon weights and unclear labeling, created confusion about where to focus, slowing navigation, and causing frustration.</p>
+        </article>
+        <article class="s-insight" tabindex="0">
+          <h3><span class="s-bulb" aria-hidden="true"></span>Gap in Interactive Gaming Experiences</h3>
+          <p>Users expected higher levels of interactivity and engagement when presented with the idea of a &ldquo;simulation&rdquo; or &ldquo;game.&rdquo; Instead, the experience resembled a static e-learning module, lacking immersive or personalized elements.</p>
+        </article>
+        <article class="s-insight" tabindex="0">
+          <h3><span class="s-bulb" aria-hidden="true"></span>Navigational Roadblocks</h3>
+          <p>Although the platform was intended for independent use, many users struggled to understand next steps and interaction flows. Questions about when to submit or save work, and how to interact with teammates, often required moderated sessions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <figure class="s-band-img s-band-beige">
+    <span class="s-ph">Screenshot: gaming instructions popup</span>
+    <img src="assets/images/simbcm/gaming-instructions.webp" alt="Gaming Instructions popup in the redesigned SIMBCM, with Help, Message Center and Briefing tabs and a welcome message listing the exercise's benefits" onerror="this.remove()" loading="lazy" decoding="async">
+  </figure>
+
+  <!-- ============ USER PERSONA ============ -->
+  <section class="s-persona" id="persona" aria-labelledby="persona-title">
+    <figure class="s-persona-photo">
+      <span class="s-ph">Photo: Matt Voley</span>
+      <img src="assets/images/simbcm/persona-matt.webp" alt="Portrait of the persona, Matt Voley" onerror="this.remove()" loading="lazy" decoding="async">
+    </figure>
+    <div class="s-persona-top s-wrap">
+      <div class="s-head reveal"><span class="s-num">/05</span><h2 id="persona-title">User Persona</h2></div>
+      <p class="s-persona-name reveal" aria-hidden="true">Matt Voley</p>
+    </div>
+    <div class="s-wrap s-persona-cards">
+      <div class="s-pcard s-pcard-facts reveal">
+        <h3 class="visually-hidden">Matt Voley</h3>
+        <dl>
+          <dt>Age</dt><dd>58 years</dd>
+          <dt>Education</dt><dd>Master&rsquo;s in Economics</dd>
+          <dt>Occupation</dt><dd>Resilience &amp; Crisis Manager</dd>
+          <dt>Location</dt><dd>Oxford, UK</dd>
+          <dt>Tech Comfort</dt><dd>Low &mdash; not very tech-savvy</dd>
+        </dl>
+      </div>
+      <div class="s-pcard s-pcard-brief reveal">
+        <h3>Brief</h3>
+        <p>Matt is a Resilience &amp; Crisis Manager with over 30 years of professional experience. While skilled in his field, he struggles with navigating modern tech interfaces and loses interest quickly if he cannot find what he needs. He values clarity, simplicity, and guidance when using digital platforms.</p>
+      </div>
+      <blockquote class="s-pcard s-pcard-quote reveal">
+        <p>When there are too many buttons or icons on the screen, I get lost and can&rsquo;t figure out what to do next.</p>
+      </blockquote>
+      <div class="s-pcard s-pcard-orange reveal">
+        <h3>Goals</h3>
+        <ul><li>Stay updated in his field</li><li>Easily navigate digital interfaces</li><li>Connect with other industry professionals</li></ul>
+      </div>
+      <div class="s-pcard s-pcard-orange reveal">
+        <h3>Frustrations</h3>
+        <ul><li>Difficulty with cluttered interfaces</li><li>Embarrassed about being less tech-savvy</li><li>Struggles to keep up with new tools and frequent changes</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE OLD INTERFACE ============ -->
+  <section class="s-sec s-white" id="old-interface">
+    <div class="s-wrap s-row">
+      <div class="s-head reveal"><span class="s-num">/06</span><h2>The Old Interface</h2></div>
+      <p class="s-copy reveal">I reviewed the previous interface, highlighting the major pain points to help identify areas of confusion and prioritize improvements for the redesign.</p>
+    </div>
+
+    <div class="s-wrap s-old">
+      <figure class="s-old-shot reveal">
+        <span class="s-ph">Screenshot: the old BCM sandbox interface</span>
+        <img src="assets/images/simbcm/old-interface.webp" alt="The old SIMBCM interface, called BCM sandbox: a grey scenario list, a long form of numbered response options, an icon strip on the right and grey buttons along the bottom" onerror="this.remove()" loading="lazy" decoding="async">
+        <!-- pins: --x / --y are percentages of the screenshot; nudge them once the image is in -->
+        <button class="s-pin" type="button" style="--x:40%;--y:31%" data-pin="1" aria-describedby="pain-1"><span aria-hidden="true">1</span><span class="visually-hidden">Pain point 1</span></button>
+        <button class="s-pin" type="button" style="--x:77%;--y:14%" data-pin="2" aria-describedby="pain-2"><span aria-hidden="true">2</span><span class="visually-hidden">Pain point 2</span></button>
+        <button class="s-pin" type="button" style="--x:93%;--y:9%" data-pin="3" aria-describedby="pain-3"><span aria-hidden="true">3</span><span class="visually-hidden">Pain point 3</span></button>
+        <button class="s-pin" type="button" style="--x:34%;--y:86%" data-pin="4" aria-describedby="pain-4"><span aria-hidden="true">4</span><span class="visually-hidden">Pain point 4</span></button>
+      </figure>
+      <ol class="s-pains reveal" aria-label="Pain points in the old interface">
+        <li data-pin="1" id="pain-1"><span class="s-pain-num" aria-hidden="true">1</span>Layout feels static and more like a survey form</li>
+        <li data-pin="2" id="pain-2"><span class="s-pain-num" aria-hidden="true">2</span>Confusing info panel</li>
+        <li data-pin="3" id="pain-3"><span class="s-pain-num" aria-hidden="true">3</span>Multiple icons with inconsistent weights and no clear labels</li>
+        <li data-pin="4" id="pain-4"><span class="s-pain-num" aria-hidden="true">4</span>Unclear button states</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ GOALS ============ -->
+  <section class="s-sec s-off s-goals-sec" id="goals">
+    <div class="s-wrap s-goals">
+      <div class="s-head reveal"><span class="s-num">/07</span><h2>Goals</h2></div>
+      <ol class="s-goal-list">
+        <li class="reveal"><span>01</span>Users can find the information they require with ease.</li>
+        <li class="reveal"><span>02</span>Interactive elements to increase user engagement.</li>
+        <li class="reveal"><span>03</span>Users can confidently navigate to completion without client moderation.</li>
+        <li class="reveal"><span>04</span>Reduce support emails received by the client overall.</li>
+      </ol>
+    </div>
+    <p class="s-goals-word" aria-hidden="true">GOALS</p>
+  </section>
+
+  <section class="s-vimm" aria-label="Design model">
+    <blockquote class="s-wrap reveal">
+      <p>I applied the <strong>VIMM design model (<span class="s-v">V</span>isual, <span class="s-v">I</span>ntellectual, <span class="s-v">M</span>emory, and <span class="s-v">M</span>otor)</strong> to guide my redesign, helping me simplify navigation, reduce cognitive load, and solve key user pain points.</p>
+    </blockquote>
+  </section>
+
+  <figure class="s-band-img s-band-split">
+    <span class="s-ph">Scene: illustration pointing at the redesign</span>
+    <img src="assets/images/simbcm/pointing-scene.webp" alt="Illustrated character pointing at a laptop on a meeting table showing the redesigned SIMBCM simulation" onerror="this.remove()" loading="lazy" decoding="async">
+  </figure>
+
+  <!-- ============ WIREFRAMES ============ -->
+  <section class="s-sec s-off" id="wireframes">
+    <div class="s-wrap s-row">
+      <div class="s-head reveal"><span class="s-num">/08</span><h2>Low-Fidelity Wireframes</h2></div>
+      <p class="s-hint reveal"><span class="h-hover">Drag, scroll or use the arrows</span><span class="h-tap">Swipe</span> to see every wireframe.</p>
+    </div>
+    <div class="s-wrap s-carousel reveal">
+      <div class="s-reel" id="sReel" tabindex="0" aria-label="Low-fidelity wireframes, scroll sideways">
+        <figure class="s-wire"><span class="s-ph">Wireframe: simulation with walkthrough</span><img src="assets/images/simbcm/wireframe-1.webp" alt="Wireframe: simulation screen with a walkthrough tooltip and the score panel" draggable="false" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="s-wire"><span class="s-ph">Wireframe: illustrated popup</span><img src="assets/images/simbcm/wireframe-2.webp" alt="Wireframe: popup with four image tiles over the simulation" draggable="false" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="s-wire"><span class="s-ph">Wireframe: logout dialog</span><img src="assets/images/simbcm/wireframe-3.webp" alt="Wireframe: logout confirmation dialog over the simulation" draggable="false" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="s-wire"><span class="s-ph">Wireframe: subscriptions</span><img src="assets/images/simbcm/wireframe-4.webp" alt="Wireframe: subscriptions page with an active and inactive toggle and a card carousel" draggable="false" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="s-wire"><span class="s-ph">Wireframe: game instructions</span><img src="assets/images/simbcm/wireframe-5.webp" alt="Wireframe: game instructions popup with four tabs" draggable="false" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+        <figure class="s-wire"><span class="s-ph">Wireframe: single column</span><img src="assets/images/simbcm/wireframe-6.webp" alt="Wireframe: simulation in a single-column layout" draggable="false" onerror="this.remove()" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="s-reel-nav">
+        <button type="button" data-dir="-1" aria-label="Previous wireframes">&larr;</button>
+        <button type="button" data-dir="1" aria-label="Next wireframes">&rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TYPOGRAPHY ============ -->
+  <section class="s-sec s-white" id="typography">
+    <div class="s-wrap">
+      <div class="s-head s-head-solo reveal"><span class="s-num">/09</span><h2>Typography</h2></div>
+      <div class="s-type reveal">
+        <p class="s-type-spec" id="sTypeSpec" aria-hidden="true">Roboto &amp; SF Pro</p>
+        <div class="s-weights" role="group" aria-label="Preview a font weight">
+          <button type="button" class="s-weight s-weight-reg" data-w="400" aria-pressed="true">Regular</button>
+          <button type="button" class="s-weight s-weight-semi" data-w="600" aria-pressed="false">SemiBold</button>
+          <button type="button" class="s-weight s-weight-med" data-w="500" aria-pressed="false">Medium</button>
+          <button type="button" class="s-weight s-weight-bold" data-w="700" aria-pressed="false">Bold</button>
+        </div>
+      </div>
+      <p class="s-copy s-copy-wide reveal">For ease of readability and faster loading, I chose classic system fonts. They keep the text clean, easy to read, and minimal in appearance, while also enhancing the overall design.</p>
+    </div>
+  </section>
+
+  <!-- ============ COLOR PALETTE ============ -->
+  <section class="s-sec s-black" id="colors">
+    <div class="s-wrap">
+      <div class="s-head s-head-solo reveal"><span class="s-num">/10</span><h2>Color Palette</h2></div>
+      <ul class="s-palette reveal" aria-label="Color palette, select a color to copy its hex code">
+        <li><button type="button" style="--c:#E36B09;--t:#1D140C" data-hex="#E36B09">#E36B09<span class="visually-hidden">, copy</span></button></li>
+        <li><button type="button" style="--c:#272727;--t:#FFFFFF" data-hex="#272727">#272727<span class="visually-hidden">, copy</span></button></li>
+        <li><button type="button" style="--c:#5F6368;--t:#FFFFFF" data-hex="#5F6368">#5F6368<span class="visually-hidden">, copy</span></button></li>
+        <li><button type="button" style="--c:#F9FAFB;--t:#272727" data-hex="#F9FAFB">#F9FAFB<span class="visually-hidden">, copy</span></button></li>
+        <li><button type="button" style="--c:#FFFFFF;--t:#B35206" data-hex="#FFFFFF">#FFFFFF<span class="visually-hidden">, copy</span></button></li>
+      </ul>
+      <p class="s-copied" id="sCopied" role="status" aria-live="polite"></p>
+      <p class="s-copy s-copy-wide reveal">Since the original branding palette already uses a vibrant orange balanced with neutral tones, I kept the same scheme to stay consistent while keeping the design modern and professional.</p>
+    </div>
+  </section>
+
+  <!-- ============ DESIGN COMPONENTS ============ -->
+  <section class="s-sec s-off" id="components">
+    <div class="s-wrap s-row">
+      <div class="s-head reveal"><span class="s-num">/11</span><h2>Design Components</h2></div>
+      <p class="s-hint reveal">Try the toggles, tabs, menu and progress steps: they work like they do in the app.</p>
+    </div>
+
+    <div class="s-wrap s-kit">
+      <!-- toggles + tabs -->
+      <div class="s-kit-card reveal">
+        <span class="s-kit-tag">Toggle</span>
+        <div class="ui-toggle" role="group" aria-label="Subscriptions filter">
+          <button type="button" aria-pressed="true">Active</button>
+          <button type="button" aria-pressed="false">Inactive</button>
+        </div>
+        <span class="s-kit-tag">Tabs</span>
+        <div class="ui-tabs">
+          <div role="tablist" aria-label="Instructions">
+            <button type="button" role="tab" id="t-help" aria-selected="true" aria-controls="tp-help">Help</button>
+            <button type="button" role="tab" id="t-msg" aria-selected="false" aria-controls="tp-msg" tabindex="-1">Message Center</button>
+            <button type="button" role="tab" id="t-brief" aria-selected="false" aria-controls="tp-brief" tabindex="-1">Briefing</button>
+          </div>
+          <p role="tabpanel" id="tp-help" aria-labelledby="t-help" tabindex="0">Welcome back! Recommended steps for you.</p>
+          <p role="tabpanel" id="tp-msg" aria-labelledby="t-msg" tabindex="0" hidden>Further situation updates.</p>
+          <p role="tabpanel" id="tp-brief" aria-labelledby="t-brief" tabindex="0" hidden>Hello there! The GPS resilience team is glad to invite you.</p>
+        </div>
+      </div>
+
+      <!-- buttons + dialog -->
+      <div class="s-kit-card reveal">
+        <span class="s-kit-tag">Buttons</span>
+        <div class="ui-btns" aria-hidden="true">
+          <span class="ui-btn">Save</span><span class="ui-btn">Submit</span>
+          <span class="ui-btn ui-btn-line">Save</span><span class="ui-btn ui-btn-line">Submit</span>
+          <span class="ui-btn ui-btn-off">Save</span><span class="ui-btn ui-btn-off">Submit</span>
+        </div>
+        <span class="s-kit-tag">Dialog</span>
+        <div class="ui-dialog">
+          <p class="ui-dialog-title">Are you sure you want to log out?</p>
+          <p>Changes you made are automatically saved.</p>
+          <div class="ui-dialog-actions" aria-hidden="true"><span class="ui-btn ui-btn-line">No</span><span class="ui-btn">Yes</span></div>
+        </div>
+        <span class="s-kit-tag">Question card</span>
+        <div class="ui-question"><p>Mention the compliance deadline but propose full report submission post board briefing to avoid overload.</p><span aria-hidden="true">?</span></div>
+      </div>
+
+      <!-- expandable menu -->
+      <div class="s-kit-card reveal">
+        <span class="s-kit-tag">Expandable menu</span>
+        <nav class="ui-menu" aria-label="Course contents demo">
+          <button type="button" class="ui-menu-head" aria-expanded="true" aria-controls="uiMenuList">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
+            Course contents
+            <i aria-hidden="true"></i>
+          </button>
+          <ul id="uiMenuList">
+            <li class="is-done">Situation <span class="ui-dot-check" aria-label="complete"></span></li>
+            <li class="is-current"><span>Information gathering</span>
+              <ul><li>Access Rehearsal</li><li class="is-here" aria-current="step">Gate Crash</li><li>Access &amp; discover</li></ul>
+            </li>
+            <li class="is-locked">Implement/Exploit <span class="ui-lock" aria-label="locked"></span></li>
+            <li class="is-locked">Extract &amp; Close-out <span class="ui-lock" aria-label="locked"></span></li>
+          </ul>
+        </nav>
+        <span class="s-kit-tag">Channels</span>
+        <ul class="ui-channels">
+          <li class="on">Mail <b>1</b></li><li>Situation Info <b>3</b></li><li>Crisis Office <b>2</b></li><li>Text Message <b>2</b></li><li>Call Center <b>1</b></li>
+        </ul>
+      </div>
+
+      <!-- inputs + stepper -->
+      <div class="s-kit-card reveal">
+        <span class="s-kit-tag">Inputs</span>
+        <div class="ui-inputs">
+          <label class="ui-field"><span>Input</span><input type="text" placeholder="Type here"></label>
+          <label class="ui-field ui-field-active"><span>Input in action</span><input type="text" value="matt.voley@" aria-label="Input in action"></label>
+          <label class="ui-field ui-field-error"><span>Input error</span><input type="text" value="matt.voley@example" aria-invalid="true" aria-describedby="uiErr"><em id="uiErr">Enter a full email address</em></label>
+        </div>
+        <span class="s-kit-tag">Progress steps</span>
+        <div class="ui-stepper" role="group" aria-label="Stage progress demo">
+          <span class="ui-stepper-fill" aria-hidden="true"></span>
+          <button type="button" aria-label="Stage 1" aria-current="step"></button>
+          <button type="button" aria-label="Stage 2"></button>
+          <button type="button" aria-label="Stage 3"></button>
+          <button type="button" aria-label="Stage 4"></button>
+          <button type="button" aria-label="Stage 5"></button>
+        </div>
+        <span class="s-kit-tag">Score scale</span>
+        <div class="ui-scale" aria-hidden="true"><span class="h">H</span><span class="m">M</span><span class="l">L</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL UI SCREENS ============ -->
+  <section class="s-sec s-beige" id="screens">
+    <div class="s-wrap">
+      <div class="s-head s-head-solo reveal"><span class="s-num">/12</span><h2>Final UI Screens</h2></div>
+
+      <div class="s-screens">
+        <figure class="s-screen reveal">
+          <div class="s-browser"><span class="s-ph">Screen: login</span><img src="assets/images/simbcm/screen-login.webp" alt="Login screen with an illustrated character waving, email and password fields and an orange Login button" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <figcaption><span class="s-cap-num">01</span>Easy and visually engaging login screen.</figcaption>
+        </figure>
+
+        <figure class="s-screen s-screen-flip reveal">
+          <div class="s-browser"><span class="s-ph">Screen: subscriptions</span><img src="assets/images/simbcm/screen-subscriptions.webp" alt="Subscriptions page with an Active and Inactive toggle and a carousel of demo exercises, the selected one in orange with an Enter game button" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <figcaption><span class="s-cap-num">02</span>Subscriptions page clearly distinguishes between active and inactive simulations, for quick navigation.</figcaption>
+        </figure>
+
+        <figure class="s-screen reveal">
+          <div class="s-browser"><span class="s-ph">Screen: gaming instructions</span><img src="assets/images/simbcm/screen-instructions.webp" alt="Gaming Instructions popup on the Help tab, listing recommended steps next to an illustrated character" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <figcaption><span class="s-cap-num">03</span>Added an eye-catching popup to highlight important game instructions, ensuring users don&rsquo;t miss them.</figcaption>
+        </figure>
+
+        <figure class="s-screen s-screen-pair reveal">
+          <div class="s-pair">
+            <div class="s-browser"><span class="s-ph">Screen: message center tab</span><img src="assets/images/simbcm/screen-illustration-1.webp" alt="Gaming Instructions on the Message Center tab, with an illustrated character pointing at situation updates" onerror="this.remove()" loading="lazy" decoding="async"></div>
+            <div class="s-browser"><span class="s-ph">Screen: briefing tab</span><img src="assets/images/simbcm/screen-illustration-2.webp" alt="Gaming Instructions on the Briefing tab, with an illustrated character pointing at the welcome message" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          </div>
+          <figcaption><span class="s-cap-num">04</span>Introduced illustrations (by ZUDRIT Studio) to make the experience more engaging and visually appealing.</figcaption>
+        </figure>
+
+        <figure class="s-screen s-screen-flip reveal">
+          <div class="s-browser"><span class="s-ph">Screen: guided walkthrough</span><img src="assets/images/simbcm/screen-walkthrough.webp" alt="Simulation screen with a walkthrough tooltip on Results: View results after completing each module successfully" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <figcaption><span class="s-cap-num">05</span>Implemented guided walkthroughs that run through each icon and feature, helping users quickly understand the interface.</figcaption>
+        </figure>
+
+        <figure class="s-screen reveal">
+          <div class="s-browser"><span class="s-ph">Screen: expandable left menu</span><img src="assets/images/simbcm/screen-menu.webp" alt="Simulation screen with the left menu expanded to show course contents, stages and locked steps" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <figcaption><span class="s-cap-num">06</span>Introduced a dashboard-style expandable left menu to reduce confusion and improve efficiency.</figcaption>
+        </figure>
+
+        <figure class="s-screen s-screen-flip reveal">
+          <div class="s-browser"><span class="s-ph">Screen: collapsed panel</span><img src="assets/images/simbcm/screen-collapsed.webp" alt="Simulation screen with the left panel collapsed to a narrow orange icon bar, giving the questions more room" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <figcaption><span class="s-cap-num">07</span>Added a collapsible panel option for flexibility, giving users a wider view and better focus during gameplay.</figcaption>
+        </figure>
+
+        <figure class="s-screen reveal">
+          <div class="s-browser"><span class="s-ph">Screen: message center</span><img src="assets/images/simbcm/screen-message-center.webp" alt="Message Center with channels for Mail, Situation Info, Crisis Office, Text Message and Call Center, each with an unread count" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <figcaption><span class="s-cap-num">08</span>Strategically guide user attention toward key actions and surface game updates more clearly.</figcaption>
+        </figure>
+
+        <!-- layout switcher: one screenshot per layout -->
+        <figure class="s-screen s-screen-flip s-layouts reveal">
+          <div class="s-browser" id="sLayoutShot">
+            <div class="s-layout is-on" data-layout="double"><span class="s-ph">Layout: double column view</span><img src="assets/images/simbcm/layout-double.webp" alt="Simulation in the double column view" onerror="this.remove()" loading="lazy" decoding="async"></div>
+            <div class="s-layout" data-layout="integrated"><span class="s-ph">Layout: integrated view</span><img src="assets/images/simbcm/layout-integrated.webp" alt="Simulation in the integrated view" onerror="this.remove()" loading="lazy" decoding="async"></div>
+            <div class="s-layout" data-layout="single"><span class="s-ph">Layout: single column view</span><img src="assets/images/simbcm/layout-single.webp" alt="Simulation in the single column view" onerror="this.remove()" loading="lazy" decoding="async"></div>
+            <div class="s-layout" data-layout="inverse"><span class="s-ph">Layout: inverse view</span><img src="assets/images/simbcm/layout-inverse.webp" alt="Simulation in the inverse view" onerror="this.remove()" loading="lazy" decoding="async"></div>
+          </div>
+          <figcaption>
+            <span class="s-cap-num">09</span>Enabled personalization by allowing users to seamlessly switch between multiple layout options for a tailored experience.
+            <span class="s-layout-btns" role="group" aria-label="Show a layout">
+              <button type="button" data-layout="double" aria-pressed="true">Double column</button>
+              <button type="button" data-layout="integrated" aria-pressed="false">Integrated</button>
+              <button type="button" data-layout="single" aria-pressed="false">Single column</button>
+              <button type="button" data-layout="inverse" aria-pressed="false">Inverse</button>
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="s-screen reveal">
+          <div class="s-browser"><span class="s-ph">Screen: logout</span><img src="assets/images/simbcm/screen-logout.webp" alt="Logout dialog: Are you sure you want to log out? Changes you made are automatically saved." onerror="this.remove()" loading="lazy" decoding="async"></div>
+          <figcaption><span class="s-cap-num">10</span>Simplified logout flow with auto-save, so users can exit without going to their profile and resume right where they left off.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL THOUGHTS ============ -->
+  <section class="s-sec s-off" id="thoughts">
+    <div class="s-wrap">
+      <div class="s-head s-head-solo reveal"><span class="s-num">/13</span><h2>Final Thoughts</h2></div>
+      <figure class="s-founder reveal">
+        <span class="s-founder-note" aria-hidden="true">from the founder</span>
+        <blockquote><p>This redesign has completely transformed the experience. The navigation is so much smoother, and it&rsquo;s taken the stress out of playing. Now, users can actually enjoy the game I created&mdash;it&rsquo;s amazing to see it all come together!</p></blockquote>
+        <figcaption>Founder, SIMBCM</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ FOR THE FUTURE ============ -->
+  <section class="s-sec s-black s-future-sec" id="future">
+    <div class="s-wrap">
+      <div class="s-future reveal">
+        <figure class="s-future-bg" aria-hidden="true">
+          <span class="s-ph">Photo: city towers</span>
+          <img src="assets/images/simbcm/future-photo.webp" alt="" onerror="this.remove()" loading="lazy" decoding="async">
+        </figure>
+        <div class="s-future-head">
+          <span class="s-num">/14</span>
+          <h2>For the Future</h2>
+          <p>How to take this forward and what to keep in mind while doing so.</p>
+        </div>
+        <div class="s-future-cards">
+          <article class="s-fcard"><h3><span class="s-clock" aria-hidden="true"></span>Micro-Games for Bite-Sized Learning</h3><p>Introduce quick, interactive micro-games that break down key concepts into bite-sized pieces. This makes learning less overwhelming and more engaging, helping users learn information faster and more effectively.</p></article>
+          <article class="s-fcard"><h3><span class="s-clock" aria-hidden="true"></span>Leaderboards &amp; Achievements</h3><p>Introduce leaderboards to enhance the gamification experience by fostering healthy competition and promoting badges and achievements, motivating users to excel and stay engaged.</p></article>
+          <article class="s-fcard"><h3><span class="s-clock" aria-hidden="true"></span>Mobile Accessibility</h3><p>Making the platform available on mobile devices will allow a wider audience to participate and benefit from the training programs anytime, anywhere.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THANK YOU ============ -->
+  <section class="s-thanks" aria-labelledby="thanks-title">
+    <figure class="s-char s-char-walk">
+      <span class="s-ph">Illustration: walking</span>
+      <img src="assets/images/simbcm/char-walking.webp" alt="" onerror="this.remove()" loading="lazy" decoding="async">
+    </figure>
+    <a class="s-connect" href="mailto:ilango.pragathi@gmail.com">Let&rsquo;s connect!</a>
+    <h2 class="s-thanks-word" id="thanks-title" aria-label="Thank you for reading"><span aria-hidden="true">THANK</span> <span aria-hidden="true">YOU</span></h2>
+  </section>
+
+  </main>
+
+  <div data-shared-footer></div>
+
+  <script src="shared.js" defer></script>
+  <script src="simbcm.js" defer></script>
+</body>
+</html>

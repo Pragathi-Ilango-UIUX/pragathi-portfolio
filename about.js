@@ -100,7 +100,6 @@ if (reduceMotion) {
    Each card animates as it scrolls into view; the delay follows
    its column so a row ripples left to right. */
 const skillCards = [...document.querySelectorAll(".stagger-card")];
-const skillsGrid = document.querySelector(".skills-grid");
 
 if (skillCards.length) {
   skillCards.forEach(card =>
@@ -113,9 +112,10 @@ if (skillCards.length) {
     const skillsObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        const cols = getComputedStyle(skillsGrid).gridTemplateColumns.split(" ").length || 1;
-        const idx = skillCards.indexOf(entry.target);
-        entry.target.style.setProperty("--delay", (idx % cols) * 140 + "ms");
+        // cards span different widths, so count the cards before this one on the same row
+        const top = entry.target.offsetTop;
+        const pos = skillCards.filter(c => c.offsetTop === top && c.offsetLeft < entry.target.offsetLeft).length;
+        entry.target.style.setProperty("--delay", pos * 140 + "ms");
         entry.target.classList.add("is-visible");
         skillsObserver.unobserve(entry.target);
       });

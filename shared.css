@@ -104,6 +104,13 @@ body[data-header-theme="orange-cream"] .site-header{
   --header-menu-bg:var(--portfolio-orange);
 }
 
+/* SIMBCM orange + dark ink nav (#1D140C is 5.5:1 on #E36B09) */
+body[data-header-theme="simbcm"] .site-header{
+  --header-nav-color:#1D140C;
+  --header-logo-color:#1D140C;
+  --header-menu-bg:#E36B09;
+}
+
 /* -------------------------
    Logo
    ------------------------- */
